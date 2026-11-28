@@ -3,7 +3,7 @@ title: Retention Pond Maintenance in Columbia, SC — What Local Property Owners
 seo_title: Retention Pond Maintenance in Columbia, SC
 slug: retention-pond-maintenance-columbia-sc
 date: 2026-07-13
-description: What retention pond maintenance involves for Columbia, SC commercial properties and HOAs, why Midlands rain and clay soils make it harder, and what a visit looks like.
+description: What retention pond maintenance involves for Columbia, SC properties and HOAs, why Midlands rain and clay soils matter, and what a visit covers.
 category: Pond Maintenance
 author: Carolina Outdoor Services
 services: retention-pond-maintenance, stormwater-inspections, drainage-ditch-maintenance, erosion-repair

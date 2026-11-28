@@ -3,7 +3,7 @@ title: The Real Cost of Skipping Retention Pond Maintenance (And How to Avoid It
 seo_title: The Real Cost of Skipping Retention Pond Maintenance
 slug: The-Real-Cost-of-Skipping-Retention-Pond-Maintenance
 date: 2026-06-10
-description: Deferred retention pond maintenance turns a few-hundred-dollar fix into a five-figure repair. Here's how the costs compound, and how SC and NC properties avoid them.
+description: Deferred retention pond maintenance turns a few-hundred-dollar fix into a five-figure repair. How the costs compound, and how SC properties avoid it.
 category: Pond Maintenance
 author: Carolina Outdoor Services
 services: retention-pond-maintenance, stormwater-pond-repairs, erosion-repair, stormwater-inspections

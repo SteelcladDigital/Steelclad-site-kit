@@ -499,6 +499,7 @@ ABOUT_STORY = f"""<p>Carolina Outdoor Services started in 2004 as a full-service
 <p>Our credentials include <a href="{CLEMSON_MPM}" rel="noopener">Clemson Extension Certified Master Pond Manager</a>, certified SC post-construction BMP inspector, NC State SCM Inspection &amp; Maintenance certification and Clemson-certified stormwater plan reviewer. Carolina Outdoor Services is also a member of <a href="{SUSTAIN_SC}" rel="noopener">Sustain SC</a>, the Columbia-based nonprofit that connects South Carolina businesses' sustainability goals with local solutions where commerce and conservation meet.</p>"""
 
 CONFIG = {
+  "launched": True,                    # approved for launch Nov 28, 2026: any launch blocker now stops the Cloudflare build
   "business": {
     "name": "Carolina Outdoor Services", "legal_name": "Carolina Outdoor Services, LLC",
     "domain": "https://cosstormwater.com",

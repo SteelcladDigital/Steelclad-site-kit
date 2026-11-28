@@ -3,7 +3,7 @@ title: "Forestry Mulching for Retention Pond Banks: The Overlooked Maintenance P
 seo_title: Forestry Mulching for Retention Pond Banks
 slug: forestry-mulching-retention-pond-banks-stormwater-compliance
 date: 2026-09-25
-description: Overgrown pond banks are a top stormwater inspection finding in SC. Why mowing can't fix established woody growth, and how forestry mulching clears banks before spring.
+description: Overgrown pond banks are a top SC stormwater inspection finding. Why mowing can't fix woody growth, and how forestry mulching clears banks.
 category: Forestry Mulching
 author: Carolina Outdoor Services
 services: forestry-mulching, retention-pond-maintenance, stormwater-inspections, erosion-repair

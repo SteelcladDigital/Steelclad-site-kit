@@ -3,7 +3,7 @@ title: "Native Plants and Stormwater Ponds: Why the Right Vegetation Matters"
 seo_title: Native Plants for Stormwater Ponds in South Carolina
 slug: native-plants-stormwater-ponds
 date: 2026-07-30
-description: Pond bank vegetation stabilizes slopes, filters runoff and protects water quality. Why native plants work best for SC stormwater ponds, and which invasives to watch for.
+description: Pond bank vegetation stabilizes slopes and filters runoff. Why native plants work best for SC stormwater ponds, and which invasives to watch.
 category: Sustainability
 author: Carolina Outdoor Services
 services: retention-pond-maintenance, erosion-repair, forestry-mulching

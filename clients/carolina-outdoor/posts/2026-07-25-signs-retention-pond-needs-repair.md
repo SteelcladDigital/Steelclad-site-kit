@@ -3,7 +3,7 @@ title: Signs Your Retention Pond Needs Repairs (Before It Becomes an Emergency)
 seo_title: 8 Signs Your Retention Pond Needs Repairs
 slug: signs-retention-pond-needs-repair
 date: 2026-07-25
-description: Eight warning signs a retention pond needs repair, from bank erosion and outlet blockages to soft spots and seepage, and what SC and NC property managers should do next.
+description: Eight warning signs a retention pond needs repair, from bank erosion and blocked outlets to soft spots and seepage, and what to do next.
 category: Stormwater Management
 author: Carolina Outdoor Services
 services: stormwater-pond-repairs, erosion-repair, stormwater-inspections, retention-pond-maintenance

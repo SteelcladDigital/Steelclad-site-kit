@@ -3,7 +3,7 @@ title: "Forestry Mulching in Rock Hill and the Charlotte Corridor: Land Clearing
 seo_title: Forestry Mulching in Rock Hill & York County, SC
 slug: forestry-mulching-rock-hill-sc-charlotte-corridor
 date: 2026-11-08
-description: Forestry mulching and land clearing for Rock Hill, Fort Mill, Lake Wylie and the SC side of the Charlotte metro: site prep, pond banks, easements and vacant land.
+description: Forestry mulching and land clearing for Rock Hill, Fort Mill, Lake Wylie and the SC side of the Charlotte metro: site prep, pond banks, easements.
 category: Rock Hill, SC
 author: Carolina Outdoor Services
 services: forestry-mulching, land-clearing, retention-pond-maintenance, stormwater-inspections

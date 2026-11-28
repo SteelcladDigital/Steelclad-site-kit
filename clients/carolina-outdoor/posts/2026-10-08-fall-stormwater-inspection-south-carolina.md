@@ -3,7 +3,7 @@ title: "Fall Stormwater Inspections in South Carolina: Why Q4 Is the Right Time 
 seo_title: Fall Stormwater Inspections in South Carolina
 slug: fall-stormwater-inspection-south-carolina
 date: 2026-10-08
-description: Why a Q4 stormwater inspection documents summer damage, gives you current records before spring inspection season, and lets SC properties fix issues on their own timeline.
+description: Why a Q4 stormwater inspection documents summer damage and puts current records on file before SC's spring inspection season.
 category: Seasonal
 author: Carolina Outdoor Services
 services: stormwater-inspections, retention-pond-maintenance, stormwater-pond-repairs

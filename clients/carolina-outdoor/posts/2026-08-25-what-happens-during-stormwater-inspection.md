@@ -3,7 +3,7 @@ title: What Happens During a Professional Stormwater Inspection? (Step by Step)
 seo_title: What Happens During a Stormwater Inspection?
 slug: what-happens-during-stormwater-inspection
 date: 2026-08-25
-description: A step-by-step look at a professional stormwater pond inspection in SC: records review, embankment, outlet, inlets, water quality, vegetation and the written report.
+description: A step-by-step look at a professional stormwater pond inspection in SC: records, embankment, outlet, inlets, water quality and the written report.
 category: Stormwater Management
 author: Carolina Outdoor Services
 services: stormwater-inspections, retention-pond-maintenance, stormwater-pond-repairs

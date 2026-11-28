@@ -7,11 +7,11 @@ Domain: cosstormwater.com (registrar GoDaddy) · Email: Gmail · No GoHighLevel 
 - Preview: `python3 build.py carolina-outdoor --preview`
 - Forms: Web3Forms key `9b342499-…445c` (client's Gmail) → `/thank-you/`, pushes `generate_lead` to the dataLayer
 - Tracking: GTM `GTM-578PKL83` (GA4 goes inside GTM, see claude/gtm-ga4-client-setup.md)
-- Status: **preview only** (branch `carolina-outdoor`). `launched` is off. Not connected to Cloudflare yet.
+- Status: **approved for launch Nov 28, 2026.** Merged to `main`, `launched: True`. Cloudflare Pages project `carolina-outdoor` and the domain cutover are the remaining steps.
 
 ## Before launch: must do (blockers)
 
-1. **Migrate 15 blog posts.** Two are migrated (`how-often-should-a-retention-pond-be-inspected`, `what-is-sustainable-stormwater-management`). The other 15 are draft stubs in `posts/` with `migrate_from` links, and `--check` blocks launch until each is filled in (their URLs would 404). Copy each body, set the real date, tag `services:` and `areas:`.
+1. **Blog posts: done (Nov 28).** All 17 old posts migrated on their original /post/<slug> URLs with their original dates. ~~Migrate 15 blog posts.~~ Two are migrated (`how-often-should-a-retention-pond-be-inspected`, `what-is-sustainable-stormwater-management`). The other 15 are draft stubs in `posts/` with `migrate_from` links, and `--check` blocks launch until each is filled in (their URLs would 404). Copy each body, set the real date, tag `services:` and `areas:`.
 2. **Reviews:** done. The old site's testimonials were removed; the site shows the 5 written Google reviews from his Business Profile (5.0, 7 reviews), word for word, first name + last initial, with a "read more on Google" link. Update `REVIEWS` in `site.py` as new reviews come in.
 3. **Credentials:** confirmed by the client (Nov 25). Master Pond Manager, SC BMP inspector, plan reviewer, NC State SCM, Sustain SC all stay.
 4. **Web3Forms:** confirm the key is verified in csas2787@gmail.com, send a test from the preview, and add a Gmail filter so Web3Forms mail never goes to spam.
