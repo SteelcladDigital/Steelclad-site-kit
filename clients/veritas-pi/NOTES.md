@@ -75,7 +75,7 @@ No redirects, because nothing was live or indexed.
 
 ## Suggested copy changes (NOT applied: for Mark's approval)
 
-1. **No local wording in the body copy** (Option B now shows Lexington/Columbia wording, highlighted, for Mark to compare). "Lexington" and "Columbia" never appear on the site; only "South Carolina". This is the biggest ranking gap for "private investigator Lexington SC / Columbia SC". Even one line on the home page and the PI page ("based in Lexington, serving Columbia and the Midlands") would help.
+1. ~~No local wording in the body copy~~ Done Nov 30: Lexington/Columbia wording approved and added. "Lexington" and "Columbia" never appear on the site; only "South Carolina". This is the biggest ranking gap for "private investigator Lexington SC / Columbia SC". Even one line on the home page and the PI page ("based in Lexington, serving Columbia and the Midlands") would help.
 2. **The home "Confidential Consultation" card repeats the H2 and lead word for word** right beside them. Suggest card text like "Free, confidential first conversation. Call (803) 904-1755."
 3. **Reviews:** none yet. Once GBP is set up, add 2–3 real reviews (attorneys/adjusters especially).
 4. **Small wording fixes:**
@@ -107,4 +107,7 @@ No redirects, because nothing was live or indexed.
 ## Nov 30: Mark chose Option A
 - Privacy Policy: minimum age changed from 13 to 18 (section renamed "Privacy of minors"). Still a draft pending Mark's final approval.
 - Founder page: Mark's headshot (`assets/mark-henson.jpg`, cropped 4:5 from `source/Mark_Henson_Profile_Picture.jpeg`) beside the hero heading, with a gold offset frame; stacks above the heading on phones. Added as `image` on the Person schema. Kit: hero `portrait` option.
-- Open: whether Mark wants the Option B Lexington/Columbia wording on Option A; then delete `clients/veritas-pi-b` and the `veritas-pi-b` Pages project.
+- Lexington/Columbia wording approved by Mark and moved into Option A as plain text, matching what he saw highlighted in Option B:
+  - 12 phrases, applied everywhere each sentence appears (service pages, the Services hub summaries, the home split card and the contact lead).
+  - 10 city page titles.
+- Option B removed (`clients/veritas-pi-b` deleted). Its stylesheet `core/sections-brief.css` and the `sx_options` stay in the kit. **Delete the `veritas-pi-b` Cloudflare Pages project.**

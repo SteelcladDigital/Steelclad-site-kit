@@ -114,14 +114,14 @@ CONFIG = {
          "meta": "SLED-licensed private investigator in Lexington, SC, serving Columbia and all of South Carolina, with federal investigative experience. Call (803) 904-1755",
          "sections": [
             {"type": "hero", "tall": True, "h1": ["Investigative Experience.", "Specialized *Expertise.*", "Proven Capability."],
-             "lead": "Veritas Investigative Group provides specialized investigative services to individuals, attorneys, businesses, insurers, and government clients - based in South Carolina, with investigative experience that extends into international matters.",
+             "lead": "Veritas Investigative Group provides specialized investigative services to individuals, attorneys, businesses, insurers, and government clients - based in Lexington, serving Columbia and all of South Carolina, with investigative experience that extends into international matters.",
              "buttons": [CTA, ("Explore Services", "services")]},
             {"type": "text", "h2": "Experience & *Credibility*",
              "paras": ["Veritas was founded on over two decades of investigative experience. That experience began as uniformed patrol service and progressed into a career as a Special Agent and Supervisory Special Agent in federal law enforcement, conducting and supervising complex criminal investigations throughout the United States and around the world."],
              "creds": CREDS},
             {"type": "text", "h2": "Methodology Built on Federal *Experience*",
              "paras": ["Every investigation begins with understanding your situation and clearly defining your objectives. From there, Veritas applies the same discipline and methodology built with our extensive investigative experience - see [Our Philosophy](/about/#our-philosophy) on the About page."]},
-            {"type": "audience", "h2": "Specialized Investigative *Services*", "lead": "Veritas works directly with the people and organizations who need answers.",
+            {"type": "audience", "h2": "Specialized Investigative *Services*", "lead": "Veritas works directly with the people and organizations in Lexington, Columbia and across South Carolina who need answers.",
              "cards": [
                 {"icon": "fingerprint", "h3": "Individuals & Families", "p": "Personal matters call for discretion and a clear plan. Whether it's a relationship concern, a missing family member, or a background question, Veritas walks you through your options starting with the first conversation.", "link": ("Private Investigations & Surveillance", S("pi"))},
                 {"icon": "scale", "h3": "Attorneys & Law Firms", "p": "Veritas supports litigation with thorough investigative research, witness and subject location, and evidence development - delivered with the discretion and documentation your case requires.", "link": ("Attorney & Litigation Support", S("atty"))},
@@ -131,35 +131,35 @@ CONFIG = {
              "disciplines": {"lead": "Veritas Investigative Group provides investigative services across the following disciplines",
                              "items": [(SVC[k][1], S(k)) for k in ORDER], "button": ("View All Services", "services")}},
             {"type": "split_cta", "h2": "Do You Need a Private *Investigator?*",
-             "lead": "Tell us about your situation. We'll help you understand your options and determine how Veritas can best assist.",
+             "lead": "Tell us about your situation. We'll help you understand your options and determine how Veritas can best assist. Based in Lexington, serving Columbia and all of South Carolina.",
              "card": {"icon": "lock", "title": "Confidential Consultation",
-                      "p": "Do You Need a Private Investigator? Tell us about your situation. We'll help you understand your options and determine how Veritas can best assist.",
+                      "p": "Do You Need a Private Investigator? Tell us about your situation. We'll help you understand your options and determine how Veritas can best assist. Based in Lexington, serving Columbia and all of South Carolina.",
                       "button": CTA}},
          ]},
 
         # 2. Services
         {"slug": "services", "trail": [SERVICES_TRAIL], "page_type": "CollectionPage",
-         "title": "Private Investigative Services in South Carolina",
+         "title": "Private Investigators in Lexington & Columbia, SC", "exact_title": True,
          "meta": "Nine investigative services from Lexington, SC: surveillance, litigation support, insurance, corporate, polygraph, background checks and more.",
          "schema": [{"@type": "ItemList", "name": "Investigative services", "itemListElement": [
              {"@type": "ListItem", "position": i + 1, "name": SVC[k][1], "url": "https://veritaspigroup.com" + L(k)} for i, k in enumerate(ORDER)]}],
          "sections": [
             {"type": "hero", "h1": "Private Investigative *Services* in South Carolina",
-             "lead": "Veritas offers nine investigative services for individuals, attorneys, insurers, businesses and government clients. Each is delivered with the methodology of federal criminal casework and documented as if it may one day be tested in court. Use the short summaries below to find the right starting point, or contact Veritas and we'll help you sort it out.",
+             "lead": "Veritas offers nine investigative services for individuals, attorneys, insurers, businesses and government clients in Lexington, Columbia and throughout South Carolina. Each is delivered with the methodology of federal criminal casework and documented as if it may one day be tested in court. Use the short summaries below to find the right starting point, or contact Veritas and we'll help you sort it out.",
              "buttons": [CTA]},
             {"type": "svc_grid", "h2": "Specialized Investigative *Services*", "lead": "Veritas Investigative Group provides investigative services across the following disciplines.",   # was "Veritas Group" (client name rule)
              "items": [
                 {"h3": "Private Investigations & Surveillance", "link": ("Learn More", S("pi")),
-                 "p": "When you need clear, reliable information about a personal or family matter, Veritas provides thorough investigation and surveillance handled with discretion. Every case begins with a clear understanding of your goals and a plan built around them.",
+                 "p": "When you need clear, reliable information about a personal or family matter, Veritas provides thorough investigation and surveillance in Lexington, Columbia and across South Carolina, handled with discretion. Every case begins with a clear understanding of your goals and a plan built around them.",
                  "bullets": ["Domestic & Family Investigations", "Child Custody Investigations", "Missing Persons & Locate Services"]},
                 {"h3": "Attorney & Litigation Support", "link": ("Learn More", S("atty")),
                  "p": "Veritas supports attorneys and legal teams with investigative research that holds up under scrutiny. From locating witnesses to developing evidence, the work is built on the same standards used in federal criminal investigations - backed by direct experience testifying in both state and federal court.",
                  "bullets": ["Civil & Criminal Litigation Support", "Witness & Subject Location", "Investigative Research & Evidence Development"]},
                 {"h3": "Insurance Investigations", "link": ("Learn More", S("ins")),
-                 "p": "Veritas helps insurance carriers and adjusters verify claims and identify fraud through surveillance, activity verification, and clearly documented investigative reporting.",
+                 "p": "Veritas helps insurance carriers and adjusters in Columbia, Lexington and statewide verify claims and identify fraud through surveillance, activity verification, and clearly documented investigative reporting.",
                  "bullets": ["Claims Investigations", "Fraud Investigations", "Surveillance & Activity Verification"]},
                 {"h3": "Corporate & Business Investigations", "link": ("Learn More", S("corp")),
-                 "p": "Businesses face risk from within the organization and outside it. Veritas conducts workplace investigations, misconduct inquiries, and due diligence to help business leaders make informed decisions and protect their organizations.",
+                 "p": "Businesses face risk from within the organization and outside it. Veritas conducts workplace investigations, misconduct inquiries, and due diligence to help business leaders in Lexington, Columbia and across South Carolina make informed decisions and protect their organizations.",
                  "bullets": ["Internal & Workplace Investigations", "Employee Misconduct Investigations", "Corporate Due Diligence (see [Background & Due Diligence](" + L("bg") + ") below)"]},
                 {"h3": "Polygraph Services", "link": ("Learn More", S("poly")),
                  "p": "Veritas provides single-issue and screening polygraph examinations for agencies, attorneys, insurers, and private clients, conducted by examiners with decades of federal-level experience."},
@@ -170,10 +170,10 @@ CONFIG = {
                  "p": "Veritas provides investigative support for matters that cross borders, drawing on direct experience coordinating with international law enforcement and government partners.",
                  "bullets": ["International Investigations", "Cross-Border Investigative Support", "International Investigative Coordination"]},
                 {"h3": "Background & Due Diligence", "link": ("Learn More", S("bg")),
-                 "p": "From pre-employment screening to corporate due diligence, Veritas provides the background research individuals and organizations need to make informed decisions with confidence.",
+                 "p": "From pre-employment screening to corporate due diligence, Veritas provides the background research individuals and organizations in Lexington, Columbia and across South Carolina need to make informed decisions with confidence.",
                  "bullets": ["Pre-Employment Screening & Background Checks", "Personal & Professional Background Checks"]},
                 {"h3": "Security Consulting & Risk Management", "link": ("Learn More", S("sec")),
-                 "p": "Veritas provides practical, experience-based security consulting to help organizations identify vulnerabilities and prepare for critical incidents before they happen.",
+                 "p": "Veritas provides practical, experience-based security consulting to help organizations in Columbia, Lexington and across South Carolina identify vulnerabilities and prepare for critical incidents before they happen.",
                  "bullets": ["Security & Risk Assessments", "Workplace Violence Response Planning", "Security Policies & Procedures"]},
              ]},
             {**NOT_SURE, "button": CTA},
@@ -181,11 +181,11 @@ CONFIG = {
 
         # 3. About
         {"slug": "about", "trail": [("About", "about")], "page_type": "AboutPage", "exact_title": True,
-         "title": "About Veritas Investigative Group | Lexington, SC",
+         "title": "About Veritas | Lexington & Columbia, SC Investigators", "exact_title": True,
          "meta": "Veritas Investigative Group brings the discipline and standards of federal criminal investigations to private investigative work throughout South Carolina.",
          "sections": [
             {"type": "hero", "plain": True, "h1": "About *Veritas Investigative Group*",
-             "paras": ["Veritas Investigative Group was founded to bring the same discipline, judgment, and standards used in federal criminal investigations to private investigative work throughout South Carolina - with the experience to support matters that reach beyond state and national borders.",
+             "paras": ["Veritas Investigative Group was founded to bring the same discipline, judgment, and standards used in federal criminal investigations to private investigative work in Lexington, Columbia and throughout South Carolina - with the experience to support matters that reach beyond state and national borders.",
                        "That standard didn't come from a training manual - it came from over two decades of working real cases, from patrol work through complex federal investigations. Veritas exists because individuals, attorneys, and businesses deserve investigators held to that same bar."]},
             {"type": "text", "id": "our-philosophy", "h2": "Our *Philosophy*", "motto_index": 0,
              "paras": ["Listen. Understand. Plan. Investigate. Report.",
@@ -219,11 +219,11 @@ CONFIG = {
 
         # 5. Contact
         {"slug": "contact", "trail": [("Contact", "contact")], "page_type": "ContactPage",
-         "title": "Contact a Private Investigator",
+         "title": "Contact a Lexington & Columbia, SC Private Investigator", "exact_title": True,
          "meta": f"Contact Veritas Investigative Group in Lexington, SC. Call {PHONE} or send a confidential request and we'll help you understand your options.",
          "sections": [
             {"type": "contact", "h1": "Tell Us About Your *Situation*",
-             "lead": "We'll help you understand your options and determine how Veritas can best assist.",
+             "lead": "We'll help you understand your options and determine how Veritas can best assist. Based in Lexington, serving Columbia and all of South Carolina.",
              "call_label": f"Call Veritas {PHONE}", "show_email": True},
             {"type": "numbered", "h2": "What Happens *Next?*", "items": [
                 ("1. Initial Consultation", "Discuss the situation, answer questions, clarify objectives, and determine whether and how Veritas can assist."),
@@ -235,11 +235,11 @@ CONFIG = {
         # 6. Private Investigations & Surveillance
         {"slug": S("pi"), "trail": svc_trail("pi"), "service": "Private Investigations & Surveillance",
          "service_offers": ["Domestic & Family Investigations", "Child Custody Investigations", "Missing Persons & Locate Services"],
-         "title": "Private Investigator & Surveillance in South Carolina",
+         "title": "Private Investigator & Surveillance | Columbia, SC", "exact_title": True,
          "meta": "Discreet surveillance, infidelity, child custody and missing persons investigations from a SLED-licensed private investigator in Lexington, SC.",
          "sections": [
             {"type": "hero", "h1": "Private Investigations & *Surveillance*",
-             "lead": "When you need clear, reliable information about a personal or family matter, Veritas provides thorough investigation and surveillance handled with discretion. Every case begins with a clear understanding of your goals and a plan built around them.",
+             "lead": "When you need clear, reliable information about a personal or family matter, Veritas provides thorough investigation and surveillance in Lexington, Columbia and across South Carolina, handled with discretion. Every case begins with a clear understanding of your goals and a plan built around them.",
              "buttons": [CTA]},
             {"type": "items", "h2": "What This *Covers*", "items": [
                 ("Domestic & Family Investigations", "Investigating suspected infidelity or verifying a partner's or family member's activities, conducted discreetly and documented in a way that gives you clear answers."),
@@ -270,11 +270,11 @@ CONFIG = {
         # 7. Attorney & Litigation Support
         {"slug": S("atty"), "trail": svc_trail("atty"), "service": "Attorney & Litigation Support",
          "service_offers": ["Witness & Subject Location", "Investigative Research & Evidence Development", "Civil & Criminal Litigation Support"],
-         "title": "Attorney & Litigation Support Investigator, SC",
+         "title": "Litigation Support Investigator | Columbia & Lexington", "exact_title": True,
          "meta": "Witness location, evidence development and civil and criminal defense investigation for SC attorneys, backed by state and federal court testimony.",
          "sections": [
             {"type": "hero", "h1": "Attorney & Litigation *Support*",
-             "lead": "Veritas supports attorneys and legal teams with investigative research that holds up under scrutiny, backed by firsthand courtroom experience testifying in both state and federal court. From locating witnesses to developing evidence, the work is built on the same standards used in federal criminal investigations.",
+             "lead": "Veritas supports attorneys and legal teams in Columbia, Lexington and across South Carolina with investigative research that holds up under scrutiny, backed by firsthand courtroom experience testifying in both state and federal court. From locating witnesses to developing evidence, the work is built on the same standards used in federal criminal investigations.",
              "buttons": [("Discuss a Case", "contact")]},
             {"type": "items", "h2": "What This *Covers*", "items": [
                 ("Witness & Subject Location", "Finding a witness who's moved, changed jobs, or gone quiet using licensed investigative databases, field verification, and direct-contact skip tracing, documented so the process can be explained if the location itself is ever challenged."),
@@ -305,11 +305,11 @@ CONFIG = {
         # 8. Insurance Investigations
         {"slug": S("ins"), "trail": svc_trail("ins"), "service": "Insurance Investigations",
          "service_offers": ["Claims Investigations", "Fraud Investigations", "Surveillance & Activity Verification"],
-         "title": "Insurance Investigations in South Carolina",
+         "title": "Insurance Investigations | Columbia & Lexington, SC", "exact_title": True,
          "meta": "Claims verification, insurance fraud investigations and activity-check surveillance for carriers, adjusters, SIU teams and MGAs across South Carolina.",
          "sections": [
             {"type": "hero", "h1": "Insurance *Investigations*",
-             "lead": "Veritas helps insurance carriers and adjusters verify claims and identify fraud through surveillance, activity verification, and clearly documented investigative reporting.",
+             "lead": "Veritas helps insurance carriers and adjusters in Columbia, Lexington and statewide verify claims and identify fraud through surveillance, activity verification, and clearly documented investigative reporting.",
              "buttons": [("Discuss a Claim", "contact")]},
             {"type": "items", "h2": "What This *Covers*", "items": [
                 ("Claims Investigations", "Independent verification of the facts behind a claim, providing carriers with objective, well-documented findings to support the claims decision process."),
@@ -340,11 +340,11 @@ CONFIG = {
         # 9. Corporate & Business Investigations
         {"slug": S("corp"), "trail": svc_trail("corp"), "service": "Corporate & Business Investigations",
          "service_offers": ["Internal & Workplace Investigations", "Employee Misconduct Investigations", "Corporate Due Diligence"],
-         "title": "Corporate & Workplace Investigations in South Carolina",
+         "title": "Workplace Investigations | Columbia & Lexington, SC", "exact_title": True,
          "meta": "Independent workplace, employee misconduct and internal investigations for South Carolina businesses, coordinated with HR and legal counsel.",
          "sections": [
             {"type": "hero", "h1": "Corporate & Business *Investigations*",
-             "lead": "Businesses face risk from within the organization and outside it. Veritas conducts workplace investigations, misconduct inquiries, and due diligence to help business leaders make informed decisions and protect their organizations.",
+             "lead": "Businesses face risk from within the organization and outside it. Veritas conducts workplace investigations, misconduct inquiries, and due diligence to help business leaders in Lexington, Columbia and across South Carolina make informed decisions and protect their organizations.",
              "buttons": [CTA]},
             {"type": "items", "h2": "What This *Covers*", "items": [
                 ("Internal & Workplace Investigations", "Independent, objective investigation of workplace complaints or incidents, conducted objectively and documented carefully in case the findings are later challenged."),
@@ -375,11 +375,11 @@ CONFIG = {
         # 10. Polygraph Services
         {"slug": S("poly"), "trail": svc_trail("poly"), "service": "Polygraph Services",
          "service_offers": ["Screening Examinations", "Single-Issue Examinations"],
-         "title": "Polygraph Examinations in South Carolina",
+         "title": "Polygraph Examinations | Columbia & Lexington, SC", "exact_title": True,
          "meta": "Screening and single-issue polygraph examinations by examiners with 25+ years of federal-level experience, for agencies, attorneys and private clients.",
          "sections": [
             {"type": "hero", "h1": "Polygraph *Services*",
-             "lead": "Veritas provides professional polygraph examinations for government agencies, international clients, attorneys, businesses, insurance carriers, and corporate and private clients. Veritas examiners have extensive experience conducting both standard and tailored screening examinations, as well as single-issue examinations, dependent on the facts, circumstances, and objectives of the matter.",
+             "lead": "Veritas provides professional polygraph examinations in Lexington, Columbia and across South Carolina for government agencies, international clients, attorneys, businesses, insurance carriers, and corporate and private clients. Veritas examiners have extensive experience conducting both standard and tailored screening examinations, as well as single-issue examinations, dependent on the facts, circumstances, and objectives of the matter.",
              "buttons": [CTA]},
             {"type": "text", "h2": "Our *Examiners*",
              "paras": ["Veritas examiners each bring 25+ years of federal-level experience across anti-terrorism, organized crime, narcotics, and Transnational Criminal Organization (TCO) investigations. Detailed examiner qualifications and CVs are available to prospective clients on request."]},
@@ -466,11 +466,11 @@ CONFIG = {
         # 13. Background & Due Diligence
         {"slug": S("bg"), "trail": svc_trail("bg"), "service": "Background & Due Diligence",
          "service_offers": ["Pre-Employment Screening & Background Checks", "Personal & Professional Background Checks", "Individual & Executive Due Diligence", "Corporate Due Diligence"],
-         "title": "Background Checks & Due Diligence in South Carolina",
+         "title": "Background Checks | Columbia & Lexington, SC", "exact_title": True,
          "meta": "Pre-employment screening, personal and executive background checks and corporate due diligence, verified by a licensed SC investigator.",
          "sections": [
             {"type": "hero", "h1": "Background & Due *Diligence*",
-             "lead": "From pre-employment screening to corporate due diligence, Veritas provides the background research individuals and organizations need to make informed decisions with confidence.",
+             "lead": "From pre-employment screening to corporate due diligence, Veritas provides the background research individuals and organizations in Lexington, Columbia and across South Carolina need to make informed decisions with confidence.",
              "buttons": [("Request a Background Investigation", "contact")]},
             {"type": "items", "h2": "What This *Covers*", "items": [
                 ("Pre-Employment Screening & Background Checks", "Verification of a candidate's background prior to hiring, conducted in compliance with applicable background screening laws."),
@@ -502,11 +502,11 @@ CONFIG = {
         # 14. Security Consulting & Risk Management
         {"slug": S("sec"), "trail": svc_trail("sec"), "service": "Security Consulting & Risk Management",
          "service_offers": ["Security & Risk Assessments", "Workplace Violence Response Planning", "Security Policies & Procedures"],
-         "title": "Security Consulting & Risk Assessments, SC",
+         "title": "Security Consulting | Columbia & Lexington, SC", "exact_title": True,
          "meta": "Security and risk assessments, workplace violence response planning and security policy reviews for hospitality and corporate clients in SC.",
          "sections": [
             {"type": "hero", "h1": "Security Consulting & Risk *Management*",
-             "lead": "Veritas provides practical, experience-based security consulting to help organizations identify vulnerabilities and prepare for critical incidents before they happen.",
+             "lead": "Veritas provides practical, experience-based security consulting to help organizations in Columbia, Lexington and across South Carolina identify vulnerabilities and prepare for critical incidents before they happen.",
              "buttons": [("Request a Security Assessment", "contact")]},
             {"type": "items", "h2": "What This *Covers*", "items": [
                 ("Security & Risk Assessments", "On-site or remote assessment of physical security, procedures, and vulnerabilities, with practical recommendations grounded in real investigative and law enforcement experience."),
