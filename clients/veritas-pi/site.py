@@ -104,7 +104,7 @@ CONFIG = {
         "gtm_id": "GTM-KF4BGX7C",
     },
     "reviews": [], "faqs": [],
-    "legal_pages": [("privacy-policy", "Privacy Policy")],   # DRAFT for client approval: clients/veritas-pi/legal/privacy-policy.md
+    "legal_pages": [("privacy-policy", "Privacy Policy")],   # approved by Mark Nov 30, 2026: clients/veritas-pi/legal/privacy-policy.md
 
     # ------------------------------------------------------------------ pages (same pages and order as GHL)
     "pages": [

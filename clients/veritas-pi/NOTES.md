@@ -111,3 +111,4 @@ No redirects, because nothing was live or indexed.
   - 12 phrases, applied everywhere each sentence appears (service pages, the Services hub summaries, the home split card and the contact lead).
   - 10 city page titles.
 - Option B removed (`clients/veritas-pi-b` deleted). Its stylesheet `core/sections-brief.css` and the `sx_options` stay in the kit. **Delete the `veritas-pi-b` Cloudflare Pages project.**
+- Nov 30: **Privacy Policy approved by Mark** ("Last updated: November 30, 2026"). **Logo:** launch with the current transparent cuts; better source files later. Email on the site: Mark to confirm. FCRA wording: still open.

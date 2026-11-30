@@ -1,4 +1,4 @@
-Last updated: November 2026
+Last updated: November 30, 2026
 
 Veritas Investigative Group ("Veritas," "we," "us") respects your privacy. This policy explains what information this website (veritaspigroup.com) collects, how we use it and the choices you have. It covers the website only. Information you share with Veritas during an engagement is handled under the terms of that engagement and applicable law.
 
