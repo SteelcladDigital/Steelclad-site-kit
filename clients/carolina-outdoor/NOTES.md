@@ -7,7 +7,7 @@ Domain: cosstormwater.com (registrar GoDaddy) · Email: Gmail · No GoHighLevel 
 - Preview: `python3 build.py carolina-outdoor --preview`
 - Forms: Web3Forms key `9b342499-…445c` (client's Gmail) → `/thank-you/`, pushes `generate_lead` to the dataLayer
 - Tracking: GTM `GTM-578PKL83` (GA4 goes inside GTM, see claude/gtm-ga4-client-setup.md)
-- Status: **approved for launch Nov 28, 2026.** Merged to `main`, `launched: True`. Cloudflare Pages project `carolina-outdoor` and the domain cutover are the remaining steps.
+- Status: **LIVE Nov 30, 2026.** Cloudflare Pages project `carolina-outdoor` (branch `main`); cosstormwater.com and www are Active custom domains. Nameservers harlee/kyle.ns.cloudflare.com (changed at GoDaddy Nov 30, DNSSEC off). GHL `lc` Mailgun records not carried over.
 
 ## Before launch: must do (blockers)
 
