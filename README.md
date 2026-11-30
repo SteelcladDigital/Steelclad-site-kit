@@ -46,8 +46,10 @@ Everything about a site's look and structure lives in that client's `site.py`.
 
 **Optional sections**
 - `tiers`: plans, packages, memberships or subscriptions, with an optional comparison table and plan-finder quiz
-- `areas`: city and service-area pages, for service-area businesses. Set `areas.footer: "compact"` (optional `footer_lead`) to list the towns as one wrapping line in the footer instead of one long link per row; use it once there are more than about 8 areas.
+- `areas`: city and service-area pages, for service-area businesses
+  - Footer: always compact (Steelclad standard). It shows a few plain town names plus "All service areas", never a "Service <City>, ST" link for every city page, because that reads as keyword stuffing. Pick the towns with `areas.footer_slugs` (default: the first `footer_count` pages, 5) and add one line with `areas.footer_note`. Set `areas.footer: "compact"` (optional `footer_lead`) to show the towns as one wrapping line instead of a short list.
 - `resource`: a guide or calendar page that earns links
+- `industries`: a "who we serve" hub plus one page per industry (for businesses that serve several kinds of customers, like an agency). Adds an Industries menu, an `"industries"` home section (add it to `home.order`), a "Who we do this for" line on every service page, and a sidebar link on any blog post tagged `industries: <slug>`. Each page takes `slug, name, icon, short, title, meta, h1, lead, examples, challenges_title, challenges, focus_title, focus, services` (service slugs), optional `plan_html` and `faqs`. Hub: `hub_slug, nav_label, hub_title, hub_meta, hub_h1, hub_lead, home_title`, optional `home_lead, hub_body_html, hub_faqs`. Reference: `clients/steelclad-digital/`. Sites without the block build exactly as before.
 - Storefronts: add `address.street` and `hours_table` to get a "Visit us" block with directions instead of area pages
 
 **Home page order:** `home.order` sets which sections appear and in what order.
@@ -139,7 +141,10 @@ Launch check in this mode: the demo form and a missing `gtm_id` are blockers; th
 - `home.form` + `"form"` in `home.order`: the lead form right on the home page.
 - `tiers.items[].price` + `price_amount` (e.g. `"497"`): shows the price and adds it to the structured data as a monthly offer. `tiers.addons`: a priced add-ons list on the plans page.
 - `blog.category_prefix` (e.g. `blog/c`, GHL style) + `blog.categories`: category archive pages, so old category URLs keep working. Map each category name to a slug, or to `{slug, h1, title, lead, meta}`.
-- `business.legal_entity`, `founder`, `slogan`: extra organization structured data. `theme.colors.texture`: hero texture line color.
+- `business.legal_entity`, `founder`, `slogan`: extra organization structured data.
+- `business.credentials` ([(name, issuer, url)]) and `business.member_of` ([(org, url)]): certifications and memberships in the structured data (`hasCredential`, `memberOf`). `home.credentials` + `"credentials"` in `home.order`: linked credential cards on the home page.
+- `reviews_display: "carousel"` (+ optional `reviews_interval` ms, default 6000): reviews as a rotating carousel, 3 across on desktop, 2 on tablet, 1 on phones, with arrows, dots, swipe and keyboard; pauses on hover/focus/touch and stays still with reduced motion. Default is the static grid.
+- `areas.pages[]` overrides for regional or out-of-state pages: `region` (e.g. `"NC"`), `title`, `meta`, `h1`, `crumb`, `place_type` / `place_name` (schema areaServed). `zips` is optional. `theme.colors.texture`: hero texture line color.
 - Pages built with `noindex` (thank-you, 404) are left out of `sitemap.xml`.
 
 ## GoHighLevel integration
@@ -180,6 +185,8 @@ python3 build.py palmetto-pool --check
 - Send a real test lead and confirm it lands in GHL and the owner gets notified
 - GTM, the Google reviews link, the share image, and a text placeholder logo
 
+Until `"launched": True`, every page carries `noindex, nofollow`, so a `pages.dev` preview shared with the client can never compete with their current site in Google. Setting `launched` switches indexing on.
+
 Set `"launched": True` in the client's `site.py` when the domain points to Cloudflare. From then on, any blocker **stops the Cloudflare build**, so the live site keeps serving its last good version instead of shipping a broken form or a 404.
 
 ## Deploying (Cloudflare Pages, free)
@@ -215,3 +222,27 @@ How it behaves:
 4. Custom domain added. Set `"launched": True` and push.
 5. Live test: submit the form, confirm the GHL contact and owner notification arrive, and check the chat widget.
 6. Search Console: verify the site and submit `sitemap.xml`. Then update the GBP website link and the Social Planner RSS feed.
+
+## Claude Code hooks (`.claude/`)
+
+When Claude Code works in this repo, `.claude/settings.json` runs these checks automatically:
+
+| Hook | When | What it does |
+| :- | :- | :- |
+| `guard_scope.py` | Before any file edit | The first client a session edits becomes its client. Edits to another client's folder, or to `build.py` / `core/`, are blocked until you approve. |
+| `post_edit.py` | After any client or kit edit | Runs the deploy build (and the standards scan) right away. A kit edit rebuilds every client. |
+| `pre_push.py` | Before `git push` | Builds and scans every client the push changes (all of them if kit code changed). Blocks the push if a site won't build or a live site has a hard issue. |
+| `stop_gate.py` | When Claude tries to finish | Won't accept "done" while a touched site fails. Gives up after 3 tries and tells you what's left. |
+
+**Hard issues** (block live sites): build failure, GHL code left in a Web3Forms site, GTM missing from pages (or no `no_analytics` opt-out), placeholder text visitors can see.
+**Standards** (reported, not blocking): footer not compact, missing title / meta description / single H1, no committed `og-image.jpg`.
+
+Approve a blocked edit (lasts 4 hours):
+
+```bash
+python3 .claude/hooks/scope.py allow teal-outdoor   # another client's folder
+python3 .claude/hooks/scope.py allow core           # build.py / core/
+python3 .claude/hooks/scope.py status
+```
+
+Hooks catch Claude's Edit/Write tools; a file changed with a shell command skips the scope guard, but is still caught by the push check and the finish check.

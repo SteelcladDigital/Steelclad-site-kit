@@ -101,7 +101,7 @@ No redirects, because nothing was live or indexed.
 
 ## Cloudflare previews (Nov 24)
 - Both options get their own Pages project, built from branch `veritas-pi-group`. Option A: `veritas-pi` → `dist/veritas-pi`. Option B: `veritas-pi-b` → `dist/veritas-pi-b`.
-- `preview_noindex: True`: while `launched` is off, each `pages.dev` preview sends `X-Robots-Tag: noindex` and a disallow-all robots.txt. This clears itself when `launched: True` is set.
+- Until `launched: True`, the kit marks every page `noindex, nofollow` (kit-wide rule from main), so the pages.dev preview stays out of Google. (A Veritas-only `preview_noindex` switch was dropped in favor of it when main was merged on Nov 30.)
 - At launch: merge `veritas-pi-group` into main, switch the chosen project's production branch to `main`, delete the other project and client folder, then add the custom domain.
 
 ## Nov 30: Mark chose Option A
