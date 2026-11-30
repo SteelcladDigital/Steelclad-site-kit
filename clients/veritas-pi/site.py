@@ -494,7 +494,7 @@ CONFIG = {
             {"type": "faq", "h2": "Common *Questions*", "items": [
                 ("How is this different from an online background check service?", "Many online services return database records automatically, with little or no verification. Veritas conducts investigative research, working to verify, contextualize, and follow up on what the records show. Records can be incomplete or out of date, so findings are reported with any limitations noted."),
                 ("How long does a background investigation take?", "It depends on scope - a standard background check may take a few days, while corporate due diligence can take longer depending on complexity."),
-                ("Is this compliant with background screening laws like the FCRA?", "Yes - background screening is conducted in compliance with applicable federal and state law."),
+                ("Is this compliant with background screening laws like the FCRA?", "Veritas conducts background screening in accordance with applicable federal and state law, including the FCRA where it applies."),   # Mark's wording, Nov 30
             ]},
             {**NOT_SURE, "button": ("Request a Background Investigation", "contact")},
          ]},
