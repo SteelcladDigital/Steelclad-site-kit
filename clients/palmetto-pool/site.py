@@ -657,6 +657,9 @@ CONFIG = {
                 ("/blog042026/category/Lexington-SC", "/posts/category/lexington-sc-pool-care/"),
                 ("/blog042026/category/lexington-sc", "/posts/category/lexington-sc-pool-care/"),
                 ("/blog042026/category/pool-equipment", "/posts/category/pool-equipment/"),
+                ("/blog042026/category/pool-maintenance-tips", "/posts/category/pool-maintenance-tips/"),
+                ("/blog042026/category/Lexington-SC-pool-care", "/posts/category/lexington-sc-pool-care/"),
+                ("/blog042026/category/lexington-sc-pool-care", "/posts/category/lexington-sc-pool-care/"),
                 ("/blog042026/author/*", "/about/"),
                 ("/blog042026/*", "/blog/"),   # catch-all for anything else in the old 2026 blog folder (keep after the specific rules)
                 ("/blog042026", "/blog/"),
