@@ -39,6 +39,17 @@ Status (Nov 27, 2026): **LIVE, without the maintenance plans.** `launched: True`
   - git branch `palmetto-plans-preview` (frozen; `launched` is False there, so it's noindexed). Cloudflare Pages builds a branch preview for it at `palmetto-plans-preview.<project>.pages.dev`.
   - **To bring the plans back:** set `tiers.enabled` back to `True`, restore `"tiers"` and `"quiz"` in `home.order`, revert the copy changes (see the diff from `palmetto-plans-preview`), and remove the 302.
 
+## Search Console: soft 404 cleanup (Nov 30, 2026)
+
+- GSC's Page indexing report showed **22 "Soft 404"** URLs (first detected Oct 5). Every one was last crawled Sep 24 – Nov 2, so on the **old GHL site**, which answered missing pages with a 200.
+- 10 were already handled by the new build (`/contact` is a real page; 9 old root-level service URLs already 301).
+- **12 redirects added** for the rest:
+  - `/services/*2` duplicates (weekly, pump-filter, equipment-upgrades, liner)
+  - `/green-to-clean-pool-recovery` → the `/services/` page
+  - `/blog/pool-closing-october-lexington-sc` and `/posts/pool-service-guide` → their `/post/` URLs
+  - the old `/blog042026` folder: categories mapped to the matching `/posts/category/` page, `author/*` → `/about/`, anything else → `/blog/`
+- Next: after deploy, spot-check in URL Inspection (live test), then **Validate Fix** on the Soft 404 issue. Redirected URLs moving to "Page with redirect" is expected.
+
 ## Decisions from Steelclad (Nov 19, 2026)
 
 - **No GHL anywhere.** Each page's HTML has no GHL scripts, forms, chat, comments or links. The built site.js no longer ships the GHL native-form handler (kit now strips it unless `form_mode` is `native`). The only outside hosts in the HTML are Web3Forms, Google Tag Manager, Mike's Google review link, Facebook, Instagram and schema.org. Every old GHL-era URL is kept or 301-redirected, so nothing breaks.

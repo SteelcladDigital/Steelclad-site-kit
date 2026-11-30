@@ -631,5 +631,21 @@ CONFIG = {
                 ("/pool-pump-filter-repair", "/services/pool-pump-filter-repair/"),
                 ("/pool-equipment-upgrades", "/services/pool-equipment-upgrades/"),
                 ("/pool-liner-repair", "/services/pool-liner-repair/"),
+                ("/green-to-clean-pool-recovery", "/services/green-to-clean-pool-recovery/"),
+                # Search Console soft-404 report (Nov 30, 2026): old GHL duplicate service pages, blog paths and the 2026 blog folder
+                ("/services/weekly-pool-maintenance2", "/services/weekly-pool-maintenance/"),
+                ("/services/pool-pump-filter-repair2", "/services/pool-pump-filter-repair/"),
+                ("/services/pool-equipment-upgrades2", "/services/pool-equipment-upgrades/"),
+                ("/services/pool-liner-repair2", "/services/pool-liner-repair/"),
+                ("/blog/pool-closing-october-lexington-sc", "/post/pool-closing-october-lexington-sc/"),
+                ("/posts/pool-service-guide", "/post/pool-service-guide/"),
+                ("/blog042026/category/pooltips", "/posts/category/pool-maintenance-tips/"),
+                ("/blog042026/category/pool-maintenance", "/posts/category/pool-maintenance-tips/"),
+                ("/blog042026/category/Lexington-SC", "/posts/category/lexington-sc-pool-care/"),
+                ("/blog042026/category/lexington-sc", "/posts/category/lexington-sc-pool-care/"),
+                ("/blog042026/category/pool-equipment", "/posts/category/pool-equipment/"),
+                ("/blog042026/author/*", "/about/"),
+                ("/blog042026/*", "/blog/"),   # catch-all for anything else in the old 2026 blog folder (keep after the specific rules)
+                ("/blog042026", "/blog/"),
                 ("/servicesoldpage", "/services/"), ("/services-404059", "/services/")],
 }
