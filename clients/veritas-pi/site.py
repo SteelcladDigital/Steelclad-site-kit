@@ -200,9 +200,11 @@ CONFIG = {
          "meta": "Mark Henson founded Veritas Investigative Group after a career from patrol officer to federal Special Agent and Supervisory Special Agent.",
          "schema": [{"@type": "Person", "@id": "https://veritaspigroup.com/about/founder/#person", "name": "Mark Henson", "jobTitle": "Founder",
                      "worksFor": {"@id": "https://veritaspigroup.com/#business"}, "url": "https://veritaspigroup.com/about/founder/",
+                     "image": "https://veritaspigroup.com/assets/mark-henson.jpg",
                      "memberOf": [{"@type": "Organization", "name": n} for n in MEMBER_OF]}],
          "sections": [
             {"type": "hero", "plain": True, "h1": "Founder of *Veritas Investigative Group*",
+             "portrait": {"file": "mark-henson.jpg", "alt": "Mark Henson, founder of Veritas Investigative Group", "width": 560, "height": 700},
              "lead": "Veritas Investigative Group was founded by Mark Henson, who began his law enforcement career in 1998 as a uniformed patrol officer. His career progressed from local law enforcement to federal criminal investigations, including service as a Special Agent and Supervisory Special Agent, where he conducted and supervised complex criminal investigations throughout the United States and around the world."},
             {"type": "text", "h2": "Investigative *Experience*",
              "paras": ["Throughout his career, Mark Henson has conducted and supervised complex criminal investigations involving undercover operations, physical and electronic surveillance, confidential source management, high-risk operational planning, and intelligence development. His experience includes the use of specialized investigative techniques and technologies, including tracking systems and cellular data extraction and analysis, as well as the collection, evaluation, and preservation of evidence and coordination of investigations involving multiple agencies and jurisdictions throughout the United States and internationally. His work has included close, ongoing collaboration with prosecutors and defense attorneys, along with extensive experience providing testimony in both state and federal court."]},

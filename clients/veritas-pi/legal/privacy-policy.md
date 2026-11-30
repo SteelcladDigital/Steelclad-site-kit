@@ -48,9 +48,9 @@ We keep contact-form messages and related correspondence for as long as needed t
 
 We use reasonable measures to protect the information you send us, including encrypted (HTTPS) connections to this website. No method of transmission or storage is completely secure, so we cannot guarantee absolute security.
 
-## Children's privacy
+## Privacy of minors
 
-This website is not intended for children under 13, and we do not knowingly collect personal information from them.
+This website is not intended for anyone under 18, and we do not knowingly collect personal information from anyone under 18.
 
 ## Links to other websites
 

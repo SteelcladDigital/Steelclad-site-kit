@@ -979,6 +979,12 @@ class Site:
                 mark = f'<img class="sx-hero-mark is-img" src="{self.asset(cur, hm)}" alt="" aria-hidden="true" width="250" height="286">'
             else:
                 mark = (f'<svg class="sx-hero-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".35" aria-hidden="true">{self.SX_ICONS["shield"]}<path d="M8.6 8.2L12 16l3.4-7.8"/></svg>') if hm and s.get("tall") else ""
+            P = s.get("portrait")   # portrait: {"file", "alt", "width", "height"}: a photo beside the heading (e.g. founder headshot)
+            if P:
+                return (f'<section class="sx-hero has-portrait{" plain" if plain else ""}"{sid}><div class="sx-wrap sx-portrait-grid">'
+                        f'<figure class="sx-portrait"><img src="{self.asset(cur, P["file"])}" alt="{esc(P["alt"])}" width="{P.get("width", 560)}" height="{P.get("height", 700)}" fetchpriority="high"></figure>'
+                        f'<div><h1>{h1}</h1>' + "".join(f'<p class="sx-lead">{self.rich(cur, x)}</p>' for x in paras)
+                        + (f'<div class="sx-btns">{btns}</div>' if btns else "") + "</div></div></section>")
             return (f'<section class="sx-hero{" has-img" if has_img else ""}{" plain" if plain else ""}{" tall" if s.get("tall") else ""}"{style}{sid}>{mark}<div class="sx-wrap sx-narrow">'
                     f'<h1>{h1}</h1>' + "".join(f'<p class="sx-lead">{self.rich(cur, x)}</p>' for x in paras)
                     + (f'<div class="sx-btns">{btns}</div>' if btns else "") + "</div></section>")

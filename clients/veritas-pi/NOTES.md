@@ -103,3 +103,8 @@ No redirects, because nothing was live or indexed.
 - Both options get their own Pages project, built from branch `veritas-pi-group`. Option A: `veritas-pi` → `dist/veritas-pi`. Option B: `veritas-pi-b` → `dist/veritas-pi-b`.
 - `preview_noindex: True`: while `launched` is off, each `pages.dev` preview sends `X-Robots-Tag: noindex` and a disallow-all robots.txt. This clears itself when `launched: True` is set.
 - At launch: merge `veritas-pi-group` into main, switch the chosen project's production branch to `main`, delete the other project and client folder, then add the custom domain.
+
+## Nov 30: Mark chose Option A
+- Privacy Policy: minimum age changed from 13 to 18 (section renamed "Privacy of minors"). Still a draft pending Mark's final approval.
+- Founder page: Mark's headshot (`assets/mark-henson.jpg`, cropped 4:5 from `source/Mark_Henson_Profile_Picture.jpeg`) beside the hero heading, with a gold offset frame; stacks above the heading on phones. Added as `image` on the Person schema. Kit: hero `portrait` option.
+- Open: whether Mark wants the Option B Lexington/Columbia wording on Option A; then delete `clients/veritas-pi-b` and the `veritas-pi-b` Pages project.
