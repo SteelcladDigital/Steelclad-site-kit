@@ -645,7 +645,13 @@ CONFIG = {
                 ("/services/pool-equipment-upgrades2", "/services/pool-equipment-upgrades/"),
                 ("/services/pool-liner-repair2", "/services/pool-liner-repair/"),
                 *OLD_POST_PATHS,   # /posts/<slug> and /blog/<slug> for every post (old GHL blog URLs)
-                ("/post/palmettopoolsolutions.com/contact", "/contact/"),   # broken relative link from an old GHL post
+                ("/post/palmettopoolsolutions.com/contact", "/contact/"),
+                # old GHL category slugs under /posts/category/ (Cloudflare matching is case-sensitive, so these can't loop onto the lowercase pages)
+                ("/posts/category/Lexington-SC-pool-care", "/posts/category/lexington-sc-pool-care/"),
+                ("/posts/category/Lexington-SC", "/posts/category/lexington-sc-pool-care/"),
+                ("/posts/category/lexington-sc", "/posts/category/lexington-sc-pool-care/"),
+                ("/posts/category/pooltips", "/posts/category/pool-maintenance-tips/"),
+                ("/posts/category/pool-maintenance", "/posts/category/pool-maintenance-tips/"),   # broken relative link from an old GHL post
                 ("/blog042026/category/pooltips", "/posts/category/pool-maintenance-tips/"),
                 ("/blog042026/category/pool-maintenance", "/posts/category/pool-maintenance-tips/"),
                 ("/blog042026/category/Lexington-SC", "/posts/category/lexington-sc-pool-care/"),
