@@ -48,6 +48,7 @@ Status (Nov 27, 2026): **LIVE, without the maintenance plans.** `launched: True`
   - `/green-to-clean-pool-recovery` → the `/services/` page
   - `/blog/pool-closing-october-lexington-sc` and `/posts/pool-service-guide` → their `/post/` URLs
   - the old `/blog042026` folder: categories mapped to the matching `/posts/category/` page, `author/*` → `/about/`, anything else → `/blog/`
+- **"Page with redirect" (14 URLs) checked the same day.** That status is expected for old URLs. But 4 of them were redirects on the GHL site that would now 404: old `/posts/<slug>` and `/blog/<slug>` post URLs, and `/post/palmettopoolsolutions.com/contact` (a broken relative link). `site.py` now builds `/posts/<slug>` and `/blog/<slug>` → `/post/<slug>/` for **every** post from `posts/*.md`, so new posts are covered automatically. No Validate Fix is needed for "Page with redirect".
 - Next: after deploy, spot-check in URL Inspection (live test), then **Validate Fix** on the Soft 404 issue. Redirected URLs moving to "Page with redirect" is expected.
 
 ## Decisions from Steelclad (Nov 19, 2026)

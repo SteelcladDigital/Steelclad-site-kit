@@ -1,5 +1,12 @@
 """Palmetto Pool Solutions — client config for Steelclad Site Kit.
 Service-area business (no storefront). Build: python3 build.py palmetto-pool"""
+import glob as _glob, os as _os, re as _re
+
+# Old GHL blog paths: every post was also reachable at /posts/<slug> and /blog/<slug>.
+# Read the slugs from posts/*.md so new posts get both redirects automatically.
+_POST_SLUGS = sorted({m.group(1).strip() for f in _glob.glob(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "posts", "*.md"))
+                      for m in [_re.search(r"^slug:\s*(.+)$", open(f, encoding="utf-8").read(), _re.M)] if m})
+OLD_POST_PATHS = [(f"/{base}/{s}", f"/post/{s}/") for s in _POST_SLUGS for base in ("posts", "blog")]
 
 # ---------------------------------------------------------------- PLANS
 # NOTE: plan names/inclusions are a PROPOSAL built from services already on the
@@ -637,8 +644,8 @@ CONFIG = {
                 ("/services/pool-pump-filter-repair2", "/services/pool-pump-filter-repair/"),
                 ("/services/pool-equipment-upgrades2", "/services/pool-equipment-upgrades/"),
                 ("/services/pool-liner-repair2", "/services/pool-liner-repair/"),
-                ("/blog/pool-closing-october-lexington-sc", "/post/pool-closing-october-lexington-sc/"),
-                ("/posts/pool-service-guide", "/post/pool-service-guide/"),
+                *OLD_POST_PATHS,   # /posts/<slug> and /blog/<slug> for every post (old GHL blog URLs)
+                ("/post/palmettopoolsolutions.com/contact", "/contact/"),   # broken relative link from an old GHL post
                 ("/blog042026/category/pooltips", "/posts/category/pool-maintenance-tips/"),
                 ("/blog042026/category/pool-maintenance", "/posts/category/pool-maintenance-tips/"),
                 ("/blog042026/category/Lexington-SC", "/posts/category/lexington-sc-pool-care/"),
