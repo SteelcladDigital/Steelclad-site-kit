@@ -691,5 +691,8 @@ CONFIG = {
                 ("/stormwater-pond-repairs", "/services/stormwater-pond-repairs/"), ("/forestry-mulching", "/services/forestry-mulching/"),
                 ("/land-clearing", "/services/land-clearing/"), ("/drainage-ditch-maintenance", "/services/drainage-ditch-maintenance/"),
                 ("/erosion-repair", "/services/erosion-repair/"),
-                ("/blog/author/*", "/blog/"), ("/blog/tag/*", "/blog/"), ("/areas-we-serve", "/service-areas/")],
+                ("/blog/author/*", "/blog/"), ("/blog/tag/*", "/blog/"), ("/areas-we-serve", "/service-areas/"),
+                # old GHL short link for a blog post (was a GHL URL Redirect)
+                ("/b/what-is-sustainable-stormwater-management", "/post/what-is-sustainable-stormwater-management/"),
+                ("/b/*", "/blog/")],
 }
