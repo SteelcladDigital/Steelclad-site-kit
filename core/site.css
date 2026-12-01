@@ -411,3 +411,18 @@ a.chip{text-decoration:none;color:var(--c-secondary-deep)}a.chip:hover{backgroun
 .site-footer .fa-all{margin-top:14px;font-size:.9rem}
 .site-footer .fa-all a{color:var(--c-secondary)}
 .site-footer .fa-list li{margin-bottom:4px}
+
+/* team (team.members): agent cards */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px}
+.agent-card{background:#fff;border:1px solid var(--c-line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.agent-photo{position:relative;aspect-ratio:1/1;background:linear-gradient(135deg,var(--c-secondary-wash),var(--c-secondary));display:grid;place-items:center}
+.agent-photo img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.agent-initials{color:var(--c-primary-deep);opacity:.35;width:46%}.agent-initials svg{width:100%;height:auto;display:block}
+.agent-flag{position:absolute;left:14px;top:14px;background:var(--c-accent);color:var(--c-accent-text);font-weight:700;font-size:.8rem;padding:5px 12px;border-radius:99px}
+.agent-body{padding:20px 22px 24px}
+.agent-body h3{margin:0}
+.agent-role{margin:4px 0 12px;color:var(--c-secondary-deep);font-weight:700;font-size:.95rem}
+.agent-body .chips{margin-bottom:12px}
+.agent-contact{display:flex;flex-direction:column;gap:4px;font-weight:700}
+.agent-license{font-size:.82rem;color:var(--c-muted);margin-top:10px}
+.team-note{background:var(--c-secondary-wash);border-radius:var(--radius);padding:12px 18px;margin:0 0 22px;font-size:.95rem}

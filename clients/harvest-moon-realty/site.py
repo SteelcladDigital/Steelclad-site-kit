@@ -520,3 +520,46 @@ CONFIG = {
   "legal_pages": [("privacy", "Privacy Policy")],
   "redirects": [],
 }
+
+# ---------------------------------------------------------------- TEAM MOCKUP (two agents joining January 2027)
+# Off by default. Build the "what it could look like" preview with:  HMR_TEAM=1 python3 build.py harvest-moon-realty --preview
+# The two agent cards are PLACEHOLDERS (no names, photos or bios yet): never launch them as-is.
+import os as _os
+if _os.environ.get("HMR_TEAM"):
+    CONFIG["team"] = {
+        "enabled": True, "slug": "our-agents", "nav_label": "Our Agents", "about_nav": "About Barry",
+        "title": "Our Agents | Lexington, SC Real Estate Team",
+        "meta": "Meet the agents of Harvest Moon Realty in Lexington, SC: homes in Lexington and Richland counties and land across South Carolina, with no pressure.",
+        "h1": "Meet Our Agents", "grid_title": "The Harvest Moon team",
+        "lead": "A small, local team with one standard: honest, low-pressure help from your first question to the closing table.",
+        "note": "Preview: two agents join Harvest Moon Realty in January 2027. Their names, photos and bios go in these cards once they're on board.",
+        "home_eyebrow": "Our team", "home_title": "A small team, the same Harvest Moon standard",
+        "home_lead": "Barry and the Harvest Moon agents work Lexington and Richland counties, and land across South Carolina.",
+        "home_cta": "Meet our agents",
+        "body_html": "<h2>One standard, whoever you work with</h2><p>Every Harvest Moon agent works the way Barry always has: low-pressure, honest about the pitfalls and the advantages, and on your side from start to finish. Barry stays involved as the broker, so you get a local agent's attention with 35+ years of experience behind it.</p>"
+                     "<h2>Not sure who to call?</h2><p>Call or text the office at (803) 309-9521, or send a note and choose “No preference.” We'll match you with the agent who fits what you're looking for.</p>",
+        "aside_title": "Not sure who to call?", "aside_text": "Call or text the office and we'll connect you with the right agent.",
+        "members": [
+            {"id": "barry-keith", "name": "Barry Keith", "role": "Owner, Harvest Moon Realty", "photo": "photos/barry-keith-crop.webp",
+             "focus": ["Land & acreage", "First-time buyers", "Lake Murray"],
+             "bio": "Investing in South Carolina real estate since 1989 and licensed since 2003. Barry's favorite clients are first-time buyers and land buyers, and he works land deals across the whole state.",
+             "phone": "(803) 309-9521", "tel": "+18033099521", "email": "barry@harvestmoonrealty.com", "license": "SC license #43236"},
+            {"id": "agent-2", "name": "New Agent", "role": "Real Estate Agent", "flag": "Joining January 2027", "placeholder": True,
+             "focus": ["Focus area", "Communities served"],
+             "bio": "Placeholder: a 2–3 sentence bio in the agent's own words: background, why they love real estate, and the buyers or areas they know best.",
+             "phone": "(803) 000-0000", "email": "name@harvestmoonrealty.com", "license": "SC license #"},
+            {"id": "agent-3", "name": "New Agent", "role": "Real Estate Agent", "flag": "Joining January 2027", "placeholder": True,
+             "focus": ["Focus area", "Communities served"],
+             "bio": "Placeholder: a 2–3 sentence bio in the agent's own words: background, why they love real estate, and the buyers or areas they know best.",
+             "phone": "(803) 000-0000", "email": "name@harvestmoonrealty.com", "license": "SC license #"},
+        ],
+    }
+    CONFIG["home"]["order"] = ["trust", "search", "services", "why", "team", "reviews", "steps", "areas", "faq", "cta"]
+    C = CONFIG["contact"]
+    C.update({"selects": [("Who would you like to work with?", ["No preference: match me with the right agent", "Barry Keith", "New Agent (January 2027)", "New Agent (January 2027) "])],
+              "select_names": {"Who would you like to work with?": "agent"},
+              "submit": "Send", "note": "No pressure, no obligation. Your agent will reply personally.",
+              "success": "Thanks! We got your note and your agent will reach out personally.",
+              "next_steps": ["Your agent replies personally", "A no-pressure conversation about what you want", "Showings or land visits when you're ready"]})
+    CONFIG["labels"]["aside_title"] = "Talk with us"
+    CONFIG["labels"]["aside_text"] = "Call or text and you'll talk with a real person in our Lexington office. No call center, no pressure."

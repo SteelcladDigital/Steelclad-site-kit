@@ -101,7 +101,9 @@ Barry thinks he has no reviews, but his Google profile has **11 reviews, 5.0 sta
 
 ## Upcoming: two agents joining (January 2027)
 
-Barry said on Nov 25 that two agents are joining the brokerage in January. Launch as-is (Barry-centered); add them once they've actually transferred their licenses to Harvest Moon Realty:
+Barry said on Nov 25 that two agents are joining the brokerage in January.
+
+**Team mockup (Dec 1):** build with `HMR_TEAM=1 python3 build.py harvest-moon-realty --preview` (published as "Harvest Moon Realty – Team Preview (January)": https://claude.ai/artifact/215iy6vG44DiwUB2Q48FuK). Adds /our-agents/ (cards: photo, role, focus chips, bio, phone, email, license), an "Our team" section on the home page, About ▾ dropdown, Person schema for real agents only, and a "Who would you like to work with?" field on the contact form. The two agent cards are placeholders. When they join: fill in `CONFIG["team"]` members, drop `placeholder`/`flag`, and make the block unconditional. Barry's card uses a crop of the photo with Beth until he sends a solo headshot; his title says "Owner" until broker-in-charge is confirmed. Launch as-is (Barry-centered); add them once they've actually transferred their licenses to Harvest Moon Realty:
 - [ ] "Our Agents" page: photo, bio, phone/email, license #, areas or specialties for each (get from each agent)
 - [ ] Update the About story and a few "I/me" lines to "we" where it's about the brokerage (keep Barry's personal voice on his own page)
 - [ ] Schema: RealEstateAgent organization with each agent as an employee (Person)

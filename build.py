@@ -147,7 +147,8 @@ class Site:
         self.rh = f'tel:{self.b["tel"]}' if self.has_phone else f'mailto:{self.b.get("email", "")}'
         self.rt = self.b["phone"] if self.has_phone else self.b.get("email", "")
         self.reach_verb = self.L.get("reach_verb", "Call or text" if self.has_phone else "Email")
-        S = self.c.get("search") or {}; self.search = S if S.get("enabled") else None   # search: IDX / MLS listing-search pages
+        S = self.c.get("search") or {}; self.search = S if S.get("enabled") else None
+        T = self.c.get("team") or {}; self.team = T if T.get("enabled") else None   # team: an agents / staff page with Person cards   # search: IDX / MLS listing-search pages
         self.cta = self.c["contact"].get("slug", "contact"); self.noindex = set()   # every CTA button points at the primary lead page
         self.posts = []
         if self.blog:
@@ -290,7 +291,10 @@ class Site:
         if G and G.get("in_nav", True): items.append(f'<li><a class="nl" href="{self.href(cur,G["slug"])}"{ca(G["slug"])}>{esc(G["nav_label"])}</a></li>')
         if self.resource: items.append(f'<li><a class="nl" href="{self.href(cur,self.resource["slug"])}"{ca(self.resource["slug"])}>{esc(self.resource["nav_label"])}</a></li>')
         if self.blog: items.append(f'<li><a class="nl" href="{self.href(cur,self.blog["index_slug"])}"{ca(self.blog["index_slug"])}>{esc(self.blog["nav_label"])}</a></li>')
-        items.append(f'<li><a class="nl" href="{self.href(cur,"about")}"{ca("about")}>About</a></li>')
+        if self.team:
+            items.append(f'<li><a class="nl" href="{self.href(cur,"about")}"{ca("about")}>About ▾</a><ul class="dropdown"><li><a href="{self.href(cur,"about")}">{esc(self.team.get("about_nav","About"))}</a></li><li><a href="{self.href(cur,self.team["slug"])}">{esc(self.team["nav_label"])}</a></li></ul></li>')
+        else:
+            items.append(f'<li><a class="nl" href="{self.href(cur,"about")}"{ca("about")}>About</a></li>')
         promise = f'<span class="promise"><span class="dot"></span><span>{esc(L["topbar_promise"])}</span></span>' if L.get("topbar_promise") else "<span></span>"
         return f'''<a class="skip" href="#main">Skip to content</a>
 <div class="topbar"><div class="wrap">{promise}<span><span class="hide-sm">{esc(b["hours_text"])} · </span><a href="{self.rh}">{esc(L["phone_prefix"])} {esc(self.rt)}</a></span></div></div>
@@ -328,7 +332,7 @@ class Site:
             addr = b["address"]; street = f'{esc(addr["street"])}<br>' if addr.get("street") else ""
             col3 = f'<div><h4>Visit</h4><p>{street}{esc(addr["locality"])}, {addr["region"]} {addr.get("zip","")}</p><p>{esc(b["hours_text"])}</p></div>'
         social = "".join(f'<a href="{u}" aria-label="{k.title()}">{icon("fb" if k=="facebook" else "ig")}</a>' for k, u in b.get("social", {}).items() if u and k in ("facebook", "instagram"))
-        company = [("about", "About Us"), (self.cta, L["cta"])]
+        company = [("about", "About Us")] + ([(self.team["slug"], self.team["nav_label"])] if self.team else []) + [(self.cta, L["cta"])]
         if self.resource: company.insert(1, (self.resource["slug"], self.resource["nav_label"]))
         if self.c.get("gallery_page"): company.insert(1, (self.c["gallery_page"]["slug"], self.c["gallery_page"]["nav_label"]))
         if self.blog: company.insert(1, (self.blog["index_slug"], self.blog["nav_label"]))
@@ -517,6 +521,11 @@ class Site:
         g = h.get("gallery")
         S["gallery"] = (f'<section><div class="wrap"><div class="section-head"><span class="eyebrow">{esc(g.get("eyebrow","Our work"))}</span><h2>{esc(g["title"])}</h2>'
                         + (f'<p>{esc(g["lead"])}</p>' if g.get("lead") else "") + '</div>' + self.photo_grid(cur, g["photos"]) + '</div></section>') if g else ""
+        if self.team:
+            TM = self.team
+            S["team"] = (f'<section><div class="wrap"><div class="section-head center"><span class="eyebrow">{esc(TM.get("home_eyebrow","Our team"))}</span><h2>{esc(TM["home_title"])}</h2><p class="lead">{esc(TM["home_lead"])}</p></div>'
+                         f'<div class="team-grid">{"".join(self.agent_card("", a, short=True) for a in TM["members"])}</div>'
+                         f'<p style="text-align:center;margin-top:26px"><a class="btn btn-outline" href="{self.href("",TM["slug"])}">{esc(TM.get("home_cta","Meet the team"))} →</a></p></div></section>')
         S["reviews"] = f'<section class="bg-sand"><div class="wrap"><div class="section-head center"><span class="eyebrow">Reviews</span><h2>{esc(L["reviews_title"])}</h2></div>{self.reviews_block()}</div></section>' if self.c["reviews"] else ""
         if self.areas:
             S["areas"] = f'<section class="bg-sand"><div class="wrap"><div class="section-head center"><span class="eyebrow">{esc(self.areas["nav_label"])}</span><h2>{esc(self.areas["home_title"])}</h2></div>{self.area_block(cur)}</div></section>'
@@ -772,6 +781,34 @@ class Site:
         return (f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{esc(B["title"])}</title>'
                 f'<link>{self.canon(B["index_slug"])}</link><description>{esc(B["meta"])}</description>{items}</channel></rss>')
 
+    def agent_card(self, cur, a, short=False):
+        """One team member card: photo (or initials), name, role, focus chips, phone/email, license, bio."""
+        ph = (f'<img src="{self.asset(cur, a["photo"])}" alt="{esc(a["name"])}" width="400" height="400" loading="lazy">' if a.get("photo")
+              else '<span class="agent-initials" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.6 4.2-7.2 8.5-7.2s7.7 2.6 8.5 7.2z"/></svg></span>')
+        chips = "".join(f'<span class="chip">{esc(x)}</span>' for x in a.get("focus", []))
+        contact = ""
+        if not short:
+            if a.get("phone"): contact += f'<a href="tel:{a.get("tel", a["phone"])}">{esc(a["phone"])}</a>'
+            if a.get("email"): contact += f'<a href="mailto:{a["email"]}">{esc(a["email"])}</a>'
+        flag = f'<span class="agent-flag">{esc(a["flag"])}</span>' if a.get("flag") else ""
+        lic = f'<p class="agent-license">{esc(a["license"])}</p>' if a.get("license") else ""
+        return (f'<article class="agent-card" id="{esc(a.get("id",""))}"><div class="agent-photo">{ph}{flag}</div><div class="agent-body"><h3>{esc(a["name"])}</h3><p class="agent-role">{esc(a["role"])}</p>'
+                f'{f"<div class=chips>{chips}</div>" if chips else ""}'
+                + ("" if short else f'<p>{esc(a.get("bio",""))}</p>{f"<p class=agent-contact>{contact}</p>" if contact else ""}{lic}')
+                + '</div></article>')
+
+    def team_page(self):
+        TM = self.team; cur = TM["slug"]; trail = self.trail((TM["nav_label"], cur)); b = self.b
+        note = f'<p class="team-note">{esc(TM["note"])}</p>' if TM.get("note") else ""
+        body = self.page_hero(cur, trail, TM["h1"], esc(TM["lead"])) + f'''
+<section><div class="wrap"><div class="section-head"><h2>{esc(TM.get("grid_title", "The team"))}</h2></div>{note}<div class="team-grid">{"".join(self.agent_card(cur, a) for a in TM["members"])}</div></div></section>
+<section class="bg-sand"><div class="wrap layout-side"><div class="prose">{TM.get("body_html","")}</div>
+<aside class="aside"><h3>{esc(TM.get("aside_title", self.L["aside_title"]))}</h3><p>{esc(TM.get("aside_text", self.L["aside_text"]))}</p><a class="phone" href="tel:{b["tel"]}">{b["phone"]}</a>
+<a class="btn btn-gold" href="{self.href(cur,self.cta)}">{esc(self.L["cta"])}</a></aside></div></section>{self.cta_band(cur)}'''
+        people = [{"@type": "Person", "name": a["name"], "jobTitle": a["role"], "worksFor": {"@id": self.D + "/#business"}} for a in TM["members"] if not a.get("placeholder")]
+        sch = [{"@type": "AboutPage", "@id": self.canon(cur) + "#page", "url": self.canon(cur), "name": TM["h1"], "about": {"@id": self.D + "/#business"}}] + people
+        self.pages[cur] = self.page(cur, TM["title"], TM["meta"], body, sch, trail)
+
     def about_page(self):
         A = self.c["about"]; cur = "about"; trail = self.trail(("About", cur))
         ph = A.get("photo")   # about.photo: owner/team photo beside the story; about.photos: a work gallery section
@@ -965,6 +1002,7 @@ class Site:
 
     # ============================================================== write
     def build(self):
+        if self.team: self.team_page()
         self.home(); self.services_hub(); self.about_page(); self.contact_page(); self.legal_pages(); self.thank_you_page()
         for lp in self.c.get("lead_pages", []): self.contact_page(lp)
         if self.c.get("gallery_page"): self.gallery_page()
