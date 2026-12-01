@@ -555,7 +555,7 @@ CONFIG = {
     "trust": [("doc", "Published pricing", "Plans from $497/mo, on this site"), ("calendar", "Month-to-month", "No long-term contracts, ever"),
               ("users", "Owner-operated", "Same person, every time"), ("shield", "You own it all", "Site, domain, accounts, data")],
     "why": {"eyebrow": "Why Steelclad",
-            "quote_html": "Contracts, junior account reps and reports full of impressions. <em>That's not marketing. That's an invoice.</em>",
+            "quote_html": "Finally, a marketing agency that works like a partner, <em>not an invoice.</em>",
             "body": "Most local business owners have been burned by an agency at least once, or worry they will be. We built Steelclad to be the agency you can trust: transparent prices, no lock-in, and success measured in customers, not vanity metrics.",
             "items": [("users", "You work with the owner.", "No junior account managers or rotating contacts. The person on your strategy call runs your marketing."),
                       ("layers", "Foundation first.", "Website, Google profile and listings working together before a dollar goes to ads."),
