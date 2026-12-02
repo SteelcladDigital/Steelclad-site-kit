@@ -118,4 +118,5 @@ No redirects, because nothing was live or indexed.
 - DNS moved from GoDaddy to Cloudflare (Microsoft 365 email records kept, all DNS only; GoDaddy Website Builder A records and old www CNAME removed).
 - Pages project `veritas-pi`: production branch `main`; custom domains veritaspigroup.com + www.
 - `"launched": True`: pages are now `index, follow`; any launch blocker stops the build.
+- www → root: Cloudflare Redirect Rule (template "Redirect from WWW to root", 301, query string kept), tested Dec 2.
 - Next: GTM GA4 tags and publish, one test lead, GSC + Bing + sitemap, delete GHL sub-account, 30-day indexing check (about Jan 1, 2027).
