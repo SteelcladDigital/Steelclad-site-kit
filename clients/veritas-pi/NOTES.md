@@ -122,3 +122,4 @@ No redirects, because nothing was live or indexed.
 - Next: GTM GA4 tags and publish, one test lead, GSC + Bing + sitemap, delete GHL sub-account, 30-day indexing check (about Jan 1, 2027).
 - Tracking: GTM `GTM-KF4BGX7C` (in the site), GA4 Measurement ID **`G-TZJWED6EMT`** (in a GTM tag only, never in the site). Events: `generate_lead` (after a confirmed Web3Forms send), `phone_click` (tel: links). Mark both as key events in GA4 24–48h after publishing.
 - GTM Version 2 published Dec 2, 2026 10:59 AM ("Add Google tag, GA4 event tags, triggers"): GA4 – Google Analytics (Initialization – All Pages), GA4 Event – generate_lead, GA4 Event – phone_click. Next: mark both as key events in GA4 after 24–48h; set data retention to 14 months.
+- Dec 2: Professional Affiliations (Founder page + Person schema) cut to Mark's two: SCALI and DEAFNA (Drug Enforcement Association of Federal Narcotics Agents). NALI, ACFE, NCISS and WAPI removed until he joins.

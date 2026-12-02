@@ -34,9 +34,9 @@ CREDS = [
     ("world", "Domestic & International Investigative Experience", ""),
 ]
 
-MEMBER_OF = ["South Carolina Association of Legal Investigators (SCALI)", "National Association of Legal Investigators (NALI)",
-             "Association of Certified Fraud Examiners (ACFE)", "National Council of Investigation & Security Services (NCISS)",
-             "World Association of Professional Investigators (WAPI)"]
+# Updated Dec 2, 2026 per Mark: only these two for now; he'll send more as he joins.
+MEMBER_OF = ["South Carolina Association of Legal Investigators (SCALI)",
+             "Drug Enforcement Association of Federal Narcotics Agents (DEAFNA)"]
 
 CONFIG = {
     "layout": "sections",
