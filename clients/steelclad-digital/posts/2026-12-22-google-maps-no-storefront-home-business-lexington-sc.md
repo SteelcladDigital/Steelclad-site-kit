@@ -8,7 +8,7 @@ category: Local SEO
 services: google-business-profile, local-seo, website-design
 areas: digital-marketing-lexington-sc, digital-marketing-cayce-sc, digital-marketing-chapin-sc
 industries: restaurant-retail-marketing, professional-services-marketing
-draft: false
+draft: true
 ---
 
 A lot of the Midlands' best small businesses don't have a front door. The custom cake baker working out of her kitchen in Lexington. The food truck that parks at a different brewery every weekend. The mobile bartender, the photographer, the dog groomer with a van, the notary, the home inspector working from a home office in Chapin.

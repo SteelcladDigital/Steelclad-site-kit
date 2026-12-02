@@ -8,7 +8,7 @@ category: Local SEO
 services: google-business-profile, local-seo
 areas: digital-marketing-lexington-sc, digital-marketing-columbia-sc, digital-marketing-irmo-sc
 industries: professional-services-marketing
-draft: false
+draft: true
 ---
 
 Most professional firms in Lexington get a lot of their business from referrals. A past client tells a friend, "Call her, she did our inspection and she was great." That's the best lead there is.

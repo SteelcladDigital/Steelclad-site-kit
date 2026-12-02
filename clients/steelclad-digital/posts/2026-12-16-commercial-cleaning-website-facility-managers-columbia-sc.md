@@ -8,7 +8,7 @@ category: Lead Generation
 services: website-design, local-seo, review-management
 areas: digital-marketing-columbia-sc, digital-marketing-west-columbia-sc, digital-marketing-lexington-sc
 industries: commercial-services-marketing
-draft: false
+draft: true
 ---
 
 An office manager in Columbia has had it. The current cleaning company missed the trash again, the breakroom floor is sticky, and her boss just said, "Get three quotes and let's switch after the first of the year."
