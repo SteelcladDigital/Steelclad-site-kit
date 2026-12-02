@@ -40,6 +40,7 @@ MEMBER_OF = ["South Carolina Association of Legal Investigators (SCALI)", "Natio
 
 CONFIG = {
     "layout": "sections",
+    "launched": True,   # live on veritaspigroup.com since Dec 2, 2026 (approved by Mark): launch blockers now STOP the build
     "business": {
         "name": "Veritas Investigative Group",
         "legal_name": "Veritas Investigative Group",

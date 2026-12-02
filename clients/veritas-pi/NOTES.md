@@ -113,3 +113,9 @@ No redirects, because nothing was live or indexed.
 - Option B removed (`clients/veritas-pi-b` deleted). Its stylesheet `core/sections-brief.css` and the `sx_options` stay in the kit. **Delete the `veritas-pi-b` Cloudflare Pages project.**
 - Nov 30: **Privacy Policy approved by Mark** ("Last updated: November 30, 2026"). **Logo:** launch with the current transparent cuts; better source files later. Email on the site: Mark to confirm. FCRA wording: still open.
 - Nov 30: **FCRA resolved.** Mark kept the "What This Covers" line as is and replaced the FAQ answer with: "Veritas conducts background screening in accordance with applicable federal and state law, including the FCRA where it applies." The FAQPage schema uses the same text.
+
+## Dec 2, 2026: LIVE on veritaspigroup.com
+- DNS moved from GoDaddy to Cloudflare (Microsoft 365 email records kept, all DNS only; GoDaddy Website Builder A records and old www CNAME removed).
+- Pages project `veritas-pi`: production branch `main`; custom domains veritaspigroup.com + www.
+- `"launched": True`: pages are now `index, follow`; any launch blocker stops the build.
+- Next: GTM GA4 tags and publish, one test lead, GSC + Bing + sitemap, delete GHL sub-account, 30-day indexing check (about Jan 1, 2027).
