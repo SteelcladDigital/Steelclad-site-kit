@@ -121,3 +121,4 @@ No redirects, because nothing was live or indexed.
 - www → root: Cloudflare Redirect Rule (template "Redirect from WWW to root", 301, query string kept), tested Dec 2.
 - Next: GTM GA4 tags and publish, one test lead, GSC + Bing + sitemap, delete GHL sub-account, 30-day indexing check (about Jan 1, 2027).
 - Tracking: GTM `GTM-KF4BGX7C` (in the site), GA4 Measurement ID **`G-TZJWED6EMT`** (in a GTM tag only, never in the site). Events: `generate_lead` (after a confirmed Web3Forms send), `phone_click` (tel: links). Mark both as key events in GA4 24–48h after publishing.
+- GTM Version 2 published Dec 2, 2026 10:59 AM ("Add Google tag, GA4 event tags, triggers"): GA4 – Google Analytics (Initialization – All Pages), GA4 Event – generate_lead, GA4 Event – phone_click. Next: mark both as key events in GA4 after 24–48h; set data retention to 14 months.
