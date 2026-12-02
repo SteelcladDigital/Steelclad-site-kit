@@ -64,7 +64,7 @@ SERVICES = [
         "icon": "drop",
         "title": "Retention Pond Maintenance in Lexington, SC",
         "meta": "Retention pond maintenance in Lexington & Columbia, SC: bank mowing, aquatic weed control, outlet clearing, dredging and repairs, with visit records.",
-        "h1": "Retention &amp; Detention Pond Maintenance in Lexington, SC",
+        "h1": "Retention & Detention Pond Maintenance in Lexington, SC",
         "lead": "Stormwater ponds are infrastructure, and the county expects them maintained. We keep banks mowed, woody growth off the embankments, weeds out of the water and outlets clear, handle dredging and repairs when they're needed, and document every visit so you're ready when the inspection letter arrives.",
         "included_title": "Pond services, start to finish",
         "included": [
@@ -101,7 +101,7 @@ SERVICES = [
         "icon": "truck",
         "title": "Right-of-Way Maintenance in Lexington, SC",
         "meta": "Right-of-way mowing, brush clearing and licensed vegetation control for municipalities, utilities and commercial owners in Lexington County & the Midlands.",
-        "h1": "Right-of-Way Maintenance in Lexington County &amp; the Midlands",
+        "h1": "Right-of-Way Maintenance in Lexington County & the Midlands",
         "lead": "Mowing, brush clearing and licensed vegetation control on a schedule built around your cycle and your compliance requirements. You get records of the work, and you talk directly to the owner, not a dispatcher.",
         "included_title": "Right-of-way services",
         "included": [
@@ -225,7 +225,7 @@ SERVICES = [
         "icon": "tool",
         "title": "Tree Trimming & Removal in Lexington, SC",
         "meta": "Tree trimming, tree removal and hazardous limb removal in Lexington, SC. We haul everything off and leave the property clean. Free written estimates.",
-        "h1": "Tree Trimming &amp; Removal in Lexington, SC",
+        "h1": "Tree Trimming & Removal in Lexington, SC",
         "lead": "Dead wood down, property cleaned up. We trim and remove trees safely, then haul off every branch, log and leaf, so you're not left with a mess.",
         "included_title": "Tree services",
         "included": [
@@ -284,7 +284,7 @@ SERVICES = [
         "icon": "layers",
         "title": "Fence Installation & Repair in Lexington, SC",
         "meta": "Wood and vinyl privacy fence installation, gates and fence repair in Lexington, SC, for homes and commercial properties. Free written estimates.",
-        "h1": "Fence Installation &amp; Repair in Lexington, SC",
+        "h1": "Fence Installation & Repair in Lexington, SC",
         "lead": "Privacy, security and a clean property line. We install wood and vinyl privacy fences and gates, repair what's already there, and clean up completely when we're done.",
         "included_title": "Fence services",
         "included": [

@@ -1205,6 +1205,9 @@ class Site:
         """Returns (blockers, warnings). Blockers = things that lose leads, break URLs or show placeholder text."""
         ig = self.c.get("integrations", {}); B, W = [], []
         mode = self.form_mode()
+        # double-encoded text (e.g. "&amp;" typed into a field the kit escapes) shows up on the page as a literal "&amp;"
+        dbl = sorted(p or "/" for p, h in self.pages.items() if re.search(r"&amp;(amp|lt|gt|quot|#\d+);", h))
+        if dbl: B.append("Double-encoded text (a literal '&amp;' etc. shows on the page) on: " + ", ".join("/" + x.strip("/") + ("/" if x.strip("/") else "") for x in dbl[:8]) + ". Type a plain '&' in that site.py field.")
         want = ig.get("form_mode")
         if mode == "demo":
             hint = {"web3forms": "Set integrations.web3forms_access_key (web3forms.com > create an access key for the owner's email).",
