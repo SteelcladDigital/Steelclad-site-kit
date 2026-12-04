@@ -353,7 +353,7 @@ AREAS = [
             ("Homeowners, too", "Weekly mowing, beds, weed control, fences and tree work for Lexington homes."),
         ],
         "faqs": [
-            ("Are you based in Lexington, SC?", "Yes. Teal Outdoor Services is a Lexington, SC company, and Lexington is the center of our service area. Call or text (803) 240-8356."),
+            ("Are you local to Lexington, SC?", "Yes. Teal Outdoor Services is a Lexington County company based in nearby Gilbert, and the Lexington area is the center of our service area. Call or text (803) 240-8356."),
         ],
     },
     {
@@ -526,7 +526,7 @@ REVIEWS = [
 
 GENERAL_FAQS = [
     ("How do your free estimates work?", "Tell us about the property and the work you need by form, call or text. Many jobs can be ballpark-priced from photos; larger projects get an on-site walkthrough. Either way, you get a written estimate before any work starts."),
-    ("What areas do you serve?", "We're based in Lexington, SC and serve Lexington County and the Midlands: Lexington, West Columbia, Cayce, Irmo, Chapin, Gilbert, Batesburg-Leesville, Gaston, Swansea, Columbia, Newberry, Prosperity and Aiken County. Not on the list? Ask. We may already be nearby."),
+    ("What areas do you serve?", "We're based in Gilbert, in Lexington County, and serve Lexington County and the Midlands: Lexington, West Columbia, Cayce, Irmo, Chapin, Gilbert, Batesburg-Leesville, Gaston, Swansea, Columbia, Newberry, Prosperity and Aiken County. Not on the list? Ask. We may already be nearby."),
     ("Do you work with commercial properties, HOAs and municipalities?", "Yes. Commercial property maintenance, retention pond maintenance and right-of-way work are our focus, and we provide documentation for boards, owners and compliance reporting."),
     ("Are you licensed and insured?", "Yes. We hold a South Carolina pesticide applicator license (#C0035614) with Category 5 (Aquatic) and Category 6 (Right-of-Way) certifications. Teal Outdoor Services, LLC carries insurance, and we send a certificate on request."),
     ("Do you offer ongoing maintenance plans? Do I need a contract?", "Yes, and contracts are optional. Homes are usually on weekly or bi-weekly plans. Commercial accounts usually prefer a service agreement. Commercial, pond and right-of-way clients get recurring schedules (monthly, seasonal or custom) built around the property."),
@@ -566,9 +566,9 @@ CONFIG = {
     "phone": "(803) 240-8356", "tel": "+18032408356",
     "email": "tealoutdoorservices@gmail.com",
     "schema_type": ["LocalBusiness", "HomeAndConstructionBusiness"],
-    "description": "Lexington, SC outdoor services company for commercial property maintenance, retention pond maintenance, right-of-way vegetation control, lawn care and landscaping across Lexington County and the Midlands.",
-    "address": {"locality": "Lexington", "region": "SC"},     # service-area business: no street address published
-    "geo": (33.9815, -81.2362),
+    "description": "Lexington County, SC outdoor services company for commercial property maintenance, retention pond maintenance, right-of-way vegetation control, lawn care and landscaping across Lexington County and the Midlands.",
+    "address": {"locality": "Gilbert", "region": "SC", "zip": "29054"},     # service-area business (home in Gilbert): matches GBP; no street address published
+    "geo": (33.924, -81.393),     # Gilbert town center, not the home address
     "hours": [(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "08:00", "18:00")],
     "hours_text": "Mon–Fri 8 AM – 6 PM",
     "counties": ["Lexington County, SC", "Richland County, SC", "Newberry County, SC", "Aiken County, SC"],
@@ -698,7 +698,7 @@ CONFIG = {
   "about": {"title": "About Teal Outdoor Services | Lexington, SC",
     "meta": "Meet Billy Lander, owner of Teal Outdoor Services: a Lexington, SC outdoor services company built on communication, follow-through and quality work.",
     "h1": "Built on a Handshake. Run on Follow-Through.",
-    "lead": "Teal Outdoor Services is owner-run and Lexington-based. Billy Lander oversees every job and stays in touch with every client.",
+    "lead": "Teal Outdoor Services is owner-run and based in Lexington County. Billy Lander oversees every job and stays in touch with every client.",
     "story_title": "Why Billy started Teal",
     "story_html": "<p>Teal Outdoor Services didn't start in a boardroom. Billy Lander spent about a decade in corporate sales and customer relationships, and he watched businesses succeed or fail mostly on how they treated their customers.</p><p>When a downsizing opened the door, he started an outdoor services company built the way he'd always wanted to be treated as a customer: crews that arrive when promised, calls that get returned, work that's done right, and a follow-up afterward.</p><p><strong>That's not a tagline. It's how we've operated from day one.</strong> You work directly with the owner, from the first estimate to the last cleanup.</p>",
     "photo": {"file": "photos/billy-lander.webp", "alt": "Billy Lander, owner of Teal Outdoor Services, standing by his truck", "caption": "Billy Lander, owner", "w": 600, "h": 816},
