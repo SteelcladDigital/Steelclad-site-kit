@@ -297,8 +297,10 @@ class Site:
         if self.blog: items.append(f'<li><a class="nl" href="{self.href(cur,self.blog["index_slug"])}"{ca(self.blog["index_slug"])}>{esc(self.blog["nav_label"])}</a></li>')
         items.append(f'<li><a class="nl" href="{self.href(cur,"about")}"{ca("about")}>About</a></li>')
         promise = f'<span class="promise"><span class="dot"></span><span>{esc(L["topbar_promise"])}</span></span>' if L.get("topbar_promise") else "<span></span>"
+        cb = self.c.get("concept_banner")   # concept_banner: prospect mockups only. A slim notice above the top bar, shown at every screen size
+        concept = f'<div class="concept-banner" role="note">{esc(cb)}</div>' if cb else ""
         return f'''<a class="skip" href="#main">Skip to content</a>
-<div class="topbar"><div class="wrap">{promise}<span><span class="hide-sm">{esc(b["hours_text"])} · </span><a href="{self.rh}">{esc(L["phone_prefix"])} {esc(self.rt)}</a></span></div></div>
+{concept}<div class="topbar"><div class="wrap">{promise}<span><span class="hide-sm">{esc(b["hours_text"])} · </span><a href="{self.rh}">{esc(L["phone_prefix"])} {esc(self.rt)}</a></span></div></div>
 <header class="site-header"><div class="wrap">
 <a class="logo" href="{self.href(cur,"")}" aria-label="{esc(b["name"])} home">{self.logo(cur)}</a>
 <nav class="nav" id="nav" aria-label="Main"><ul>{"".join(items)}</ul></nav>

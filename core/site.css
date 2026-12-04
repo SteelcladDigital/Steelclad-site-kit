@@ -440,3 +440,6 @@ a.chip{text-decoration:none;color:var(--c-secondary-deep)}a.chip:hover{backgroun
 .footer-areas{line-height:1.9;margin:0 0 10px}
 .footer-areas .fa-item{white-space:nowrap}
 .footer-areas-all{font-weight:700}
+
+/* concept_banner (prospect mockups): always visible, never sticky */
+.concept-banner{background:#fff4d6;color:#4a3500;font-size:.82rem;line-height:1.35;text-align:center;padding:7px 14px;border-bottom:1px solid #ecd9a3}

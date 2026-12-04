@@ -135,6 +135,8 @@ Launch check in this mode: the demo form and a missing `gtm_id` are blockers; th
 
 ## More config options
 
+- `concept_banner` (prospect mockups only): a slim notice above the top bar on every page and screen size, e.g. "Concept preview prepared by Steelclad Digital for <Business>. Not the official website." Remove it when the prospect signs.
+
 - `contact.slug`: the primary lead page every CTA button points to (default `contact`). Example: `"strategy-call"`.
 - `lead_pages`: extra pages built like the contact page (same form, own copy), so an old `/contact` or `/quote` URL can stay a real page. Each entry overrides any `contact` key: `slug`, `title`, `meta`, `h1`, `lead`, `form_name`, `next_steps`, `faqs`, `steps`, `body_html`, `page_type` (e.g. `ContactPage`).
 - Form fields (on `contact`, a lead page, or `home.form.form`): `extra_inputs` (name, label, autocomplete, required, full width), `selects` (use `""` as the first option for a "Choose one" placeholder, set by `select_placeholder`), `select_names`, `required_selects`, `consent_text` (SMS consent checkbox), `email_required`, `city_select`, `plan_select`, `success`.
