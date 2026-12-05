@@ -9,12 +9,17 @@ Steelclad Site Kit — static, SEO-first websites for local businesses.
 Each client lives in clients/<client>/site.py and exports CONFIG (see clients/_template/site.py).
 Optional clients/<client>/assets/ is copied into the site's /assets/ (logo, photos, og-image).
 """
-import json, os, shutil, sys, html, importlib.util, re
+import json, os, shutil, sys, html, importlib.util, re, hashlib, subprocess
 from datetime import date
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 esc = html.escape
 TODAY = date.today().isoformat()
+
+# AI crawlers named in robots.txt (Dec 2026). Search + user-fetch agents are what put a site into AI answers with a link;
+# training crawlers only feed model training. All allowed by default; CONFIG["ai_crawlers"] = {"training": False} opts out of training.
+AI_SEARCH_BOTS = ["OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "DuckAssistBot", "MistralAI-User"]
+AI_TRAINING_BOTS = ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "Meta-ExternalAgent", "CCBot"]
 
 # ============================================================== icons
 I = {
@@ -154,6 +159,14 @@ class Site:
         self.sx_css = self.c["theme"].get("sections_css", "sections.css")
         self.sxo = self.c.get("sx_options", {})
         self.cta = self.c["contact"].get("slug", "contact"); self.noindex = set()   # every CTA button points at the primary lead page
+        # Real "last modified" dates (dateModified + sitemap lastmod): clients/<client>/content-dates.json maps each page to a hash of its
+        # content and the date that content last changed. A page keeps its date until its title, meta, body or schema changes.
+        # Local deploy builds update the file (commit it with the change); Cloudflare builds (CF_PAGES) only read it.
+        self.dates_file = os.path.join(ROOT, "clients", client, "content-dates.json")
+        try: self.dates = json.load(open(self.dates_file, encoding="utf-8"))
+        except (OSError, ValueError): self.dates = None
+        self.seed_date = None if self.dates is not None else self.git_date()
+        self.dates = self.dates or {}; self.new_dates = {}; self.stale_dates = []; self.page_dates = {}
         self.posts = []
         if self.blog:
             pdir = os.path.join(ROOT, "clients", client, "posts")
@@ -185,6 +198,26 @@ class Site:
             return f'<a class="btn btn-ghost" href="{self.href(cur, self.L["alt_cta"][1])}">{esc(self.L["alt_cta"][0])}</a>'
         return f'<a class="btn btn-ghost" href="{self.rh}">{esc(self.rt)}</a>'
     def canon(self, path): return self.D + "/" + (path + "/" if path else "")
+
+    # ---------- content dates
+    def git_date(self):
+        """Date of the last commit touching this client (seeds content-dates.json the first time), else today."""
+        try:
+            d = subprocess.run(["git", "log", "-1", "--format=%cs", "--", os.path.join("clients", self.client)], cwd=ROOT,
+                               capture_output=True, text=True, timeout=10).stdout.strip()
+            return d if re.match(r"\d{4}-\d{2}-\d{2}$", d) else TODAY
+        except Exception:
+            return TODAY
+    def modified(self, cur, *parts):
+        """Date this page's content last changed. parts = what the visitor and crawlers read (title, meta, body, page schema)."""
+        old = self.dates.get(cur or "/")
+        if self.preview: return old["date"] if old else TODAY   # preview links differ from the live build, so never compare hashes here
+        h = hashlib.sha1(json.dumps(parts, sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()[:16]
+        if old and old.get("hash") == h: d = old["date"]
+        elif not old and self.seed_date: d = self.seed_date
+        else: d = TODAY; self.stale_dates.append(cur or "/")
+        self.new_dates[cur or "/"] = {"hash": h, "date": d}
+        return d
 
     # ---------- theme
     def theme_css(self):
@@ -350,14 +383,19 @@ class Site:
 </div><div class="legal"><span>© {date.today().year} {esc(b["legal_name"])}. All rights reserved.</span><span>{legal}</span></div></div></footer>
 <nav class="mbar" aria-label="Quick actions"><a href="{self.rh}">{icon("phone" if self.has_phone else "mail")}{"Call" if self.has_phone else "Email"}</a><a href="{L.get("mbar_second_href") or (self.href(cur, L["mbar_second_slug"]) if L.get("mbar_second_slug") else ("sms:" + b["tel"] if self.has_phone else self.href(cur, self.c["services_hub"]["slug"])))}">{icon(L.get("mbar_second_icon","chat"))}{esc(L.get("mbar_second_label","Text"))}</a><a class="go" href="{self.href(cur,self.cta)}">{icon("calendar")}{esc(L["cta_short"])}</a></nav>'''
 
-    def page(self, cur, title, meta, body, schema=None, trail=None, noindex=False, og_override=None, og_type="website", exact_title=False):
+    def page(self, cur, title, meta, body, schema=None, trail=None, noindex=False, og_override=None, og_type="website", exact_title=False, modified=None):
+        mod = modified or self.modified(cur, title, meta, body, schema)
+        self.page_dates[cur] = mod
+        body = body.replace("__UPDATED_DATE__", self.nice_date(mod))   # visible "Updated <date>" lines show the same honest date
         brand = self.b["name"]; base = title.split(" | ")[0]
         if not exact_title:   # exact_title: use the title as written (e.g. a custom "Keyword | Brand" for the home page)
             title = f"{base} | {brand}" if len(base) + 3 + len(brand) <= 60 else base   # keep the full <title> within 60 chars
         if noindex: self.noindex.add(cur)
         ig = self.c.get("integrations", {})
         graph = [self.business_schema(), {"@type": "WebPage", "@id": self.canon(cur) + "#webpage", "url": self.canon(cur), "name": title, "description": meta,
-                 "isPartOf": {"@type": "WebSite", "@id": self.D + "/#website", "url": self.D + "/", "name": brand}, "about": {"@id": self.D + "/#business"}, "dateModified": TODAY}]
+                 "isPartOf": {"@type": "WebSite", "@id": self.D + "/#website", "url": self.D + "/", "name": brand}, "about": {"@id": self.D + "/#business"}, "dateModified": mod, "inLanguage": "en-US"}]
+        for s in schema or []:   # page-level Article / BlogPosting nodes carry the same honest date unless they set their own
+            if s.get("@type") == "Article" and s.get("dateModified") == "__MOD__": s["dateModified"] = mod
         if trail: graph.append(self.crumbs_schema(trail))
         graph += schema or []
         ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
@@ -377,7 +415,7 @@ class Site:
 <html lang="en-US"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(meta)}">
-<link rel="canonical" href="{self.canon(cur)}"><meta name="robots" content="{'noindex' if noindex else ('index, follow, max-image-preview:large' if self.c.get("launched") else 'noindex, nofollow')}">
+<link rel="canonical" href="{self.canon(cur)}"><meta name="robots" content="{'noindex' if noindex else ('index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' if self.c.get("launched") else 'noindex, nofollow')}">
 <meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{esc(brand)}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(meta)}">
 <meta property="og:url" content="{self.canon(cur)}"><meta property="og:image" content="{self.D}/assets/{og}"><meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="US-{self.b["address"]["region"]}"><meta name="geo.placename" content="{esc(self.b["address"]["locality"])}">
@@ -401,11 +439,11 @@ class Site:
         return f'<svg class="wave{" sand" if sand else ""}" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="{path}" fill="currentColor"/></svg>'
     def texture(self): return '<div class="caustics"></div>' if self.c["theme"].get("texture", "ripples") != "none" else ""
 
-    def page_hero(self, cur, trail, h1, lead, ctas=True, sand=False):
+    def page_hero(self, cur, trail, h1, lead, ctas=True, sand=False, meta_line=""):
         bc = " / ".join(f'<a href="{self.href(cur,p)}">{esc(n)}</a>' for n, p in trail[:-1]) + f' / <span>{esc(trail[-1][0])}</span>'
         btns = f'<div class="btn-row" style="margin-top:22px"><a class="btn btn-gold" href="{self.href(cur,self.cta)}">{esc(self.L["cta_long"])}</a>{self.alt_btn(cur)}</div>' if ctas else ""
         lead_html = f'<p class="lead">{lead}</p>' if lead else ""
-        return f'''<section class="hero page-hero on-dark">{self.texture()}<div class="wrap"><div><nav class="crumbs" aria-label="Breadcrumb">{bc}</nav><h1>{h1}</h1>{lead_html}{btns}</div></div>{self.divider(sand)}</section>'''
+        return f'''<section class="hero page-hero on-dark">{self.texture()}<div class="wrap"><div><nav class="crumbs" aria-label="Breadcrumb">{bc}</nav><h1>{h1}</h1>{lead_html}{meta_line}{btns}</div></div>{self.divider(sand)}</section>'''
 
     def tier_cards(self, cur):
         T = self.tiers; out = []
@@ -718,10 +756,10 @@ class Site:
     def resource_page(self):
         R = self.resource; cur = R["slug"]; trail = self.trail((R["nav_label"], cur))
         cards = "".join(f'<article class="month"><small>{esc(k)}</small><h3>{esc(t)}</h3><ul>{"".join("<li>"+esc(i)+"</li>" for i in items)}</ul></article>' for k, t, items in R["cards"])
-        body = self.page_hero(cur, trail, R["h1"], esc(R["lead"]), sand=True) + f'''<section class="bg-sand" style="padding-top:40px"><div class="wrap"><h2 class="skip">{esc(R["nav_label"])}</h2><div class="cal">{cards}</div></div></section>
+        body = self.page_hero(cur, trail, R["h1"], esc(R["lead"]), sand=True, meta_line=f'<p class="post-meta">By {esc(R.get("author") or self.b["name"])} · Updated __UPDATED_DATE__</p>') + f'''<section class="bg-sand" style="padding-top:40px"><div class="wrap"><h2 class="skip">{esc(R["nav_label"])}</h2><div class="cal">{cards}</div></div></section>
 {f'<section><div class="wrap"><div class="prose" style="max-width:860px">{self.rel_links(cur, R["body_html"])}</div></div></section>' if R.get("body_html") else ""}
 <section><div class="wrap"><div class="section-head center"><span class="eyebrow">FAQ</span><h2>{esc(R["faq_title"])}</h2></div>{self.faq_block(R["faqs"])}</div></section>{self.cta_band(cur, R["cta_title"], R["cta_text"])}'''
-        sch = [self.faq_schema(R["faqs"]), {"@type": "Article", "headline": R["h1"], "author": {"@id": self.D + "/#business"}, "publisher": {"@id": self.D + "/#business"}, "dateModified": TODAY, "mainEntityOfPage": self.canon(cur)}]
+        sch = [self.faq_schema(R["faqs"]), {"@type": "Article", "headline": R["h1"], "author": ({"@type": "Person", "name": R["author"], "worksFor": {"@id": self.D + "/#business"}} if R.get("author") else {"@id": self.D + "/#business"}), "publisher": {"@id": self.D + "/#business"}, "dateModified": "__MOD__", "mainEntityOfPage": self.canon(cur)}]
         self.pages[cur] = self.page(cur, R["title"], R["meta"], body, sch, trail)
 
 
@@ -832,7 +870,7 @@ class Site:
         if p.get("image"): bp["image"] = f'{self.D}/assets/{p["image"]}'
         if svc: bp["about"] = [{"@type": "Service", "name": s["name"], "url": self.canon(self.svc_path(s))} for s in svc]
         self.pages[cur] = self.page(cur, p.get("seo_title") or p["title"], p.get("description", ""), body, [bp], trail,
-                                    og_override=p.get("image"), og_type="article")
+                                    og_override=p.get("image"), og_type="article", modified=p.get("updated") or p["date"])
 
     def rss(self):
         B = self.blog
@@ -1248,6 +1286,23 @@ class Site:
         if any("placeholder" in (t or "").lower() for _, _, t in self.c.get("reviews", [])): B.append("Reviews contain placeholder text.")
         if self.c.get("sx_options", {}).get("highlight_edits"): B.append("sx_options.highlight_edits is on: proposed wording is highlighted. Get it approved, then set it to False.")
         if "example.com" in self.D: B.append("business.domain is still example.com.")
+        # ---- SEO / AEO standard (Dec 2026): warnings only, so they never stop a live site's build
+        same = " ".join(u for u in self.b.get("social", {}).values() if u)
+        if not re.search(r"google\.[a-z.]+/maps|maps\.app\.goo\.gl|g\.page|share\.google|[?&]cid=", same):
+            W.append("AEO: add the Google Business Profile link as business.social['google'] (Maps share or ?cid= URL). It goes into sameAs so search and AI tools tie the site to the profile.")
+        if not self.b.get("social"): W.append("AEO: business.social is empty. Add the real Facebook / Instagram / Yelp / directory profile URLs (sameAs).")
+        if self.blog and self.posts and not (self.blog.get("default_author") and self.blog["default_author"] not in (self.b["name"], self.b["legal_name"])):
+            W.append("E-E-A-T: set blog.default_author to the owner's real name, so posts carry a named Person author.")
+        faqs = list(self.c.get("faqs", []))
+        for s in self.c.get("services", []): faqs += s.get("faqs", [])
+        for P in self.c.get("pages", []): faqs += [q for sec in P.get("sections", []) if sec.get("type") == "faq" for q in sec["items"]]
+        if not self.sx and self.c.get("services"):
+            nofaq = [s["slug"] for s in self.c["services"] if not s.get("faqs")]
+            if nofaq: W.append(f"AEO: service page(s) with no FAQs: {', '.join(nofaq[:6])}. Add 3-5 real customer questions, each answered directly in the first sentence.")
+        long_a = [q for q, a in faqs if len(re.findall(r"\w+", re.sub(r"<[^>]+>|\[([^\]]+)\]\([^)]*\)", r"\1", a))) > 90]
+        if long_a: W.append(f"AEO: {len(long_a)} FAQ answer(s) over 90 words, e.g. \"{long_a[0][:60]}\". Lead with a 1-2 sentence direct answer (40-60 words is ideal), then detail.")
+        if self.c.get("ai_crawlers", {}).get("training") is False: W.append("robots.txt: AI training crawlers are disallowed by choice (ai_crawlers.training False). AI search crawlers stay allowed.")
+        W.append("AEO: in Cloudflare (Security > Bots / AI Crawl Control) confirm AI search crawlers are allowed and 'Block AI bots' is off, or the edge blocks what robots.txt allows.")
         return B, W
 
     # ============================================================== write
@@ -1297,12 +1352,12 @@ class Site:
         if os.path.isdir(self.client_assets): shutil.copytree(self.client_assets, A, dirs_exist_ok=True)
         if not self.preview:
             self.pages_404()
-            post_dates = {self.post_path(p): (p.get("updated") or p["date"]) for p in self.posts} if self.blog else {}
-            urls = "".join(f"<url><loc>{self.canon(p)}</loc><lastmod>{post_dates.get(p, TODAY)}</lastmod></url>" for p in self.pages if p != "404" and p not in self.noindex)
+            urls = "".join(f"<url><loc>{self.canon(p)}</loc><lastmod>{self.page_dates.get(p, TODAY)}</lastmod></url>" for p in self.pages if p != "404" and p not in self.noindex)
             if self.blog and self.posts:
                 open(os.path.join(self.out, self.blog["index_slug"], "rss.xml"), "w").write(self.rss())
             open(os.path.join(self.out, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
-            open(os.path.join(self.out, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {self.D}/sitemap.xml\n")
+            open(os.path.join(self.out, "robots.txt"), "w").write(self.robots_txt())
+            self.save_dates()
             # Cloudflare matches the exact path, so "/old" and "/old/" are different URLs: emit both (unless the rule is a wildcard or already ends in "/")
             lines = []; given = {r[0] for r in self.c.get("redirects", [])}
             for r in self.c.get("redirects", []):
@@ -1312,6 +1367,27 @@ class Site:
                     lines.append(f"{r[0]}/  {r[1]}  {code}\n")
             open(os.path.join(self.out, "_redirects"), "w").write("".join(lines))
         print(f"[{self.client}] built {len(self.pages)} pages -> {os.path.relpath(self.out, ROOT)}/")
+
+    def robots_txt(self):
+        """Everyone may crawl. AI search and user-fetch agents are named and allowed so the site can be cited (with a link) in
+        ChatGPT, Claude, Perplexity and similar answers. ai_crawlers.training False disallows the training-only crawlers
+        (Google-Extended and Applebot-Extended don't affect Google Search, AI Overviews or Apple search)."""
+        ai = self.c.get("ai_crawlers", {}); train = ai.get("training", True)
+        # Content Signals (contentsignals.org, used by Cloudflare): search + AI answers yes, training per the setting
+        sig = f"Content-Signal: search=yes, ai-input=yes, ai-train={'yes' if train else 'no'}"
+        out = ["# " + self.b["name"] + " - built with the Steelclad Site Kit", "User-agent: *", sig, "Allow: /", "",
+               "# AI search and answer engines: allowed, so answers can cite and link this site"]
+        out += [f"User-agent: {b}" for b in AI_SEARCH_BOTS] + ["Allow: /", "", "# AI training crawlers: " + ("allowed" if train else "not allowed")]
+        out += [f"User-agent: {b}" for b in AI_TRAINING_BOTS] + ["Allow: /" if train else "Disallow: /", ""]
+        out += [f"Sitemap: {self.D}/sitemap.xml", ""]
+        return "\n".join(out)
+
+    def save_dates(self):
+        """Write content-dates.json after a local deploy build (never on Cloudflare, where the file is only read)."""
+        if os.environ.get("CF_PAGES") or not self.new_dates or self.new_dates == self.dates: return
+        with open(self.dates_file, "w", encoding="utf-8") as f: json.dump(dict(sorted(self.new_dates.items())), f, indent=1); f.write("\n")
+        print(f"  content-dates.json updated ({len(self.stale_dates)} page(s) changed): commit it with this change" if self.stale_dates or not self.seed_date
+              else f"  content-dates.json created (pages dated {self.seed_date}): commit it")
 
     def make_og(self, path):
         """Branded 1200x630 social share image (used when the client has no og-image.jpg of their own)."""

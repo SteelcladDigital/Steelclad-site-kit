@@ -194,6 +194,18 @@ def scan(client):
     if not os.path.exists(os.path.join(ROOT, "clients", client, "assets", og)):
         issues.append(f"clients/{client}/assets/{og} not committed: social share image may be missing on Cloudflare")
 
+    # 7. SEO / AEO standard (Dec 2026): crawlable by search + AI answer engines, honest modified dates committed
+    rb = open(os.path.join(out, "robots.txt"), encoding="utf-8").read() if os.path.exists(os.path.join(out, "robots.txt")) else ""
+    if "Sitemap:" not in rb or "OAI-SearchBot" not in rb:
+        issues.append("robots.txt is missing the sitemap line or the AI search crawler rules (rebuild with the current kit)")
+    try:
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", f"clients/{client}/content-dates.json"], cwd=ROOT,
+                               capture_output=True, text=True, timeout=10).stdout.strip()
+    except Exception:
+        dirty = ""
+    if dirty:
+        issues.append(f"clients/{client}/content-dates.json changed (page modified dates): commit it with this change")
+
     return issues
 
 

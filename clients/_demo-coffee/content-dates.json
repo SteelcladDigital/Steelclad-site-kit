@@ -1,0 +1,46 @@
+{
+ "/": {
+  "hash": "d74e3f0cc8446eb0",
+  "date": "2026-11-11"
+ },
+ "404": {
+  "hash": "4e99a791e7a0f95d",
+  "date": "2026-11-11"
+ },
+ "about": {
+  "hash": "1b7311c6cd6183b6",
+  "date": "2026-11-11"
+ },
+ "bean-club": {
+  "hash": "9e707d9db9873bc5",
+  "date": "2026-11-11"
+ },
+ "contact": {
+  "hash": "9ee2d8397e357c47",
+  "date": "2026-11-11"
+ },
+ "menu": {
+  "hash": "67d35f364ada04df",
+  "date": "2026-11-11"
+ },
+ "menu/bakery": {
+  "hash": "e419f931c8ca6e7a",
+  "date": "2026-11-11"
+ },
+ "menu/catering": {
+  "hash": "f37b6413de7d39d8",
+  "date": "2026-11-11"
+ },
+ "menu/espresso-bar": {
+  "hash": "e9decc5c4cfae698",
+  "date": "2026-11-11"
+ },
+ "menu/pour-over": {
+  "hash": "9e42cb6e7ae40683",
+  "date": "2026-11-11"
+ },
+ "privacy": {
+  "hash": "43136e2a0da41940",
+  "date": "2026-11-11"
+ }
+}
