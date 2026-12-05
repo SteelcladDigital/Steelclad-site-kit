@@ -256,6 +256,7 @@ CONFIG = {
     "slogan": "Baking smiles from my home to yours.",
     "knows_about": ["Custom cakes", "Birthday cakes", "Cupcakes", "Cookies", "Cake pops", "Gluten-free cupcakes"],
     "social": {"facebook": "https://facebook.com/cinnamon.larkin", "instagram": "https://instagram.com/__just_cinnamon"},
+    "no_gbp": True,   # no Google Business Profile, by Cinnamon's choice (Nov 21, 2026); silences the launch-check reminder
   },
   "theme": {
     "colors": {"primary": "#0e5966", "primary_deep": "#0a3f49", "secondary": "#5fbcd3", "secondary_deep": "#23798d",

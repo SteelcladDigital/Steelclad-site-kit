@@ -146,6 +146,7 @@ Google's AI Overviews and AI Mode run on the same index and ranking systems as r
 
 **Config for AEO**
 - `business.social["google"]`: the Google Business Profile's Maps share link or `?cid=` URL. Goes into sameAs (no footer icon), tying the site to the profile entity.
+- `business.no_gbp: True`: the business has no Google Business Profile by choice; silences that reminder.
 - `blog.default_author` / a post's `author`: the owner's real name. `resource.author`: same, for the guide page.
 - `"ai_crawlers": {"training": False}`: opt out of AI training only (search and answers stay allowed).
 

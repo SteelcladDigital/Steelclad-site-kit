@@ -1288,7 +1288,7 @@ class Site:
         if "example.com" in self.D: B.append("business.domain is still example.com.")
         # ---- SEO / AEO standard (Dec 2026): warnings only, so they never stop a live site's build
         same = " ".join(u for u in self.b.get("social", {}).values() if u)
-        if not re.search(r"google\.[a-z.]+/maps|maps\.app\.goo\.gl|g\.page|share\.google|[?&]cid=", same):
+        if not self.b.get("no_gbp") and not re.search(r"google\.[a-z.]+/maps|maps\.app\.goo\.gl|g\.page|share\.google|[?&]cid=", same):
             W.append("AEO: add the Google Business Profile link as business.social['google'] (Maps share or ?cid= URL). It goes into sameAs so search and AI tools tie the site to the profile.")
         if not self.b.get("social"): W.append("AEO: business.social is empty. Add the real Facebook / Instagram / Yelp / directory profile URLs (sameAs).")
         if self.blog and self.posts and not (self.blog.get("default_author") and self.blog["default_author"] not in (self.b["name"], self.b["legal_name"])):
