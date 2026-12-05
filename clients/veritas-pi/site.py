@@ -99,7 +99,7 @@ CONFIG = {
     },
     "integrations": {
         "form_mode": "web3forms",
-        "web3forms_access_key": "e088f1a2-f364-4726-a392-3e348ce9e112",
+        "web3forms_access_key": "adca7ea9-41e7-4660-be37-379c8a5318ce",   # Mark's own key (mark@veritaspigroup.com), Dec 5, 2026. Was Palmetto Pool's key by mistake (Nov 23 - Dec 5).
         "web3forms_subject": "New website inquiry: Veritas Investigative Group",
         "gtm_id": "GTM-KF4BGX7C",
     },
