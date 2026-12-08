@@ -29,7 +29,7 @@ Everything about a site's look and structure lives in that client's `site.py`.
 
 **Theme**
 - `colors`: primary, primary_deep, secondary, secondary_deep, secondary_wash, accent, accent_text, surface (optional: ink, muted, texture = hero texture line color)
-- `fonts`: display and body. Choose from: oswald, inter, fraunces, playfair-display, outfit, space-grotesk, dm-sans, archivo, nunito-sans, manrope, bricolage-grotesque, source-serif-4
+- `fonts`: display and body. Choose from: oswald, inter, fraunces, playfair-display, outfit, space-grotesk, dm-sans, archivo, nunito-sans, manrope, bricolage-grotesque, source-serif-4, instrument-serif, work-sans
 - `radius`: sharp, soft or round
 - `heading_case`: none or uppercase
 - `divider`: wave, angle or none
@@ -47,7 +47,9 @@ Everything about a site's look and structure lives in that client's `site.py`.
 **Optional sections**
 - `tiers`: plans, packages, memberships or subscriptions, with an optional comparison table and plan-finder quiz
 - `areas`: city and service-area pages, for service-area businesses
+  - Footer: always compact (Steelclad standard). It shows a few plain town names plus "All service areas", never a "Service <City>, ST" link for every city page, because that reads as keyword stuffing. Pick the towns with `areas.footer_slugs` (default: the first `footer_count` pages, 5) and add one line with `areas.footer_note`. Set `areas.footer: "compact"` (optional `footer_lead`) to show the towns as one wrapping line instead of a short list.
 - `resource`: a guide or calendar page that earns links
+- `industries`: a "who we serve" hub plus one page per industry (for businesses that serve several kinds of customers, like an agency). Adds an Industries menu, an `"industries"` home section (add it to `home.order`), a "Who we do this for" line on every service page, and a sidebar link on any blog post tagged `industries: <slug>`. Each page takes `slug, name, icon, short, title, meta, h1, lead, examples, challenges_title, challenges, focus_title, focus, services` (service slugs), optional `plan_html` and `faqs`. Hub: `hub_slug, nav_label, hub_title, hub_meta, hub_h1, hub_lead, home_title`, optional `home_lead, hub_body_html, hub_faqs`. Reference: `clients/steelclad-digital/`. Sites without the block build exactly as before.
 - Storefronts: add `address.street` and `hours_table` to get a "Visit us" block with directions instead of area pages
 
 **Home page order:** `home.order` sets which sections appear and in what order.
@@ -64,6 +66,16 @@ Two reference clients:
 2. Rewrite `site.py`: business info, theme, copy, services, areas and FAQs. Keep URL slugs that already rank on the old site, and add old-to-new 301s in `redirects`.
 3. Put the logo and photos in `clients/new-client/assets/`.
 4. Run `python3 build.py new-client --preview` and review.
+
+## Client-approved copy: "sections" layout
+
+For sites whose page copy is final and must be used word for word (e.g. a site designed and approved in GHL), set `"layout": "sections"`. The kit then adds no body copy of its own. Each page in `CONFIG["pages"]` is an ordered list of sections, and the nav and footer come from `CONFIG["nav"]` and `CONFIG["footer"]`. Reference: `clients/veritas-pi/`.
+
+- Page keys: `slug`, `title`, `meta`, `exact_title`, `trail`, `page_type` (AboutPage, ContactPage…), `service` + `service_offers` (Service schema), `schema` (extra JSON-LD), `sections`.
+- Section types: `hero` (h1 string or list of lines, `lead`/`paras`, `buttons`, `plain`, `tall`), `text` (`h2`, `paras`, `motto_index`, `list`, `creds`), `audience` (icon cards + `disciplines` tiles), `svc_grid`, `items`, `steps`, `bullets`, `faq` (adds FAQPage schema), `numbered`, `split_cta`, `cta`, `contact` (lead form).
+- Text markup: `*gold italic*`, `**bold**`, `[label](/slug/#anchor)`. Everything else is escaped.
+- `theme.hero_image`: a photo in `assets/` behind the heroes (overlaid dark). Until the file exists, a CSS background is used.
+- Styles: `core/sections.css` (dark editorial look driven by the theme colors), or set `theme.sections_css: "sections-brief.css"` for a light, document-like look. `sx_options` adds markup extras: `utility_bar` (text), `hero_mark`, `subnav` (sticky in-page links on service pages), `contact_split`. (Built for the Veritas option B mockup, Nov 2026; no live client uses it yet.) Fonts added for it: `instrument-serif`, `work-sans` (italic files ship as `<font>-italic.woff2`).
 
 ## Blog
 
@@ -129,7 +141,10 @@ Launch check in this mode: the demo form and a missing `gtm_id` are blockers; th
 - `home.form` + `"form"` in `home.order`: the lead form right on the home page.
 - `tiers.items[].price` + `price_amount` (e.g. `"497"`): shows the price and adds it to the structured data as a monthly offer. `tiers.addons`: a priced add-ons list on the plans page.
 - `blog.category_prefix` (e.g. `blog/c`, GHL style) + `blog.categories`: category archive pages, so old category URLs keep working. Map each category name to a slug, or to `{slug, h1, title, lead, meta}`.
-- `business.legal_entity`, `founder`, `slogan`: extra organization structured data. `theme.colors.texture`: hero texture line color.
+- `business.legal_entity`, `founder`, `slogan`: extra organization structured data.
+- `business.credentials` ([(name, issuer, url)]) and `business.member_of` ([(org, url)]): certifications and memberships in the structured data (`hasCredential`, `memberOf`). `home.credentials` + `"credentials"` in `home.order`: linked credential cards on the home page.
+- `reviews_display: "carousel"` (+ optional `reviews_interval` ms, default 6000): reviews as a rotating carousel, 3 across on desktop, 2 on tablet, 1 on phones, with arrows, dots, swipe and keyboard; pauses on hover/focus/touch and stays still with reduced motion. Default is the static grid.
+- `areas.pages[]` overrides for regional or out-of-state pages: `region` (e.g. `"NC"`), `title`, `meta`, `h1`, `crumb`, `place_type` / `place_name` (schema areaServed). `zips` is optional. `theme.colors.texture`: hero texture line color.
 - Pages built with `noindex` (thank-you, 404) are left out of `sitemap.xml`.
 
 ## More layout options (added for Bright Janitorial, Nov 2026)
@@ -155,6 +170,7 @@ GHL stays the lead inbox, automation engine, chat, reviews and Social Planner. T
 | `ghl_chat_widget_id` | Sites → Chat Widget | Chat bubble on every page |
 | `gtm_id` | Google Tag Manager | GA4 and conversion tags |
 | `google_reviews_url` | Google Business Profile | "Read more reviews on Google" button |
+| `google_review_write_url` | GBP → "Ask for reviews" link (`g.page/r/…/review`) | "★★★★★ Leave us a Google review" button under the reviews + "Leave a Google Review" footer link |
 
 Without a form ID or native mode, the contact page shows a **demo form** that clearly says it's a preview. The launch check blocks it.
 
@@ -180,6 +196,8 @@ python3 build.py palmetto-pool --check
 - Send a real test lead and confirm it lands in GHL and the owner gets notified
 - GTM, the Google reviews link, the share image, and a text placeholder logo
 
+Until `"launched": True`, every page carries `noindex, nofollow`, so a `pages.dev` preview shared with the client can never compete with their current site in Google. Setting `launched` switches indexing on.
+
 Set `"launched": True` in the client's `site.py` when the domain points to Cloudflare. From then on, any blocker **stops the Cloudflare build**, so the live site keeps serving its last good version instead of shipping a broken form or a 404.
 
 ## Deploying (Cloudflare Pages, free)
@@ -203,7 +221,7 @@ Each client is its own Cloudflare Pages project, and every project builds from t
 How it behaves:
 - Every push to `main` rebuilds all client sites, which is harmless because each one only changes if its files did.
 - Pushes to any other branch create a private preview URL, which is handy for showing a client changes before they go live.
-- `_redirects` (old URLs → new) and `404.html` work on Cloudflare Pages as-is.
+- `_redirects` (old URLs → new) and `404.html` work on Cloudflare Pages as-is. Each `redirects` entry is `(from, to)` for a 301, or `(from, to, 302)` for a temporary redirect such as a billing-portal short link.
 
 **Social share image:** the build creates `og-image.jpg` automatically when Pillow is installed. Cloudflare's build environment doesn't have Pillow, so run one local build per client and commit the result to `clients/<client>/assets/og-image.jpg`. Better still, add a real 1200×630 photo there.
 
@@ -215,3 +233,27 @@ How it behaves:
 4. Custom domain added. Set `"launched": True` and push.
 5. Live test: submit the form, confirm the GHL contact and owner notification arrive, and check the chat widget.
 6. Search Console: verify the site and submit `sitemap.xml`. Then update the GBP website link and the Social Planner RSS feed.
+
+## Claude Code hooks (`.claude/`)
+
+When Claude Code works in this repo, `.claude/settings.json` runs these checks automatically:
+
+| Hook | When | What it does |
+| :- | :- | :- |
+| `guard_scope.py` | Before any file edit | The first client a session edits becomes its client. Edits to another client's folder, or to `build.py` / `core/`, are blocked until you approve. |
+| `post_edit.py` | After any client or kit edit | Runs the deploy build (and the standards scan) right away. A kit edit rebuilds every client. |
+| `pre_push.py` | Before `git push` | Builds and scans every client the push changes (all of them if kit code changed). Blocks the push if a site won't build or a live site has a hard issue. |
+| `stop_gate.py` | When Claude tries to finish | Won't accept "done" while a touched site fails. Gives up after 3 tries and tells you what's left. |
+
+**Hard issues** (block live sites): build failure, GHL code left in a Web3Forms site, GTM missing from pages (or no `no_analytics` opt-out), placeholder text visitors can see.
+**Standards** (reported, not blocking): footer not compact, missing title / meta description / single H1, no committed `og-image.jpg`.
+
+Approve a blocked edit (lasts 4 hours):
+
+```bash
+python3 .claude/hooks/scope.py allow teal-outdoor   # another client's folder
+python3 .claude/hooks/scope.py allow core           # build.py / core/
+python3 .claude/hooks/scope.py status
+```
+
+Hooks catch Claude's Edit/Write tools; a file changed with a shell command skips the scope guard, but is still caught by the push check and the finish check.

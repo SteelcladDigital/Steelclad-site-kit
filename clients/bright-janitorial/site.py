@@ -159,10 +159,10 @@ CONFIG = {
     "web3forms_from_name": "Bright Janitorial website",
     "thank_you_slug": "thank-you",
     "gtm_id": "GTM-TP8G6H5L",          # client's OWN Tag Manager account (GA4 G-JQ13XPG8GG lives inside GTM, not here)
-    "google_reviews_url": "https://g.page/r/CWpeyki_epxREBM/review",   # from Vasyl's GBP dashboard (opens the write-a-review box)
-    "google_reviews_label": "★★★★★ Leave us a 5-star Google review",
+    "google_review_write_url": "https://g.page/r/CWpeyki_epxREBM/review",   # Vasyl's GBP "ask for reviews" link -> gold ★★★★★ "Leave us a Google review" button
+    "google_reviews_url": "",   # TODO: Maps listing link (shows the reviews) -> adds a "Read more reviews on Google" button
   },
-  # "launched": leave off until Vasyl approves the preview and --check is clean.
+  "launched": True,   # Vasyl approved Dec 8, 2026. Pages become indexable; any --check blocker now stops the Cloudflare build.
   "labels": {
     "cta": "Get a Free Quote", "cta_short": "Free Quote", "cta_long": "Get Your Free Quote",
     "phone_prefix": "Call or text", "topbar_promise": "Bonded & insured · 18 years of commercial cleaning",
@@ -222,7 +222,7 @@ CONFIG = {
   "custom_pages": [FACILITIES],
   "areas": {
     "enabled": True, "hub_slug": "service-area", "nav_label": "Service Area", "link_prefix": "Commercial Cleaning", "services_listed": 8,
-    "footer": "short", "footer_limit": 8, "footer_title": "Midlands Service Areas",   # plain city names, Midlands first; the rest via the hub
+    "footer_count": 8,   # footer: the 8 Midlands towns as plain names + "All service areas" (kit standard: no keyword-stuffed list)
     "hub_title": "Service Area: Commercial Cleaning Across South Carolina",
     "hub_meta": "Bright Janitorial Services provides commercial cleaning from Columbia across the Midlands, Upstate, York County, the Pee Dee and the Lowcountry.",
     "hub_h1": "Commercial Cleaning Across Columbia, the Midlands &amp; South Carolina",
@@ -265,6 +265,7 @@ CONFIG = {
     "h1": "Request a Free Commercial Cleaning Proposal",
     "lead": "Tell us about your facility and we'll respond within one business day. Prefer to talk? Call or text (803) 553-8693.",
     **CONTACT_FORM,
+    "show_address": True,   # public office address, as on the old site and GBP
     "next_steps": ["We respond within one business day", "We walk your facility and listen", "You get a written scope, schedule and price"],
     "faqs": [GENERAL_FAQS[0], GENERAL_FAQS[2], GENERAL_FAQS[5], GENERAL_FAQS[6]], "page_type": "ContactPage"},
   "thank_you": {"title": "Thank you", "h1": "Thanks, we got your request.", "lead": "We'll respond within one business day.", "text": "Need us sooner?"},

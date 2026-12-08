@@ -28,6 +28,11 @@ I = {
  "shield":'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
  "phone":'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>',
  "chat":'<path d="M4 5h16v11H8l-4 4z"/>',
+ "mail":'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ "cake":'<path d="M4 21h16M5 21v-7a2 2 0 012-2h10a2 2 0 012 2v7"/><path d="M5 16c2 1.5 4.5 1.5 7 0s5-1.5 7 0M12 12V8"/><path d="M12 3c1 1.2 1 2.6 0 3.5-1-.9-1-2.3 0-3.5z"/>',
+ "cookie":'<circle cx="12" cy="12" r="9"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><circle cx="10" cy="15" r="1" fill="currentColor"/><circle cx="15.5" cy="15" r="1" fill="currentColor"/>',
+ "cupcake":'<path d="M6 12h12l-1.5 9h-9z"/><path d="M6 12a3 3 0 01.5-5.5A4 4 0 0112 4a4 4 0 015.5 2.5A3 3 0 0118 12"/><path d="M10 12l.5 9M14 12l-.5 9"/>',
+ "gift":'<rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1.5S9 9 12 9zm0 0c2-4 6-4 6-1.5S15 9 12 9z"/>',
  "home":'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
  "badge":'<circle cx="12" cy="9" r="6"/><path d="M8.5 13.5L7 21l5-3 5 3-1.5-7.5"/>',
  "check":'<path d="M5 12l5 5 9-10"/>',
@@ -49,10 +54,13 @@ I = {
 def icon(name, cls=""):
     return f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I.get(name, I["check"])}</svg>'
 
-FONT_FILES = {f[:-6] for f in os.listdir(os.path.join(ROOT, "core", "fonts"))}
+FONT_FILES = {f[:-6] for f in os.listdir(os.path.join(ROOT, "core", "fonts")) if not f.endswith("-italic.woff2")}   # <font>-italic.woff2 = that font's italic file
 FONT_FAMILY = {"oswald":"Oswald","inter":"Inter","fraunces":"Fraunces","playfair-display":"Playfair Display","outfit":"Outfit",
   "space-grotesk":"Space Grotesk","dm-sans":"DM Sans","archivo":"Archivo","nunito-sans":"Nunito Sans","manrope":"Manrope",
-  "bricolage-grotesque":"Bricolage Grotesque","source-serif-4":"Source Serif 4"}
+  "bricolage-grotesque":"Bricolage Grotesque","source-serif-4":"Source Serif 4","instrument-serif":"Instrument Serif","work-sans":"Work Sans"}
+# single-weight fonts: declare only that weight so bold headings get the browser's synthetic bold (as page builders like GHL render them)
+FONT_WEIGHTS = {"instrument-serif": "400"}
+def font_has_italic(f): return os.path.exists(os.path.join(ROOT, "core", "fonts", f + "-italic.woff2"))
 
 TEXTURES = {
  "ripples": "M0 60c40-20 80 20 120 0s80-20 120 0M0 140c40-20 80 20 120 0s80-20 120 0M0 220c40-20 80 20 120 0s80-20 120 0",
@@ -71,7 +79,7 @@ def parse_post(path):
         for line in fm.strip().splitlines():
             if ":" in line:
                 k, v = line.split(":", 1); meta[k.strip()] = v.strip().strip('"')
-    for k in ("services", "areas", "tags"):
+    for k in ("services", "areas", "industries", "tags"):
         meta[k] = [x.strip() for x in meta.get(k, "").split(",") if x.strip()]
     meta["draft"] = meta.get("draft", "false").lower() in ("true", "yes", "1")
     base = os.path.basename(path)[:-3]
@@ -135,6 +143,16 @@ class Site:
         A = self.c.get("areas") or {}; self.areas = A if A.get("enabled") else None
         R = self.c.get("resource") or {}; self.resource = R if R.get("enabled") else None
         B = self.c.get("blog") or {}; self.blog = B if B.get("enabled") else None
+        N = self.c.get("industries") or {}; self.industries = N if N.get("enabled") else None   # optional: "who we serve" hub + one page per industry
+        # business.phone is optional: email/form-only businesses (e.g. home bakers) get email links wherever a phone link would go
+        self.has_phone = bool(self.b.get("phone"))
+        self.rh = f'tel:{self.b["tel"]}' if self.has_phone else f'mailto:{self.b.get("email", "")}'
+        self.rt = self.b["phone"] if self.has_phone else self.b.get("email", "")
+        self.reach_verb = self.L.get("reach_verb", "Call or text" if self.has_phone else "Email")
+        self.sx = self.c.get("layout") == "sections"   # layout "sections": pages built from CONFIG["pages"] (see sx_page)
+        # sections layout variants: theme.sections_css picks the stylesheet in core/; sx_options turns on markup extras
+        self.sx_css = self.c["theme"].get("sections_css", "sections.css")
+        self.sxo = self.c.get("sx_options", {})
         self.cta = self.c["contact"].get("slug", "contact"); self.noindex = set()   # every CTA button points at the primary lead page
         self.posts = []
         if self.blog:
@@ -157,6 +175,15 @@ class Site:
     def rel_links(self, cur, html_):
         """Site-relative links written in config HTML (href="/pricing/") work in both preview and live builds."""
         return re.sub(r'href="/(?!/)([^"#?]*)', lambda m: 'href="' + self.href(cur, m.group(1).strip("/")), html_)
+    def alt_btn(self, cur, label=True):
+        """Secondary button beside the main CTA: the phone number, or (no phone) labels.alt_cta = (label, slug), else the email."""
+        if self.has_phone:
+            return f'<a class="btn btn-ghost" href="{self.rh}">{(esc(self.L["phone_prefix"]) + " ") if label else ""}{self.rt}</a>'
+        if self.L.get("alt_cta") and self.L["alt_cta"][1] == cur:
+            return ""   # never link a page to itself
+        if self.L.get("alt_cta"):
+            return f'<a class="btn btn-ghost" href="{self.href(cur, self.L["alt_cta"][1])}">{esc(self.L["alt_cta"][0])}</a>'
+        return f'<a class="btn btn-ghost" href="{self.rh}">{esc(self.rt)}</a>'
     def canon(self, path): return self.D + "/" + (path + "/" if path else "")
 
     # ---------- theme
@@ -170,11 +197,13 @@ class Site:
         sec = col.get("texture", col["secondary"]).replace("#", "%23")   # colors.texture: optional line color for the hero texture
         tex_css = f"url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cpath d='{tex}' fill='none' stroke='{sec}' stroke-width='2'/%3E%3C/svg%3E\")" if tex else "none"
         dark = col.get("accent_text", "#121c35").replace("#", "%23")
-        faces = "".join(f'@font-face{{font-family:"{FONT_FAMILY[f]}";src:url(fonts/{f}.woff2) format("woff2");font-weight:100 900;font-display:swap}}\n' for f in sorted({disp, body}))
+        faces = "".join(f'@font-face{{font-family:"{FONT_FAMILY[f]}";src:url(fonts/{f}.woff2) format("woff2");font-weight:{FONT_WEIGHTS.get(f, "100 900")};font-display:swap}}\n'
+                        + (f'@font-face{{font-family:"{FONT_FAMILY[f]}";font-style:italic;src:url(fonts/{f}-italic.woff2) format("woff2");font-weight:{FONT_WEIGHTS.get(f, "100 900")};font-display:swap}}\n' if font_has_italic(f) else "")
+                        for f in sorted({disp, body}))
         return faces + f''':root{{
 --c-primary:{col["primary"]};--c-primary-deep:{col["primary_deep"]};--c-secondary:{col["secondary"]};--c-secondary-deep:{col["secondary_deep"]};
 --c-secondary-wash:{col["secondary_wash"]};--c-accent:{col["accent"]};--c-highlight:{col.get("highlight", col["accent"])};--c-accent-text:{col.get("accent_text","#121c35")};
---logo-h:{self.c["logo"].get("display_height", 58)}px;--c-header:{t.get("header_bg", col["primary"])};--c-topbar:{t.get("topbar_bg", col["primary_deep"])};--c-logo-plate:{t.get("logo_plate_bg", "#fff")};--c-header-ink:{t.get("header_ink", "#fff")};
+{("--logo-h:" + str(self.c["logo"]["display_height"]) + "px;--logo-h-m:" + str(min(self.c["logo"]["display_height"], 56)) + "px;") if self.c.get("logo", {}).get("display_height") else ""}--c-header:{t.get("header_bg", col["primary"])};--c-topbar:{t.get("topbar_bg", col["primary_deep"])};--c-logo-plate:{t.get("logo_plate_bg", "#fff")};--c-header-ink:{t.get("header_ink", "#fff")};
 --c-surface:{col["surface"]};--c-ink:{col.get("ink","#16213a")};--c-muted:{col.get("muted","#4a5674")};--c-line:#dfe3ea;--c-white:#fff;
 --radius:{radius[0]};--btn-radius:{radius[1]};--shadow:0 10px 30px rgba(18,28,53,.12);
 --display:"{FONT_FAMILY[disp]}",system-ui,sans-serif;--body:"{FONT_FAMILY[body]}",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -199,8 +228,8 @@ class Site:
         if b["address"].get("street"): addr["streetAddress"] = b["address"]["street"]
         if b["address"].get("zip"): addr["postalCode"] = b["address"]["zip"]
         s = {"@type": b["schema_type"], "@id": self.D + "/#business", "name": b["legal_name"], "alternateName": b["name"],
-             "url": self.D + "/", "telephone": b["tel"], "description": b["description"], "address": addr,
-             "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": d, "opens": o, "closes": c} for d, o, c in b["hours"]],
+             "url": self.D + "/", **({"telephone": b["tel"]} if b.get("tel") else {}), "description": b["description"], "address": addr,
+             **({"openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": d, "opens": o, "closes": c} for d, o, c in b["hours"]]} if b.get("hours") else {}),
              "sameAs": [u for u in b.get("social", {}).values() if u]}
         logo = self.c["logo"].get("schema_file") or self.c["logo"].get("file") or "logo.svg"   # schema_file: a version for light backgrounds (Google shows logos on white)
         s["logo"] = s["image"] = self.D + "/assets/" + logo
@@ -211,9 +240,16 @@ class Site:
         if b.get("founder"): s["founder"] = {"@type": "Person", "name": b["founder"]}
         if b.get("slogan"): s["slogan"] = b["slogan"]
         if b.get("knows_about"): s["knowsAbout"] = b["knows_about"]
+        # business.credentials: [(name, issuer, url, ...)] -> hasCredential; business.member_of: [(org name, url)] -> memberOf
+        if b.get("credentials"): s["hasCredential"] = [{"@type": "EducationalOccupationalCredential", "name": c[0], "credentialCategory": "certification",
+                                                         "recognizedBy": {"@type": "Organization", "name": c[1], **({"url": c[2]} if c[2] else {})}} for c in b["credentials"]]
+        if b.get("member_of"): s["memberOf"] = [{"@type": "Organization", "name": n, **({"url": u} if u else {})} for n, u in b["member_of"]]
         served = [{"@type": "AdministrativeArea", "name": x} for x in b.get("counties", [])]
-        if self.areas: served += [{"@type": "City", "name": f'{a["city"]}, {b["address"]["region"]}'} for a in self.areas["pages"]]
+        if self.areas: served += [{"@type": a.get("place_type", "City"), "name": a.get("place_name") or f'{a["city"]}, {a.get("region", b["address"]["region"])}'} for a in self.areas["pages"]]
+        if self.areas: served += [{"@type": "City", "name": f'{t}, {b["address"]["region"]}'} for g in self.areas["groups"] for t in g.get("also", [])]
         if served: s["areaServed"] = served
+        if b.get("area_served"): s["areaServed"] = b["area_served"]   # business.area_served: explicit schema.org areaServed list
+        if b.get("schema_extra"): s.update(b["schema_extra"])          # business.schema_extra: any other properties (e.g. hasCredential)
         if self.tiers:
             s["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": self.tiers["nav_label"], "itemListElement": [
                 self.tier_offer(t) for t in self.tiers["items"]]}
@@ -242,6 +278,7 @@ class Site:
         theme.logo_plate = rounded plate behind the logo (True: header + footer, "footer": footer only);
         theme.logo_plate_bg = the plate's color (default white; e.g. the header color, so a transparent logo looks the same in the footer)."""
         t = self.c["theme"]; cls = []
+        if self.sx and t.get("header") != "light": cls.append("sx")
         if t.get("header") == "light": cls.append("hdr-light")
         elif t.get("header_ink"): cls.append("hdr-ink")
         if t.get("logo_plate") == "footer": cls.append("logo-plate-footer")   # plate only behind the footer logo
@@ -249,6 +286,7 @@ class Site:
         return f' class="{" ".join(cls)}"' if cls else ""
 
     def header(self, cur):
+        if self.sx: return self.sx_header(cur)
         b, L = self.b, self.L
         def ca(p): return ' aria-current="page"' if cur == p else ""
         items = []
@@ -257,6 +295,10 @@ class Site:
         sh = self.c["services_hub"]
         # .dd-all: hub link shown only in the mobile accordion (on phones, tapping the parent opens the list instead of navigating)
         items.append(f'<li><a class="nl" href="{self.href(cur,sh["slug"])}"{ca(sh["slug"])}>{esc(sh["nav_label"])} ▾</a><ul class="dropdown"><li class="dd-all"><a href="{self.href(cur,sh["slug"])}">{esc(sh["nav_label"])} overview →</a></li>{svc}</ul></li>')
+        if self.industries:
+            N = self.industries
+            ind = "".join(f'<li><a href="{self.href(cur,i["slug"])}">{esc(i["name"])}</a></li>' for i in N["pages"])
+            items.append(f'<li><a class="nl" href="{self.href(cur,N["hub_slug"])}"{ca(N["hub_slug"])}>{esc(N["nav_label"])} ▾</a><ul class="dropdown"><li class="dd-all"><a href="{self.href(cur,N["hub_slug"])}">{esc(N["nav_label"])} overview →</a></li>{ind}</ul></li>')
         for P in self.c.get("custom_pages", []):   # custom_pages[].nav_label: top-level nav link after Services
             if P.get("nav_label"): items.append(f'<li><a class="nl" href="{self.href(cur,P["slug"])}"{ca(P["slug"])}>{esc(P["nav_label"])}</a></li>')
         if self.areas:
@@ -264,12 +306,14 @@ class Site:
             for g in self.areas["groups"]:
                 dd += f'<li class="sep">{esc(g["name"])}</li>' + "".join(f'<li><a href="{self.href(cur,a["slug"])}">{esc(a["city"])}</a></li>' for a in self.areas["pages"] if a["slug"] in g["slugs"])
             items.append(f'<li><a class="nl" href="{self.href(cur,self.areas["hub_slug"])}"{ca(self.areas["hub_slug"])}>{esc(self.areas["nav_label"])} ▾</a><ul class="dropdown"><li class="dd-all"><a href="{self.href(cur,self.areas["hub_slug"])}">{esc(self.areas["nav_label"])} overview →</a></li>{dd}</ul></li>')
+        G = self.c.get("gallery_page")
+        if G and G.get("in_nav", True): items.append(f'<li><a class="nl" href="{self.href(cur,G["slug"])}"{ca(G["slug"])}>{esc(G["nav_label"])}</a></li>')
         if self.resource: items.append(f'<li><a class="nl" href="{self.href(cur,self.resource["slug"])}"{ca(self.resource["slug"])}>{esc(self.resource["nav_label"])}</a></li>')
         if self.blog: items.append(f'<li><a class="nl" href="{self.href(cur,self.blog["index_slug"])}"{ca(self.blog["index_slug"])}>{esc(self.blog["nav_label"])}</a></li>')
         items.append(f'<li><a class="nl" href="{self.href(cur,"about")}"{ca("about")}>About</a></li>')
         promise = f'<span class="promise"><span class="dot"></span><span>{esc(L["topbar_promise"])}</span></span>' if L.get("topbar_promise") else "<span></span>"
         return f'''<a class="skip" href="#main">Skip to content</a>
-<div class="topbar"><div class="wrap">{promise}<span><span class="hide-sm">{esc(b["hours_text"])} · </span><a href="tel:{b["tel"]}">{esc(L["phone_prefix"])} {b["phone"]}</a></span></div></div>
+<div class="topbar"><div class="wrap">{promise}<span><span class="hide-sm">{esc(b["hours_text"])} · </span><a href="{self.rh}">{esc(L["phone_prefix"])} {esc(self.rt)}</a></span></div></div>
 <header class="site-header"><div class="wrap">
 <a class="logo" href="{self.href(cur,"")}" aria-label="{esc(b["name"])} home">{self.logo(cur)}</a>
 <nav class="nav" id="nav" aria-label="Main"><ul>{"".join(items)}</ul></nav>
@@ -278,42 +322,53 @@ class Site:
 </div></header>'''
 
     def footer(self, cur):
+        if self.sx: return self.sx_footer(cur)
         b, L = self.b, self.L
         svc = "".join(f'<li><a href="{self.href(cur,self.svc_path(s))}">{esc(s["name"])}</a></li>' for s in self.c["services"])
         if self.tiers: svc = f'<li><a href="{self.href(cur,self.tiers["slug"])}">{esc(self.tiers["nav_label"])}</a></li>' + svc
         col3 = ""
-        hub_in_col3 = False
         if self.areas:
-            A = self.areas
-            if A.get("footer") == "short":   # areas.footer "short": plain city names (no repeated keyword anchors); areas.footer_limit: first N + "All service areas"
-                lim = A.get("footer_limit"); shown = A["pages"][:lim] if lim else A["pages"]
-                links = "".join(f'<li><a href="{self.href(cur,a["slug"])}">{esc(a["city"])}</a></li>' for a in shown)
-                if lim and lim < len(A["pages"]):
-                    links += f'<li><a href="{self.href(cur,A["hub_slug"])}"><strong>All {len(A["pages"])} service areas →</strong></a></li>'; hub_in_col3 = True
-                col3 = f'<div><h4>{esc(A.get("footer_title", "Service Areas"))}</h4><ul>{links}</ul></div>'
+            # Footer service areas are ALWAYS compact (Steelclad standard, Nov 2026): a few plain town names + "All service areas",
+            # never a "<Service> <City>, ST" link for every city page (reads as keyword stuffing).
+            # areas.footer_slugs picks the towns (default: the first footer_count pages, 5); areas.footer_note adds one line under them.
+            # areas.footer "compact" shows the towns as one wrapping line (optional footer_lead above it) instead of a short list.
+            A = self.areas; names = {a["slug"]: a["city"] for a in A["pages"]}
+            fs = A.get("footer_slugs") or [a["slug"] for a in A["pages"]][:A.get("footer_count", 5)]
+            bad = [sl for sl in fs if sl not in names]
+            if bad: sys.exit(f"[{self.client}] areas.footer_slugs has slug(s) with no area page: {', '.join(bad)}")
+            allx = f'<a class="footer-areas-all" href="{self.href(cur,A["hub_slug"])}">All service areas →</a>'
+            note = f'<p style="margin-top:10px;font-size:.88rem;opacity:.8">{esc(A["footer_note"])}</p>' if A.get("footer_note") else ""
+            if A.get("footer") == "compact":   # each town keeps its trailing dot on the same line, so no line starts with "·"
+                towns = " ".join(f'<span class="fa-item"><a href="{self.href(cur,sl)}">{esc(names[sl])}</a>{"<span aria-hidden=" + chr(34) + "true" + chr(34) + "> ·</span>" if i < len(fs) - 1 else ""}</span>' for i, sl in enumerate(fs))
+                lead = f'<p class="footer-areas-lead">{esc(A["footer_lead"])}</p>' if A.get("footer_lead") else ""
+                col3 = f'<div><h4>Service Areas</h4>{lead}<p class="footer-areas">{towns}</p><p>{allx}</p>{note}</div>'
             else:
-                col3 = '<div><h4>Service Areas</h4><ul>' + "".join(f'<li><a href="{self.href(cur,a["slug"])}">{esc(A["link_prefix"])} {esc(a["city"])}, {b["address"]["region"]}</a></li>' for a in A["pages"]) + "</ul></div>"
+                col3 = ('<div><h4>Service Areas</h4><ul>' + "".join(f'<li><a href="{self.href(cur,sl)}">{esc(names[sl])}</a></li>' for sl in fs)
+                        + f'<li>{allx}</li></ul>{note}</div>')
         else:
             addr = b["address"]; street = f'{esc(addr["street"])}<br>' if addr.get("street") else ""
             col3 = f'<div><h4>Visit</h4><p>{street}{esc(addr["locality"])}, {addr["region"]} {addr.get("zip","")}</p><p>{esc(b["hours_text"])}</p></div>'
         social = "".join(f'<a href="{u}" aria-label="{k.title()}">{icon("fb" if k=="facebook" else "ig")}</a>' for k, u in b.get("social", {}).items() if u and k in ("facebook", "instagram"))
         company = [("about", "About Us")] + [(P["slug"], P["nav_label"]) for P in self.c.get("custom_pages", []) if P.get("nav_label")] + [(self.cta, L["cta"])]
         if self.resource: company.insert(1, (self.resource["slug"], self.resource["nav_label"]))
+        if self.c.get("gallery_page"): company.insert(1, (self.c["gallery_page"]["slug"], self.c["gallery_page"]["nav_label"]))
         if self.blog: company.insert(1, (self.blog["index_slug"], self.blog["nav_label"]))
-        if self.areas and not hub_in_col3: company.append((self.areas["hub_slug"], "All Service Areas"))
         comp = "".join(f'<li><a href="{self.href(cur,p)}">{esc(n)}</a></li>' for p, n in company)
+        wr = self.c.get("integrations", {}).get("google_review_write_url")
+        if wr: comp += f'<li><a href="{wr}" rel="noopener" target="_blank">Leave a Google Review</a></li>'
         legal = " · ".join(f'<a href="{self.href(cur,s)}">{esc(n)}</a>' for s, n in self.c.get("legal_pages", []))
         return f'''<footer class="site-footer"><div class="wrap"><div class="cols">
 <div><a class="logo" href="{self.href(cur,"")}">{self.logo(cur, "footer")}</a><p style="margin-top:16px">{esc(L["footer_blurb"])}</p>
-<p><a href="tel:{b["tel"]}"><strong>{b["phone"]}</strong></a><br>{esc(b["hours_text"])}</p><div class="social">{social}</div></div>
+<p><a href="{self.rh}"><strong>{esc(self.rt)}</strong></a><br>{esc(b["hours_text"])}</p><div class="social">{social}</div></div>
 <div><h4>{esc(L.get("footer_services_title","Services"))}</h4><ul>{svc}</ul></div>{col3}
 <div><h4>Company</h4><ul>{comp}</ul></div>
 </div><div class="legal"><span>© {date.today().year} {esc(b["legal_name"])}. All rights reserved.</span><span>{legal}</span></div></div></footer>
-<nav class="mbar" aria-label="Quick actions"><a href="tel:{b["tel"]}">{icon("phone")}Call</a><a href="{L.get("mbar_second_href") or "sms:"+b["tel"]}">{icon(L.get("mbar_second_icon","chat"))}{esc(L.get("mbar_second_label","Text"))}</a><a class="go" href="{self.href(cur,self.cta)}">{icon("calendar")}{esc(L["cta_short"])}</a></nav>'''
+<nav class="mbar" aria-label="Quick actions"><a href="{self.rh}">{icon("phone" if self.has_phone else "mail")}{"Call" if self.has_phone else "Email"}</a><a href="{L.get("mbar_second_href") or (self.href(cur, L["mbar_second_slug"]) if L.get("mbar_second_slug") else ("sms:" + b["tel"] if self.has_phone else self.href(cur, self.c["services_hub"]["slug"])))}">{icon(L.get("mbar_second_icon","chat"))}{esc(L.get("mbar_second_label","Text"))}</a><a class="go" href="{self.href(cur,self.cta)}">{icon("calendar")}{esc(L["cta_short"])}</a></nav>'''
 
-    def page(self, cur, title, meta, body, schema=None, trail=None, noindex=False, og_override=None, og_type="website"):
+    def page(self, cur, title, meta, body, schema=None, trail=None, noindex=False, og_override=None, og_type="website", exact_title=False):
         brand = self.b["name"]; base = title.split(" | ")[0]
-        title = f"{base} | {brand}" if len(base) + 3 + len(brand) <= 60 else base   # keep the full <title> within 60 chars
+        if not exact_title:   # exact_title: use the title as written (e.g. a custom "Keyword | Brand" for the home page)
+            title = f"{base} | {brand}" if len(base) + 3 + len(brand) <= 60 else base   # keep the full <title> within 60 chars
         if noindex: self.noindex.add(cur)
         ig = self.c.get("integrations", {})
         graph = [self.business_schema(), {"@type": "WebPage", "@id": self.canon(cur) + "#webpage", "url": self.canon(cur), "name": title, "description": meta,
@@ -326,6 +381,9 @@ class Site:
         if ig.get("chat_snippet") and not self.preview: chat = "\n" + ig["chat_snippet"].strip()   # any other chat widget (e.g. tawk.to), live build only
         snip = ig.get("ghl_tracking_snippet", "").strip()
         track = ("\n" + snip) if snip and not self.preview else "<!-- GHL external tracking: set integrations.ghl_tracking_snippet -->"
+        if ig.get("form_mode") == "web3forms":   # GHL-free site: no GHL placeholders in the HTML
+            if not ig.get("ghl_chat_widget_id") and not ig.get("chat_snippet"): chat = ""
+            if not snip: track = ""
         fonts = sorted({self.c["theme"]["fonts"]["display"], self.c["theme"]["fonts"]["body"]})
         pre = "".join(f'<link rel="preload" href="{self.asset(cur,"fonts/"+f+".woff2")}" as="font" type="font/woff2" crossorigin>' for f in fonts)
         og = og_override or self.c.get("og_image", "og-image.jpg")
@@ -334,12 +392,12 @@ class Site:
 <html lang="en-US"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(meta)}">
-<link rel="canonical" href="{self.canon(cur)}"><meta name="robots" content="{'noindex' if noindex else 'index, follow, max-image-preview:large'}">
+<link rel="canonical" href="{self.canon(cur)}"><meta name="robots" content="{'noindex' if noindex else ('index, follow, max-image-preview:large' if self.c.get("launched") else 'noindex, nofollow')}">
 <meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{esc(brand)}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(meta)}">
 <meta property="og:url" content="{self.canon(cur)}"><meta property="og:image" content="{self.D}/assets/{og}"><meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="US-{self.b["address"]["region"]}"><meta name="geo.placename" content="{esc(self.b["address"]["locality"])}">
 <meta name="theme-color" content="{self.c["theme"]["colors"]["primary"]}"><link rel="icon" href="{self.asset(cur,"favicon.svg")}" type="image/svg+xml">{f'<link rel="apple-touch-icon" href="{self.asset(cur,"apple-touch-icon.png")}">' if os.path.exists(os.path.join(self.client_assets, "apple-touch-icon.png")) else ""}
-{pre}<link rel="stylesheet" href="{self.asset(cur,"theme.css")}"><link rel="stylesheet" href="{self.asset(cur,"site.css")}">
+{pre}<link rel="stylesheet" href="{self.asset(cur,"theme.css")}"><link rel="stylesheet" href="{self.asset(cur,self.sx_css if self.sx else "site.css")}">
 <script type="application/ld+json">{ld}</script>{gtm}{rss}
 </head><body{self.body_class()}>
 {self.header(cur)}
@@ -360,7 +418,7 @@ class Site:
 
     def page_hero(self, cur, trail, h1, lead, ctas=True, sand=False):
         bc = " / ".join(f'<a href="{self.href(cur,p)}">{esc(n)}</a>' for n, p in trail[:-1]) + f' / <span>{esc(trail[-1][0])}</span>'
-        btns = f'<div class="btn-row" style="margin-top:22px"><a class="btn btn-gold" href="{self.href(cur,self.cta)}">{esc(self.L["cta_long"])}</a><a class="btn btn-ghost" href="tel:{self.b["tel"]}">{esc(self.L["phone_prefix"])} {self.b["phone"]}</a></div>' if ctas else ""
+        btns = f'<div class="btn-row" style="margin-top:22px"><a class="btn btn-gold" href="{self.href(cur,self.cta)}">{esc(self.L["cta_long"])}</a>{self.alt_btn(cur)}</div>' if ctas else ""
         lead_html = f'<p class="lead">{lead}</p>' if lead else ""
         return f'''<section class="hero page-hero on-dark">{self.texture()}<div class="wrap"><div><nav class="crumbs" aria-label="Breadcrumb">{bc}</nav><h1>{h1}</h1>{lead_html}{btns}</div></div>{self.divider(sand)}</section>'''
 
@@ -395,11 +453,19 @@ class Site:
 
     def reviews_block(self):
         cards = "".join(f'<figure class="review"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“{esc(t)}”</blockquote><figcaption><cite>{esc(n)}<span>{esc(c)}</span></cite></figcaption></figure>' for n, c, t in self.c["reviews"])
-        url = self.c.get("integrations", {}).get("google_reviews_url")
-        label = self.c.get("integrations", {}).get("google_reviews_label", "Read more reviews on Google")   # e.g. "Leave us a Google review" for a g.page/r/.../review link
-        stars = len(label) - len(label.lstrip("★"))   # leading ★s render gold, e.g. "★★★★★ Leave us a 5-star Google review"
-        lab = (f'<span class="btn-stars" aria-hidden="true">{label[:stars]}</span> ' if stars else "") + esc(label[stars:].strip())
-        more = f'<p style="text-align:center;margin-top:28px"><a class="btn btn-outline" href="{url}">{lab}</a></p>' if url else ""
+        ig = self.c.get("integrations", {})
+        url = ig.get("google_reviews_url")            # link that SHOWS the reviews (Maps / search)
+        write = ig.get("google_review_write_url")     # GBP "ask for reviews" link (g.page/r/.../review) that OPENS the write-a-review box
+        btns = (f'<a class="btn btn-outline" href="{url}" rel="noopener" target="_blank">Read more reviews on Google</a>' if url else "") + \
+               (f'<a class="btn btn-outline" href="{write}" rel="noopener" target="_blank"><span class="rv-stars" aria-hidden="true">★★★★★</span> Leave us a Google review</a>' if write else "")
+        more = f'<p class="btn-row" style="justify-content:center;margin-top:28px">{btns}</p>' if btns else ""
+        # reviews_display: "carousel" -> 3 across (2 tablet, 1 phone), rotates every reviews_interval ms, pauses on hover/focus/touch,
+        # prev/next + dots, native scroll-snap so it still swipes and works without JS. Default "grid".
+        if self.c.get("reviews_display") == "carousel" and len(self.c["reviews"]) > 1:
+            n = len(self.c["reviews"]); iv = int(self.c.get("reviews_interval", 6000))
+            arrows = '<button type="button" class="rc-btn rc-prev" aria-label="Previous reviews">‹</button><button type="button" class="rc-btn rc-next" aria-label="Next reviews">›</button>'
+            return (f'<div class="review-carousel" role="region" aria-roledescription="carousel" aria-label="Customer reviews" data-interval="{iv}">'
+                    f'<div class="reviews rc-track" tabindex="0">{cards}</div>{arrows}<div class="rc-dots" aria-hidden="true"></div></div>{more}')
         return f'<div class="reviews">{cards}</div>{more}'
 
     @staticmethod
@@ -408,7 +474,7 @@ class Site:
     def cta_band(self, cur, h=None, p=None):
         h = h or self.L["cta_band_title"]; p = p or self.L["cta_band_text"]
         return f'''<section><div class="wrap"><div class="cta-band"><div><h2>{h}</h2><p>{p}</p></div>
-<div class="btn-row"><a class="btn btn-gold" href="{self.href(cur,self.cta)}">{esc(self.L["cta"])}</a><a class="btn btn-ghost" href="tel:{self.b["tel"]}">{self.b["phone"]}</a></div></div></div></section>'''
+<div class="btn-row"><a class="btn btn-gold" href="{self.href(cur,self.cta)}">{esc(self.L["cta"])}</a>{self.alt_btn(cur, label=False)}</div></div></div></section>'''
 
     def svc_path(self, s):   # services_hub.flat_urls: service pages at /<slug>/ (keeps old top-level URLs like /lawn-care-lexington-sc)
         return s["slug"] if self.c["services_hub"].get("flat_urls") else f'{self.c["services_hub"]["slug"]}/{s["slug"]}'
@@ -426,12 +492,20 @@ class Site:
             f'<a class="card" href="{self.href(cur,self.svc_path(by[sl]))}"><span class="ic">{icon(by[sl]["icon"])}</span><h3>{esc(by[sl]["name"])}</h3><p>{esc(txt)}</p><span class="more">Learn more →</span></a>'
             for sl, txt in s["related"] if sl in by) + "</div>"
 
+    def industry_cards(self, cur, exclude=None):
+        pages = [i for i in self.industries["pages"] if i["slug"] != exclude]
+        grid = "grid-4" if len(pages) == 4 else ("grid-2" if len(pages) in (2,) else "grid-3")
+        return f'<div class="{grid}">' + "".join(
+            f'<a class="card" href="{self.href(cur,i["slug"])}"><span class="ic">{icon(i["icon"])}</span><h3>{esc(i["name"])}</h3><p>{esc(i["short"])}</p><span class="more">{esc(self.industries.get("card_more","See how we help"))} →</span></a>'
+            for i in pages) + "</div>"
+
     def area_block(self, cur):
         A = self.areas; cols = ""
         for g in A["groups"]:
             links = "".join(f'<li><a href="{self.href(cur,a["slug"])}">{esc(a["city"])}</a></li>' for a in A["pages"] if a["slug"] in g["slugs"])
-            cols += f'<div class="county"><h3>{esc(g["name"])} <small>{esc(g.get("note",""))}</small></h3><ul class="city-links">{links}</ul></div>'
-        return f'<div class="grid-2">{cols}</div><p style="text-align:center;margin-top:24px;color:var(--c-muted)">{esc(A["outside_note"])} <a href="tel:{self.b["tel"]}">{self.b["phone"]}</a></p>'
+            also = (f'<p class="also-served">{esc(g.get("also_label", "Also serving"))} {esc(", ".join(g["also"]))}{esc(g.get("also_tail", ""))}</p>') if g.get("also") else ""   # groups[].also: towns served without their own page
+            cols += f'<div class="county"><h3>{esc(g["name"])} <small>{esc(g.get("note",""))}</small></h3><ul class="city-links">{links}</ul>{also}</div>'
+        return f'<div class="grid-2">{cols}</div><p style="text-align:center;margin-top:24px;color:var(--c-muted)">{esc(A["outside_note"])} <a href="{self.rh}">{esc(self.rt)}</a></p>'
 
     def hero_visual(self, cur):
         h = self.c["home"]; lay = self.c["theme"].get("hero_layout", "card")
@@ -443,7 +517,7 @@ class Site:
             checks = "".join(f"<li>{esc(x)}</li>" for x in k.get("checks", []))
             return f'''<aside class="hanger{'' if k.get("hanger") else ' plain'}" aria-label="{esc(k["title"])}">{f'<span class="sample">{esc(k["badge"])}</span>' if k.get("badge") else ""}
 <div class="tag">{esc(k["label"])}</div><p class="hanger-title">{esc(k["title"])}</p><div class="date">{esc(k.get("sub",""))}</div>
-{f'<div class="readings">{stats}</div>' if stats else ""}{f'<ul class="checks">{checks}</ul>' if checks else ""}{f'<p class="note">{esc(k["note"])}</p>' if k.get("note") else ""}</aside>'''
+{f'<div class="readings">{stats}</div>' if stats else ""}{f'<ul class="checks">{checks}</ul>' if checks else ""}{f'<p class="note">{esc(k["note"])}</p>' if k.get("note") else ""}{f'<a class="hanger-link" href="{self.href(cur, k["link"][1])}{k["link"][2] if len(k["link"]) > 2 else ""}">{esc(k["link"][0])} →</a>' if k.get("link") else ""}</aside>'''
         return ""
 
     def trail(self, *parts): return [("Home", "")] + list(parts)
@@ -455,11 +529,34 @@ class Site:
         if not vis: lay = "centered"
         proof = "".join(f"<span>{icon('check')}{esc(x)}</span>" for x in h.get("proof", []))
         sec2 = f'<a class="btn btn-ghost" href="{self.href(cur,h["secondary_cta"][1])}">{esc(h["secondary_cta"][0])}</a>' if h.get("secondary_cta") else ""
+        ho = h.get("hero_owner")   # home.hero_owner: a small "who you'll deal with" chip under the hero (owner photo, name, one line)
+        owner_chip = (f'<div class="owner-chip"><img src="{self.asset(cur, ho["photo"])}" alt="{esc(ho.get("alt", ho["name"]))}" width="56" height="56">'
+                      f'<p><b>{esc(ho["name"])}</b><span>{esc(ho.get("text",""))}</span></p></div>') if ho else ""
         hero = f'''<section class="hero on-dark layout-{lay}">{self.texture()}<div class="wrap"><div>
 <span class="eyebrow">{esc(h["eyebrow"])}</span><h1>{h["h1"]}</h1><p class="lead">{esc(h["lead"])}</p>
 <div class="btn-row" style="margin-top:26px"><a class="btn btn-gold" href="{self.href(cur,self.cta)}">{esc(L["cta_long"])}</a>{sec2}</div>
-<div class="hero-proof">{proof}</div></div>{vis}</div>{self.divider()}</section>'''
+<div class="hero-proof">{proof}</div>{owner_chip}</div>{vis}</div>{self.divider()}</section>'''
         S = {}
+        o = h.get("owner")   # home.owner: owner's story on the home page (photo, story, signature, links) -> "owner" in home.order
+        if o:
+            ph = o.get("photo")
+            fig = (f'<figure class="owner-photo"><img src="{self.asset(cur, ph["file"])}" alt="{esc(ph["alt"])}" width="{ph.get("w",600)}" height="{ph.get("h",760)}" loading="lazy">'
+                   + (f'<figcaption>{esc(ph["caption"])}</figcaption>' if ph.get("caption") else "") + '</figure>') if ph else ""
+            links = "".join(f'<a class="btn {"btn-navy" if i == 0 else "btn-outline"}" href="{self.href(cur, s)}">{esc(t)}</a>' for i, (t, s) in enumerate(o.get("links", [])))
+            S["owner"] = (f'<section class="owner-sec"><div class="wrap owner-grid">{fig}<div class="prose"><span class="eyebrow">{esc(o.get("eyebrow","Meet the owner"))}</span>'
+                          f'<h2>{esc(o["title"])}</h2>{o["story_html"]}'
+                          + (f'<p class="signature">{esc(o["signature"])}<small>{esc(o.get("signature_role",""))}</small></p>' if o.get("signature") else "")
+                          + (f'<div class="btn-row" style="margin-top:22px">{links}</div>' if links else "") + '</div></div></section>')
+        cd = h.get("cards")   # home.cards: a row of icon cards (e.g. local conditions), each optionally linking to a page -> "cards" in home.order
+        if cd:
+            items = ""
+            for it in cd["items"]:   # (icon, title, text[, (link_label, slug)])
+                lk = it[3] if len(it) > 3 else None
+                inner = f'<span class="card-icon">{icon(it[0])}</span><h3>{esc(it[1])}</h3><p>{esc(it[2])}</p>'
+                items += (f'<a class="card local-card" href="{self.href(cur, lk[1])}">{inner}<span class="more">{esc(lk[0])} →</span></a>' if lk
+                          else f'<div class="card local-card">{inner}</div>')
+            S["cards"] = (f'<section class="{cd.get("bg","")}"><div class="wrap"><div class="section-head"><span class="eyebrow">{esc(cd.get("eyebrow",""))}</span><h2>{esc(cd["title"])}</h2>'
+                          + (f'<p class="lead">{esc(cd["lead"])}</p>' if cd.get("lead") else "") + f'</div><div class="grid-4">{items}</div></div></section>')
         S["trust"] = '<section class="trust"><div class="wrap">' + "".join(f'<div>{icon(i)}<span>{esc(t)}<small>{esc(s)}</small></span></div>' for i, t, s in h["trust"]) + "</div></section>"
         if self.tiers:
             T = self.tiers
@@ -474,10 +571,18 @@ class Site:
         if h.get("steps"):
             st = h["steps"]
             S["steps"] = f'<section class="bg-sand"><div class="wrap"><div class="section-head"><span class="eyebrow">{esc(st["eyebrow"])}</span><h2>{esc(st["title"])}</h2></div><div class="steps">' + "".join(f'<div class="step"><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for t, d in st["items"]) + "</div></div></section>"
+        if h.get("credentials"):   # home.credentials: {eyebrow, title, lead, items: [(icon, name, issuer, url, text)]} -> linked credential cards (E-E-A-T)
+            cr = h["credentials"]
+            cards = "".join((f'<a class="card" href="{u}" rel="noopener" target="_blank">' if u else '<div class="card">') + f'<span class="ic">{icon(i)}</span><h3>{esc(n)}</h3><p>{esc(t)}</p><span class="more">{esc(iss)}{" ↗" if u else ""}</span>' + ("</a>" if u else "</div>") for i, n, iss, u, t in cr["items"])
+            S["credentials"] = f'<section class="bg-sand"><div class="wrap"><div class="section-head center"><span class="eyebrow">{esc(cr.get("eyebrow","Credentials"))}</span><h2>{esc(cr["title"])}</h2>' + (f'<p class="lead">{esc(cr["lead"])}</p>' if cr.get("lead") else "") + f'</div><div class="grid-3">{cards}</div></div></section>'
         sh = self.c["services_hub"]
         n_svc = len(self.c["services"]); hc = sh.get("home_count")   # services_hub.home_count: feature the first N services on the home page, link the rest
         more_svc = f'<p style="margin-top:28px"><a class="btn btn-outline" href="{self.href(cur, sh["slug"])}">See all {n_svc} services →</a></p>' if hc and hc < n_svc else ""
         S["services"] = f'<section><div class="wrap"><div class="section-head"><span class="eyebrow">{esc(sh["nav_label"])}</span><h2>{esc(sh["home_title"])}</h2><p class="lead">{esc(sh["home_lead"])}</p></div>{self.service_cards(cur, limit=sh.get("home_count"))}{more_svc}</div></section>'
+        if self.industries:   # "industries" in home.order
+            N = self.industries
+            S["industries"] = (f'<section class="bg-sand"><div class="wrap"><div class="section-head"><span class="eyebrow">{esc(N["nav_label"])}</span><h2>{esc(N["home_title"])}</h2>'
+                               + (f'<p class="lead">{esc(N["home_lead"])}</p>' if N.get("home_lead") else "") + f'</div>{self.industry_cards(cur)}</div></section>')
         g = h.get("gallery")
         S["gallery"] = (f'<section><div class="wrap"><div class="section-head"><span class="eyebrow">{esc(g.get("eyebrow","Our work"))}</span><h2>{esc(g["title"])}</h2>'
                         + (f'<p>{esc(g["lead"])}</p>' if g.get("lead") else "") + '</div>' + self.photo_grid(cur, g["photos"], g.get("pairs")) + '</div></section>') if g else ""
@@ -524,6 +629,15 @@ class Site:
             f'<section><div class="wrap"><div class="section-head center"><span class="eyebrow">FAQ</span><h2>{esc(T["nav_label"])} questions</h2></div>{self.faq_block(T["faqs"])}</div></section>{self.cta_band(cur)}'
         self.pages[cur] = self.page(cur, T["title"], T["meta"], body, [self.faq_schema(T["faqs"]), self.service_schema(T["nav_label"], T["meta"], cur)], trail)
 
+    def gallery_page(self):
+        """gallery_page: a standalone photo gallery (portfolio) page: {slug, nav_label, title, meta, h1, lead, photos, in_nav, cta_title, cta_text}."""
+        G = self.c["gallery_page"]; cur = G["slug"]; trail = self.trail((G["nav_label"], cur))
+        body = (self.page_hero(cur, trail, G["h1"], esc(G.get("lead", "")))
+                + f'<section><div class="wrap">{self.photo_grid(cur, G["photos"])}</div></section>{self.cta_band(cur, G.get("cta_title"), G.get("cta_text"))}')
+        img = [{"@type": "ImageObject", "contentUrl": f'{self.D}/assets/{ph["file"]}', "caption": ph.get("caption") or ph["alt"]} for ph in G["photos"]]
+        sch = [{"@type": "ImageGallery", "@id": self.canon(cur) + "#gallery", "name": G["h1"], "url": self.canon(cur), "image": img}]
+        self.pages[cur] = self.page(cur, G["title"], G["meta"], body, sch, trail)
+
     def services_hub(self):
         sh = self.c["services_hub"]; cur = sh["slug"]; trail = self.trail((sh["nav_label"], cur))
         extra = f'<section class="bg-sand"><div class="wrap"><div class="section-head center"><span class="eyebrow">{esc(self.tiers["nav_label"])}</span><h2>{esc(self.tiers["home_title"])}</h2></div>{self.tier_cards(cur)}</div></section>' if self.tiers else ""
@@ -561,9 +675,9 @@ class Site:
         self.pages[cur] = self.page(cur, P["title"], P["meta"], body, sch or None, trail)
 
     def photo_grid(self, cur, photos, pairs=False):
-        """Real job photos: [{"file": "photos/x.webp", "alt": "...", "caption": "...", "w": 1200, "h": 900}] from clients/<client>/assets/.
+        """Real job photos: [{"file": "photos/x.webp", "alt": "...", "caption": "...", "w": 1200, "h": 900, "contain": False}] from clients/<client>/assets/.
         pairs=True: before/after layout (4 square tiles per row on desktop, 2 on phones) so each before sits next to its after."""
-        figs = "".join(f'<figure><img src="{self.asset(cur, ph["file"])}" alt="{esc(ph["alt"])}" width="{ph.get("w",1200)}" height="{ph.get("h",900)}" loading="lazy" decoding="async">'
+        figs = "".join(f'<figure{" class=contain" if ph.get("contain") else ""}><img src="{self.asset(cur, ph["file"])}" alt="{esc(ph["alt"])}" width="{ph.get("w",1200)}" height="{ph.get("h",900)}" loading="lazy" decoding="async">'
                        f'{"<figcaption>" + esc(ph["caption"]) + "</figcaption>" if ph.get("caption") else ""}</figure>' for ph in photos)
         return f'<div class="photo-grid{" pairs" if pairs else ""}">{figs}</div>'
     def service_page(self, s):
@@ -581,12 +695,16 @@ class Site:
         if self.areas:
             near = " · ".join(f'<a href="{self.href(cur,a["slug"])}">{esc(a["city"])}</a>' for a in self.areas["pages"])
             where = f'<h2>Where we offer {esc(s.get("offer_name") or s["name"].lower())}</h2><p>{esc(self.areas["service_where_text"])} {near}.</p>'
+        if self.industries:   # industries cross-link back to every service page
+            N = self.industries
+            who = " · ".join(f'<a href="{self.href(cur,i["slug"])}">{esc(i["name"])}</a>' for i in N["pages"])
+            where = f'<h2>{esc(N.get("service_who_title","Who we do this for"))}</h2><p>{esc(N.get("service_who_text","We do this for"))} {who}.</p>' + where
         alt = f'<a class="btn btn-ghost" href="{self.href(cur,self.tiers["slug"])}">Compare {esc(self.tiers["nav_label"].lower())}</a>' if self.tiers else ""
         body = self.page_hero(cur, trail, esc(s["h1"]), esc(s["lead"])) + f'''
 <section><div class="wrap layout-side"><div class="prose">{intro}<h2>{esc(s["included_title"])}</h2><div class="included">{inc}</div>
-{f'<h2>{esc(s.get("photos_title","Recent work"))}</h2>' + self.photo_grid(cur, s["photos"], s.get("photos_pairs")) if s.get("photos") else ""}
+{f'<h2 id="photos">{esc(s.get("photos_title","Recent work"))}</h2>' + self.photo_grid(cur, s["photos"], s.get("photos_pairs")) if s.get("photos") else ""}
 {f'<h2>{esc(s["signs_title"])}</h2><ul class="checklist">{signs}</ul>' if signs else ""}{secs}{why}{faq_html}{where}</div>
-<aside class="aside"><h3>{esc(self.L["aside_title"])}</h3><p>{esc(self.L["aside_text"])}</p><a class="phone" href="tel:{self.b["tel"]}">{self.b["phone"]}</a>
+<aside class="aside"><h3>{esc(self.L["aside_title"])}</h3><p>{esc(self.L["aside_text"])}</p><a class="phone{"" if self.has_phone else " is-email"}" href="{self.rh}">{esc(self.rt)}</a>
 <a class="btn btn-gold" href="{self.href(cur,self.cta)}">{esc(self.L["cta"])}</a>{alt}<p style="margin:12px 0 0;font-size:.85rem">{esc(self.L["aside_badges"])}</p></aside></div></section>
 {self.related_posts_block(cur, "services", s["slug"]) if self.blog else ""}<section class="bg-sand"><div class="wrap"><div class="section-head"><span class="eyebrow">More</span><h2>{esc(s.get("related_title", "Other ways we can help"))}</h2></div>{self.related_cards(cur, s)}</div></section>{self.cta_band(cur, s.get("cta_title"), s.get("cta_text"))}'''
         sch = [self.service_schema(s["name"], s["meta"], cur)] + ([self.faq_schema(s["faqs"])] if s.get("faqs") else [])
@@ -598,23 +716,64 @@ class Site:
         self.pages[cur] = self.page(cur, A["hub_title"], A["hub_meta"], body, None, trail)
 
     def area_page(self, a):
-        A = self.areas; cur = a["slug"]; R = self.b["address"]["region"]
-        trail = self.trail((A["nav_label"], A["hub_slug"]), (f'{a["city"]}, {R}', cur))
+        A = self.areas; cur = a["slug"]; R = a.get("region", self.b["address"]["region"])   # areas.pages[].region: e.g. "NC" for an out-of-state page
+        trail = self.trail((A["nav_label"], A["hub_slug"]), (a.get("crumb") or f'{a["city"]}, {R}', cur))
         local = "".join(f'<div class="inc"><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for t, d in a["local"])
         nearby = "".join(f'<li><a href="{self.href(cur,x["slug"])}">{esc(x["city"])}</a></li>' for x in A["pages"] if x is not a)
         faqs = a["faqs"] + [(q.format(city=a["city"]), ans.format(city=a["city"])) for q, ans in A.get("shared_faqs", [])]
         svc = "".join(f'<li><a href="{self.href(cur,self.svc_path(s))}">{esc(s["name"])} in {esc(a["city"])}</a></li>' for s in self.c["services"][:A.get("services_listed", 5)])
         tiers = f'<h2>{esc(self.tiers["nav_label"])} in {esc(a["city"])}</h2><p>{A["tiers_blurb_html"]} <a href="{self.href(cur,self.tiers["slug"])}">Compare →</a></p>' if self.tiers else ""
         f = lambda s: s.format(city=esc(a["city"]), region=R)
-        body = self.page_hero(cur, trail, f(A["page_h1"]), esc(a["intro"])) + f'''
+        # areas.pages[] may override the shared templates with their own "title", "meta", "h1" (regional pages such as "the Upstate")
+        p_title, p_meta, p_h1 = a.get("title") or f(A["page_title"]), a.get("meta") or f(A["page_meta"]), a.get("h1") or f(A["page_h1"])
+        body = self.page_hero(cur, trail, p_h1, esc(a["intro"])) + f'''
 <section><div class="wrap layout-side"><div class="prose"><h2>{f(A["local_title"])}</h2><div class="included">{local}</div>{tiers}
 <h2>Services in {esc(a["city"])}</h2><ul class="checklist">{svc}</ul><h2>{esc(a["city"])} FAQ</h2>{self.faq_block(faqs)}
 <p style="color:var(--c-muted);font-size:.92rem">Serving {esc(a["city"])}, {esc(a["county"])}{" · ZIP codes " + esc(a["zips"]) if a.get("zips") else ""}</p></div>
-<aside class="aside"><h3>{f(A["aside_title"])}</h3><p>{esc(self.L["aside_text"])}</p><a class="phone" href="tel:{self.b["tel"]}">{self.b["phone"]}</a>
+<aside class="aside"><h3>{f(A["aside_title"])}</h3><p>{esc(self.L["aside_text"])}</p><a class="phone{"" if self.has_phone else " is-email"}" href="{self.rh}">{esc(self.rt)}</a>
 <a class="btn btn-gold" href="{self.href(cur,self.cta)}">{esc(self.L["cta"])}</a><p style="margin:14px 0 6px;font-weight:700;color:#fff">Also serving</p><ul class="city-links" style="grid-template-columns:1fr">{nearby}</ul></aside></div></section>
 {self.related_posts_block(cur, "areas", a["slug"], self.blog.get("area_related_title", "Tips for {city}").format(city=a["city"])) if self.blog else ""}{f'<section class="bg-sand"><div class="wrap"><div class="section-head center"><span class="eyebrow">Reviews</span><h2>What our neighbors say</h2></div>{self.reviews_block()}</div></section>' if self.c["reviews"] else ""}{self.cta_band(cur)}'''
-        sch = [self.service_schema(f(A["page_title"]), a["intro"], cur, [a["city"]]), self.faq_schema(faqs)]
-        self.pages[cur] = self.page(cur, f(A["page_title"]), f(A["page_meta"]), body, sch, trail)
+        sch = [self.service_schema(p_title, a["intro"], cur, [a["city"]]), self.faq_schema(faqs)]
+        self.pages[cur] = self.page(cur, p_title, p_meta, body, sch, trail)
+
+    def industries_hub(self):
+        N = self.industries; cur = N["hub_slug"]; trail = self.trail((N["nav_label"], cur))
+        body = (self.page_hero(cur, trail, N["hub_h1"], esc(N["hub_lead"]))
+                + f'<section><div class="wrap"><div class="section-head"><h2>{esc(N["home_title"])}</h2></div>{self.industry_cards(cur)}</div></section>'
+                + (f'<section class="bg-sand"><div class="wrap"><div class="prose" style="max-width:860px">{self.rel_links(cur, N["hub_body_html"])}</div></div></section>' if N.get("hub_body_html") else "")
+                + (f'<section><div class="wrap"><div class="section-head center"><span class="eyebrow">FAQ</span><h2>{esc(N.get("hub_faq_title","Common questions"))}</h2></div>{self.faq_block(N["hub_faqs"])}</div></section>' if N.get("hub_faqs") else "")
+                + self.cta_band(cur))
+        sch = [{"@type": "CollectionPage", "@id": self.canon(cur) + "#collection", "name": N["hub_h1"], "url": self.canon(cur),
+                "hasPart": [{"@type": "WebPage", "name": i["name"], "url": self.canon(i["slug"])} for i in N["pages"]]}]
+        if N.get("hub_faqs"): sch.append(self.faq_schema(N["hub_faqs"]))
+        self.pages[cur] = self.page(cur, N["hub_title"], N["hub_meta"], body, sch, trail)
+
+    def industry_page(self, i):
+        """industries.pages[]: {slug, name, icon, short, title, meta, h1, lead, examples, challenges_title, challenges[(t,d)],
+        focus_title, focus[(t,d)], services[slugs], services_title, plan_html, faqs, aside_title}."""
+        N = self.industries; cur = i["slug"]; trail = self.trail((N["nav_label"], N["hub_slug"]), (i["name"], cur))
+        ex = "".join(f'<span class="chip">{esc(x)}</span>' for x in i.get("examples", []))
+        ch = "".join(f'<div class="inc"><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for t, d in i.get("challenges", []))
+        fo = "".join(f'<div class="inc"><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for t, d in i.get("focus", []))
+        by = {s["slug"]: s for s in self.c["services"]}
+        bad = [x for x in i.get("services", []) if x not in by]
+        if bad: sys.exit(f"[{self.client}] industries page '{cur}' lists unknown service slug(s): {', '.join(bad)}")
+        svc = "".join(f'<li><a href="{self.href(cur,self.svc_path(by[x]))}">{esc(by[x]["name"])}</a>: {esc(by[x]["short"])}</li>' for x in i.get("services", []))
+        others = "".join(f'<li><a href="{self.href(cur,x["slug"])}">{esc(x["name"])}</a></li>' for x in N["pages"] if x is not i)
+        faq_html = f'<h2>{esc(i["name"])} FAQ</h2>{self.faq_block(i["faqs"])}' if i.get("faqs") else ""
+        body = self.page_hero(cur, trail, esc(i["h1"]), esc(i["lead"])) + f'''
+<section><div class="wrap layout-side"><div class="prose">{f'<h2>{esc(i.get("examples_title","Who this is for"))}</h2><div class="chips">{ex}</div>' if ex else ""}
+{f'<h2>{esc(i["challenges_title"])}</h2><div class="included">{ch}</div>' if ch else ""}
+{f'<h2>{esc(i["focus_title"])}</h2><div class="included">{fo}</div>' if fo else ""}
+{f'<h2>{esc(i.get("services_title","The services that matter most"))}</h2><ul class="checklist">{svc}</ul>' if svc else ""}
+{self.rel_links(cur, i["plan_html"]) if i.get("plan_html") else ""}{faq_html}</div>
+<aside class="aside"><h3>{esc(i.get("aside_title", self.L["aside_title"]))}</h3><p>{esc(self.L["aside_text"])}</p><a class="phone{"" if self.has_phone else " is-email"}" href="{self.rh}">{esc(self.rt)}</a>
+<a class="btn btn-gold" href="{self.href(cur,self.cta)}">{esc(self.L["cta"])}</a><p style="margin:14px 0 6px;font-weight:700;color:#fff">{esc(N.get("aside_others","Other industries"))}</p><ul class="city-links" style="grid-template-columns:1fr">{others}</ul></aside></div></section>
+{self.related_posts_block(cur, "industries", i["slug"]) if self.blog else ""}{self.cta_band(cur)}'''
+        s = self.service_schema(i["h1"], i["meta"], cur)
+        s["audience"] = {"@type": "BusinessAudience", "audienceType": i["name"]}
+        sch = [s] + ([self.faq_schema(i["faqs"])] if i.get("faqs") else [])
+        self.pages[cur] = self.page(cur, i["title"], i["meta"], body, sch, trail)
 
     def resource_page(self):
         R = self.resource; cur = R["slug"]; trail = self.trail((R["nav_label"], cur))
@@ -706,6 +865,9 @@ class Site:
         aside_links = ""
         if svc_links: aside_links += f'<p class="aside-label">Related services</p><ul class="city-links" style="grid-template-columns:1fr">{svc_links}</ul>'
         if area_links: aside_links += f'<p class="aside-label">Areas we serve</p><ul class="city-links" style="grid-template-columns:1fr">{area_links}</ul>'
+        if self.industries and p["industries"]:
+            ind_links = "".join(f'<li><a href="{self.href(cur,i["slug"])}">{esc(i["name"])}</a></li>' for i in self.industries["pages"] if i["slug"] in p["industries"])
+            if ind_links: aside_links += f'<p class="aside-label">{esc(self.industries.get("post_label","Who this is for"))}</p><ul class="city-links" style="grid-template-columns:1fr">{ind_links}</ul>'
         others = [o for o in self.posts if o is not p]
         rel = sorted(others, key=lambda o: (len(set(o["services"]) & set(p["services"])) + (o.get("category") == p.get("category")), o["date"]), reverse=True)[:3]
         rel_html = ""
@@ -718,7 +880,7 @@ class Site:
                 f'<p class="lead">{esc(p.get("description",""))}</p>{meta_line}</div></div>{self.divider()}</section>'
                 f'<section><div class="wrap layout-side"><article class="prose post-body">{hero_img}{body_html}</article>'
                 f'<aside class="aside"><h2 class="h3">{esc(self.L["aside_title"])}</h2><p>{esc(self.L["aside_text"])}</p>'
-                f'<a class="phone" href="tel:{self.b["tel"]}">{self.b["phone"]}</a>'
+                f'<a class="phone{"" if self.has_phone else " is-email"}" href="{self.rh}">{esc(self.rt)}</a>'
                 f'<a class="btn btn-gold" href="{self.href(cur,self.cta)}">{esc(self.L["cta"])}</a>{aside_links}</aside></div></section>'
                 f'{rel_html}{self.cta_band(cur)}')
         is_person = author != self.b["name"] and author != self.b["legal_name"]
@@ -746,6 +908,14 @@ class Site:
                       + (f'<figcaption>{esc(ph["caption"])}</figcaption>' if ph.get("caption") else "") + '</figure>') if ph else ""
         gallery = (f'<section class="bg-sand"><div class="wrap"><div class="section-head"><h2>{esc(A.get("photos_title", "Our work"))}</h2></div>'
                    + self.photo_grid(cur, A["photos"], A.get("photos_pairs")) + '</div></section>') if A.get("photos") else ""
+        tm = A.get("team")   # about.team: [{name, role, bio, photo?, alt?}] -> "Meet the team" cards (initials when no photo)
+        if tm:
+            def person(p):
+                pic = (f'<img src="{self.asset(cur, p["photo"])}" alt="{esc(p.get("alt", p["name"]))}" width="160" height="160" loading="lazy">' if p.get("photo")
+                       else f'<span class="initials" aria-hidden="true">{esc("".join(w[0] for w in p["name"].split()[:2]))}</span>')
+                return f'<div class="person">{pic}<h3>{esc(p["name"])}</h3><p class="role">{esc(p.get("role",""))}</p><p>{esc(p.get("bio",""))}</p></div>'
+            gallery = (f'<section><div class="wrap"><div class="section-head center"><span class="eyebrow">{esc(A.get("team_eyebrow","The people"))}</span><h2>{esc(A.get("team_title","Meet the team"))}</h2></div>'
+                       f'<div class="team">{"".join(person(p) for p in tm)}</div></div></section>') + gallery
         body = self.page_hero(cur, trail, A["h1"], esc(A["lead"])) + f'''<section><div class="wrap grid-2"><div class="prose"><span class="eyebrow">Our story</span><h2>{esc(A["story_title"])}</h2>{A["story_html"]}</div>
 <div>{photo_html}<h3>{esc(A["list_title"])}</h3><ul class="checklist">{"".join("<li>"+esc(x)+"</li>" for x in A["list"])}</ul></div></div></section>
 {gallery}{f'<section class="bg-sand"><div class="wrap"><div class="section-head center"><span class="eyebrow">Reviews</span><h2>What our customers say</h2></div>{self.reviews_block()}</div></section>' if self.c["reviews"] else ""}{self.cta_band(cur)}'''
@@ -767,18 +937,28 @@ class Site:
                         + "".join(f'<option value="">{esc(C.get("select_placeholder", "Choose one"))}</option>' if o == "" else f"<option>{esc(o)}</option>" for o in opts) + "</select></div>")
         if self.areas and C.get("city_select", True):
             selects = (f'<div class="full"><label for="{fid}-city">{esc(C.get("city_label", "City"))}</label><select id="{fid}-city" name="city">'
+                       + (f'<option value="">{esc(C["city_placeholder"])}</option>' if C.get("city_placeholder") else "")   # contact.city_placeholder / city_first: e.g. home town first
+                       + "".join(f"<option>{esc(x)}</option>" for x in C.get("city_first", []))
                        + "".join(f"<option>{esc(a['city'])}</option>" for a in self.areas["pages"]) + "<option>Other / not sure</option></select></div>" + selects)
         if self.tiers and C.get("plan_select", True):
-            selects += (f'<div class="full"><label for="{fid}-plan">Interested in</label><select id="{fid}-plan" class="plan-select" name="plan"><option value="">Not sure yet</option>'
-                        + "".join(f'<option value="{t["slug"]}">{esc(t["name"])}</option>' for t in self.tiers["items"]) + "</select></div>")
-        # extra_inputs: (name, label, autocomplete, required, full_width)
-        extra_inputs = "".join(f'<div{" class=full" if full else ""}><label for="{fid}-{n}">{esc(lbl)}</label><input id="{fid}-{n}" name="{n}" autocomplete="{ac}"{" required" if req else ""}></div>'
-                               for n, lbl, ac, req, full in C.get("extra_inputs", []))
+            # contact.plan_label / plan_placeholder / plan_extra_options: relabel the tier select and add non-tier choices
+            selects += (f'<div class="full"><label for="{fid}-plan">{esc(C.get("plan_label", "Interested in"))}</label><select id="{fid}-plan" class="plan-select" name="plan"><option value="">{esc(C.get("plan_placeholder", "Not sure yet"))}</option>'
+                        + "".join(f'<option value="{t["slug"]}">{esc(t["name"])}</option>' for t in self.tiers["items"])
+                        + "".join(f"<option>{esc(o)}</option>" for o in C.get("plan_extra_options", [])) + "</select></div>")
+        # extra_inputs: (name, label, autocomplete, required, full_width[, input_type[, placeholder]]), e.g. type "date", "url", "number"
+        def _inp(n, lbl, ac, req, full, typ="text", ph=""):
+            return (f'<div{" class=full" if full else ""}><label for="{fid}-{n}">{esc(lbl)}</label><input id="{fid}-{n}" name="{n}" type="{typ}" autocomplete="{ac}"'
+                    + (f' placeholder="{esc(ph)}"' if ph else "") + (" required" if req else "") + "></div>")
+        extra_inputs = "".join(_inp(*x) for x in C.get("extra_inputs", []))
+        # extra_textareas: (name, label, placeholder) shown after the main message box
+        extra_tas = "".join(f'<div class="full"><label for="{fid}-{n}">{esc(lbl)}</label><textarea id="{fid}-{n}" name="{n}" rows="3"' + (f' placeholder="{esc(ph)}"' if ph else "") + "></textarea></div>"
+                            for n, lbl, ph in C.get("extra_textareas", []))
+        after_inputs = "".join(_inp(*x) for x in C.get("after_inputs", []))   # inputs placed after the message, e.g. "How did you hear about us?"
         consent = (f'<div class="full consent"><label><input type="checkbox" name="sms_consent" value="yes"> <span>{esc(C["consent_text"])}</span></label></div>'
                    if C.get("consent_text") else "")
         ok = (f'<div class="form-msg" role="status">{esc(C.get("success", "Thanks! We got your request and will reach out shortly."))} '
-              f'Need us sooner? Call or text <a href="tel:{b["tel"]}">{b["phone"]}</a>.</div>')
-        err = f'<div class="form-err" role="alert">Something went wrong sending the form. Please call or text <a href="tel:{b["tel"]}">{b["phone"]}</a> so we don\'t miss you.</div>'
+              f'Need us sooner? {esc(self.reach_verb)} <a href="{self.rh}">{esc(self.rt)}</a>.</div>')
+        err = f'<div class="form-err" role="alert">Something went wrong sending the form. Please {esc(self.reach_verb.lower())} <a href="{self.rh}">{esc(self.rt)}</a> so we don\'t miss you.</div>'
         hp = f'<div class="hp" aria-hidden="true"><label for="{fid}-website">Leave this empty</label><input id="{fid}-website" name="website" tabindex="-1" autocomplete="off"></div>'
         hidden = ""
         if mode == "native":
@@ -804,12 +984,24 @@ class Site:
             note = "<!-- DEMO FORM: set integrations.form_mode (web3forms + web3forms_access_key, ghl_embed + ghl_form_id, or native + ghl_tracking_snippet) to go live -->"
             msg = '<div class="form-msg" role="status">Preview only: this form goes live once a form connection (Web3Forms or GoHighLevel) is set in the site config.</div>'
         email_req = " required" if C.get("email_required") else ""
+        PH = C.get("placeholders", {})   # contact.placeholders: {field name: placeholder}, e.g. {"email": "your@email.com"}
+        ph = lambda n: f' placeholder="{esc(PH[n])}"' if PH.get(n) else ""
+        if C.get("name_split"):   # contact.name_split: First / Last name boxes instead of one Name box (name_required: False makes them optional)
+            req = " required" if C.get("name_required", True) else ""
+            name_html = (f'<div><label for="{fid}-first">{esc(C.get("first_label", "First name"))}</label><input id="{fid}-first" name="first_name" autocomplete="given-name"{ph("first_name")}{req}></div>\n'
+                         f'<div><label for="{fid}-last">{esc(C.get("last_label", "Last name"))}</label><input id="{fid}-last" name="last_name" autocomplete="family-name"{ph("last_name")}{req}></div>\n')
+        else:
+            name_html = f'<div><label for="{fid}-name">{esc(C.get("name_label", "Name"))}</label><input id="{fid}-name" name="name" autocomplete="name"{ph("name")} required></div>\n'
+        msg_req = " required" if C.get("message_required") else ""
+        email_cls = "" if C.get("name_split") else ' class="full"'
+        btn_cls = C.get("submit_class", "btn btn-gold")
         return (f'<form class="form-card" {attrs}>{note}{hidden}\n{hp}'
-                f'<div class="form-grid"><div><label for="{fid}-name">Name</label><input id="{fid}-name" name="name" autocomplete="name" required></div>\n'
-                f'<div><label for="{fid}-phone">{esc(C.get("phone_label", "Mobile phone"))}</label><input id="{fid}-phone" name="phone" type="tel" autocomplete="tel" required></div>\n'
-                f'<div class="full"><label for="{fid}-email">Email</label><input id="{fid}-email" name="email" type="email" autocomplete="email"{email_req}></div>{extra_inputs}{selects}\n'
-                f'<div class="full"><label for="{fid}-msg">{esc(C["message_label"])}</label><textarea id="{fid}-msg" name="message" rows="4"></textarea></div>{consent}</div>\n'
-                f'<button class="btn btn-gold" type="submit" style="width:100%;margin-top:16px">{esc(C["submit"])}</button><p class="form-note">{esc(C["note"])}</p>\n'
+                f'<div class="form-grid">{name_html}'
+                f'<div><label for="{fid}-phone">{esc(C.get("phone_label", "Mobile phone"))}</label><input id="{fid}-phone" name="phone" type="tel" autocomplete="tel"{ph("phone")} required></div>\n'
+                f'<div{email_cls}><label for="{fid}-email">{esc(C.get("email_label", "Email"))}</label><input id="{fid}-email" name="email" type="email" autocomplete="email"{ph("email")}{email_req}></div>{extra_inputs}{selects}\n'
+                f'<div class="full"><label for="{fid}-msg">{esc(C["message_label"])}</label><textarea id="{fid}-msg" name="message" rows="4"{ph("message")}{msg_req}></textarea></div>{extra_tas}{after_inputs}{consent}</div>\n'
+                f'<button class="{btn_cls}" type="submit" style="width:100%;margin-top:16px">{esc(C["submit"])}</button>'
+                + (f'<p class="form-note">{esc(C["note"])}</p>' if C.get("note") else "") + '\n'
                 f'{msg}</form>')
 
     def contact_page(self, C=None):
@@ -822,9 +1014,9 @@ class Site:
         nxt = "".join(f"<li>{esc(x)}</li>" for x in C["next_steps"])
         email = f'<p><a href="mailto:{b["email"]}" style="color:#fff">{esc(b["email"])}</a></p>' if b.get("email") and C.get("show_email", True) else ""
         a = b["address"]
-        if a.get("street") and C.get("show_address", True):   # published office address (service-area businesses with an office)
+        if a.get("street") and C.get("show_address"):   # contact.show_address: True -> print the office street address on the contact page (opt-in; never for home-based businesses)
             email += f'<p>{esc(a["street"])}<br>{esc(a["locality"])}, {a["region"]} {a.get("zip","")}</p>'
-        aside = (f'<aside class="aside"><h2 class="h3">{esc(self.L["phone_prefix"])}</h2><a class="phone" href="tel:{b["tel"]}">{b["phone"]}</a><p>{esc(b["hours_text"])}</p>{email}'
+        aside = (f'<aside class="aside"><h2 class="h3">{esc(self.L["phone_prefix"])}</h2><a class="phone{"" if self.has_phone else " is-email"}" href="{self.rh}">{esc(self.rt)}</a><p>{esc(b["hours_text"])}</p>{email if self.has_phone else ""}'
                  f'<h2 class="h3" style="margin-top:20px">{esc(C.get("next_title", "What happens next"))}</h2><ul class="checklist" style="color:rgba(255,255,255,.86)">{nxt}</ul></aside>')
         extra, sch = "", []
         if C.get("steps"):
@@ -850,12 +1042,19 @@ class Site:
         T = self.c.get("thank_you", {}); b = self.b
         more = f'<p><a href="{self.href(slug, self.blog["index_slug"])}">Read the {esc(self.blog["nav_label"].lower())} while you wait →</a></p>' if self.blog else ""
         body = (self.page_hero(slug, self.trail(("Thank you", slug)), esc(T.get("h1", "Thanks, we got it.")), esc(T.get("lead", "We'll be in touch shortly.")), ctas=False)
-                + f'<section><div class="wrap prose"><p>{esc(T.get("text", "Need us sooner?"))} Call or text <a href="tel:{b["tel"]}">{b["phone"]}</a>.</p>{more}</div></section>')
+                + f'<section><div class="wrap prose"><p>{esc(T.get("text", "Need us sooner?"))} {esc(self.reach_verb)} <a href="{self.rh}">{esc(self.rt)}</a>.</p>{more}</div></section>')
         self.pages[slug] = self.page(slug, T.get("title", "Thank you"), "Thanks for reaching out.", body, noindex=True)
 
     def legal_pages(self):
         for slug, name in self.c.get("legal_pages", []):
-            f = os.path.join(ROOT, "clients", self.client, "legal", slug + ".md")
+            f = os.path.join(ROOT, "clients", self.c.get("legal_from", self.client), "legal", slug + ".md")   # legal_from: reuse another client folder's legal/ (design options of one site)
+            if self.sx:
+                inner = markdown(open(f, encoding="utf-8").read(), lambda u: u) if os.path.exists(f) else f'<p>[Paste the {esc(name)} text here before launch.]</p>'
+                inner = self.year_html(inner)
+                body = (f'<section class="sx-hero plain sx-legal-hero"><div class="sx-wrap sx-narrow"><h1>{esc(name)}</h1></div></section>'
+                        f'<section class="sx-legal"><div class="sx-wrap"><div class="sx-prose">{inner}</div></div></section>')
+                self.pages[slug] = self.page(slug, name, f'{name} for {self.b["legal_name"]}: what information the website collects, how it is used and how to contact us.', body, None, [("Home", ""), (name, slug)])
+                continue
             if os.path.exists(f):
                 inner = markdown(open(f, encoding="utf-8").read(), self.post_link(slug) if self.blog else (lambda u: u))
             else:
@@ -872,11 +1071,206 @@ class Site:
         if mode == "web3forms" and not ig.get("web3forms_access_key"): mode = "demo"
         return mode
 
+    # ============================================================== "sections" layout
+    # layout: "sections" builds every page from an ordered list of content sections in CONFIG["pages"], with
+    # config-driven nav and footer. For clients whose approved copy must be used word for word (e.g. a site
+    # designed and approved in GHL): the kit adds no body copy of its own, only markup, SEO tags and schema.
+    # Text fields accept a tiny markup: *gold italic*, **bold**, [label](/slug/) links; everything else is escaped.
+    def rich(self, cur, t):
+        t = esc(t, quote=False)
+        # ==text==: wording proposed for client review; highlighted when sx_options.highlight_edits is on, plain text otherwise
+        t = re.sub(r"==(.+?)==", r'<mark class="sx-edit">\1</mark>' if self.sxo.get("highlight_edits") else r"\1", t)
+        t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+        t = re.sub(r"\*(.+?)\*", r"<em>\1</em>", t)
+        t = re.sub(r"\[([^\]]+)\]\((/[^)]*)\)", lambda m: f'<a href="{self.href(cur, m.group(2).split("#")[0].strip("/"))}{("#" + m.group(2).split("#")[1]) if "#" in m.group(2) else ""}">{m.group(1)}</a>', t)
+        return t
+    def sx_mail(self, s, cls="sx-btn sx-btn-mail"):
+        # contact section show_email: a mailto button showing the business email address
+        if not (s.get("show_email") and self.b.get("email")): return ""
+        return f'<a class="{cls}" href="mailto:{esc(self.b["email"])}">{icon("mail")}{esc(self.b["email"])}</a>'
+    def sx_btn(self, cur, b, cls="sx-btn"):
+        label, target = b[0], b[1]
+        href = self.rh if target == "tel" else self.href(cur, target)
+        arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        return f'<a class="{cls}" href="{href}">{esc(label)}{"" if target == "tel" or "sx-btn-sm" in cls else arrow}</a>'
+    SX_ICONS = {
+        "shield": '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+        "briefcase": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/>',
+        "star": '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+        "world": '<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/>',
+        "fingerprint": '<path d="M12 11v4a6 6 0 01-1 3.3M8.5 9.5A4 4 0 0116 11v1.5M6 13a7 7 0 01.6-4.6M17.8 15.5A11 11 0 0018 12a6 6 0 00-9.3-5"/>',
+        "scale": '<path d="M12 4v16M7 20h10M5 8h14M5 8l-3 6a3 3 0 006 0zM19 8l-3 6a3 3 0 006 0z"/>',
+        "shield-check": '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+        "lock": '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4M12 15v2"/>',
+    }
+    def sx_icon(self, name):
+        return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{self.SX_ICONS.get(name, I.get(name, I["check"]))}</svg>'
+
+    def sx_header(self, cur):
+        items = []
+        for n in self.c["nav"]:
+            kids = n.get("children", [])
+            here = ' aria-current="page"' if cur == n["slug"] else ""
+            if kids:
+                sub = "".join(f'<li><a href="{self.href(cur, k)}"{" aria-current=page" if cur == k else ""}>{esc(lbl)}</a></li>' for lbl, k in kids)
+                items.append(f'<li class="has-dd"><a class="nl" href="{self.href(cur, n["slug"])}"{here}>{esc(n["label"])}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>'
+                             f'<ul class="dropdown"><li class="dd-all"><a href="{self.href(cur, n["slug"])}">{esc(n["label"])}</a></li>{sub}</ul></li>')
+            else:
+                items.append(f'<li><a class="nl" href="{self.href(cur, n["slug"])}"{here}>{esc(n["label"])}</a></li>')
+        call = self.L.get("header_call", f'Call {self.rt}')
+        util = self.sxo.get("utility_bar")   # sx_options.utility_bar: short trust line above the header, with the phone number
+        util = (f'<div class="sx-util"><div class="sx-wrap"><span>{esc(util)}</span><a href="{self.rh}">{icon("phone")}{esc(self.rt)}</a></div></div>') if util else ""
+        return f'''<a class="skip" href="#main">Skip to content</a>
+<header class="sx-header">{util}<div class="sx-wrap sx-bar">
+<a class="sx-logo" href="{self.href(cur, "")}" aria-label="{esc(self.b["name"])} home">{self.logo(cur)}</a>
+<nav class="nav" id="nav" aria-label="Main"><ul>{"".join(items)}</ul></nav>
+<div class="sx-hcta"><a class="sx-btn sx-call" href="{self.rh}">{esc(call)}</a>
+<button class="menu-toggle" aria-label="Open menu" aria-controls="nav" aria-expanded="false">{icon("menu")}</button></div>
+</div></header>'''
+
+    def sx_footer(self, cur):
+        F = self.c["footer"]
+        mbar = (f'<nav class="sx-mbar" aria-label="Quick actions"><a href="{self.rh}">{icon("phone")}{esc(self.L.get("mbar_call", "Call"))}</a>'
+                f'<a class="go" href="{self.href(cur, self.cta)}">{icon("mail")}{esc(self.L.get("mbar_contact", "Contact"))}</a></nav>') if self.L.get("mobile_bar", True) else ""
+        legal = " · ".join(f'<a href="{self.href(cur,s)}">{esc(n)}</a>' for s, n in self.c.get("legal_pages", []))
+        return f'''<footer class="sx-footer"><div class="sx-wrap"><div class="sx-fcols">
+<div><a class="sx-logo" href="{self.href(cur, "")}">{self.logo(cur, "footer")}</a>
+<p class="sx-fname">{esc(F["name"])}</p><p class="sx-fkicker">{esc(F["kicker"])}</p><p class="sx-fmuted">{self.rich(cur, F["text"])}</p>
+<p class="sx-fcontact">{esc(F["contact_label"])}<br><a href="{self.rh}">{esc(self.rt)}</a>{f'<br><a href="mailto:{esc(self.b["email"])}">{esc(self.b["email"])}</a>' if F.get("show_email") and self.b.get("email") else ""}</p></div>
+<div><p class="sx-fmuted sx-small">{self.rich(cur, F["disclaimer"])}</p></div></div>
+<p class="sx-copy">{self.year_html(esc(F["copyright"]))}{(" · " + legal) if legal else ""}</p></div></footer>{mbar}'''
+
+    def year_html(self, t):
+        # "{year}" in footer text: the build year, kept current by site.js on every visit (no yearly rebuild needed)
+        return t.replace("{year}", f'<span data-year>{date.today().year}</span>')
+    def sx_head(self, h, lead=None, center=True, tag="h2", cur=""):
+        return (f'<div class="sx-head{" center" if center else ""}"><{tag}>{self.rich(cur, h)}</{tag}>'
+                + (f'<p class="sx-lead">{self.rich(cur, lead)}</p>' if lead else "") + "</div>")
+
+    def sx_section(self, cur, s):
+        t = s["type"]; sid = f' id="{s["id"]}"' if s.get("id") else ""
+        if t == "hero":
+            img = self.c["theme"].get("hero_image")
+            has_img = img and os.path.exists(os.path.join(self.client_assets, img))
+            style = f' style="--hero-img:url({self.asset(cur, img)})"' if has_img else ""
+            h1 = "<br>".join(self.rich(cur, x) for x in s["h1"]) if isinstance(s["h1"], list) else self.rich(cur, s["h1"])
+            btns = "".join(self.sx_btn(cur, b) for b in s.get("buttons", []))
+            plain = s.get("plain")   # plain: no photo or pattern behind the hero (text-led pages)
+            if plain: has_img, style = False, ""
+            paras = s.get("paras") or ([s["lead"]] if s.get("lead") else [])
+            hm = self.sxo.get("hero_mark")   # sx_options.hero_mark: True = line-drawn shield, or an image file in assets/ (e.g. the client's logo mark)
+            if hm and s.get("tall") and isinstance(hm, str):
+                mark = f'<img class="sx-hero-mark is-img" src="{self.asset(cur, hm)}" alt="" aria-hidden="true" width="250" height="286">'
+            else:
+                mark = (f'<svg class="sx-hero-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".35" aria-hidden="true">{self.SX_ICONS["shield"]}<path d="M8.6 8.2L12 16l3.4-7.8"/></svg>') if hm and s.get("tall") else ""
+            P = s.get("portrait")   # portrait: {"file", "alt", "width", "height"}: a photo beside the heading (e.g. founder headshot)
+            if P:
+                return (f'<section class="sx-hero has-portrait{" plain" if plain else ""}"{sid}><div class="sx-wrap sx-portrait-grid">'
+                        f'<figure class="sx-portrait"><img src="{self.asset(cur, P["file"])}" alt="{esc(P["alt"])}" width="{P.get("width", 560)}" height="{P.get("height", 700)}" fetchpriority="high"></figure>'
+                        f'<div><h1>{h1}</h1>' + "".join(f'<p class="sx-lead">{self.rich(cur, x)}</p>' for x in paras)
+                        + (f'<div class="sx-btns">{btns}</div>' if btns else "") + "</div></div></section>")
+            return (f'<section class="sx-hero{" has-img" if has_img else ""}{" plain" if plain else ""}{" tall" if s.get("tall") else ""}"{style}{sid}>{mark}<div class="sx-wrap sx-narrow">'
+                    f'<h1>{h1}</h1>' + "".join(f'<p class="sx-lead">{self.rich(cur, x)}</p>' for x in paras)
+                    + (f'<div class="sx-btns">{btns}</div>' if btns else "") + "</div></section>")
+        if t == "contact":
+            C = {**self.c["contact"], **s.get("form", {})}
+            return (f'<section class="sx-hero sx-contact"{sid}><div class="sx-wrap sx-narrow"><h1>{self.rich(cur, s["h1"])}</h1>'
+                    f'<p class="sx-lead">{self.rich(cur, s["lead"])}</p><div class="sx-btns">{self.sx_btn(cur, (s["call_label"], "tel"))}{self.sx_mail(s)}</div>'
+                    f'{self.lead_form(cur, C)}</div></section>')
+        if t == "text":
+            out = self.sx_head(s["h2"], center=s.get("center", True), cur=cur) if s.get("h2") else ""
+            out += "".join(f'<p class="sx-motto">{self.rich(cur, p)}</p>' if i == s.get("motto_index") else f'<p>{self.rich(cur, p)}</p>' for i, p in enumerate(s.get("paras", [])))
+            if s.get("list"): out += '<ul class="sx-list">' + "".join(f"<li>{self.rich(cur, x)}</li>" for x in s["list"]) + "</ul>"
+            if s.get("creds"):
+                out += '<ul class="sx-creds">' + "".join(f'<li>{self.sx_icon(i)}<span>{esc(a)}</span>' + (f'<small>{esc(b)}</small>' if b else "") + "</li>" for i, a, b in s["creds"]) + "</ul>"
+            return f'<section class="sx-text{" center" if s.get("center", True) else ""}"{sid}><div class="sx-wrap{" sx-narrow" if s.get("narrow") else ""}">{out}</div></section>'
+        if t == "audience":
+            cards = "".join(f'<article class="sx-card"><span class="sx-ibox">{self.sx_icon(c["icon"])}</span><h3>{self.rich(cur, c["h3"])}</h3><p>{self.rich(cur, c["p"])}</p>'
+                            f'{self.sx_btn(cur, c["link"], "sx-btn sx-btn-sm")}</article>' for c in s["cards"])
+            D = s.get("disciplines")
+            disc = (f'<p class="sx-motto center">{self.rich(cur, D["lead"])}</p><ul class="sx-tiles">'
+                    + "".join(f'<li><a href="{self.href(cur, k)}">{esc(lbl)}</a></li>' for lbl, k in D["items"]) + "</ul>"
+                    + f'<div class="sx-btns center">{self.sx_btn(cur, D["button"])}</div>') if D else ""
+            return f'<section class="sx-audience"{sid}><div class="sx-wrap">{self.sx_head(s["h2"], s.get("lead"), cur=cur)}<div class="sx-cards4">{cards}</div>{disc}</div></section>'
+        if t == "svc_grid":
+            cards = ""
+            for c in s["items"]:
+                bl = "".join(f"<li>{self.rich(cur, x)}</li>" for x in c.get("bullets", []))
+                cards += (f'<article class="sx-svc"><h3><a href="{self.href(cur, c["link"][1])}">{esc(c["h3"])}</a></h3><p>{self.rich(cur, c["p"])}</p>'
+                          + (f'<ul class="sx-bul">{bl}</ul>' if bl else "")
+                          + f'<a class="sx-more" href="{self.href(cur, c["link"][1])}" aria-label="{esc(c["link"][0])}: {esc(c["h3"])}">{esc(c["link"][0])}</a></article>')
+            return f'<section class="sx-svcs"{sid}><div class="sx-wrap">{self.sx_head(s["h2"], s.get("lead"), cur=cur)}<div class="sx-grid3">{cards}</div></div></section>'
+        if t in ("items", "steps"):
+            rows = "".join(f'<div class="sx-item"><h3>{self.rich(cur, a)}</h3><p>{self.rich(cur, b)}</p></div>' for a, b in s["items"])
+            return f'<section class="sx-{t}"{sid}><div class="sx-wrap">{self.sx_head(s["h2"], cur=cur)}<div class="sx-{t}-list">{rows}</div></div></section>'
+        if t == "bullets":
+            rows = "".join(f'<li>{self.rich(cur, x)}</li>' for x in s["items"])
+            return f'<section class="sx-bullets"{sid}><div class="sx-wrap">{self.sx_head(s["h2"], s.get("lead"), cur=cur)}<ul class="sx-checks">{rows}</ul></div></section>'
+        if t == "faq":
+            rows = "".join(f'<details><summary>{esc(q)}</summary><p>{self.rich(cur, a)}</p></details>' for q, a in s["items"])
+            return f'<section class="sx-faq"{sid}><div class="sx-wrap sx-narrow">{self.sx_head(s["h2"], cur=cur)}<div class="faq">{rows}</div></div></section>'
+        if t == "numbered":
+            rows = "".join(f'<li><strong>{esc(a)}</strong><span>{self.rich(cur, b)}</span></li>' for a, b in s["items"])
+            return f'<section class="sx-numbered"{sid}><div class="sx-wrap sx-narrow">{self.sx_head(s["h2"], cur=cur)}<ol>{rows}</ol></div></section>'
+        if t == "split_cta":
+            k = s["card"]
+            return (f'<section class="sx-split"{sid}><div class="sx-wrap sx-split-grid"><div>{self.sx_head(s["h2"], s.get("lead"), center=False, cur=cur)}</div>'
+                    f'<aside class="sx-panel"><span class="sx-ibox">{self.sx_icon(k["icon"])}</span><p class="sx-panel-title">{esc(k["title"])}</p><p>{self.rich(cur, k["p"])}</p>'
+                    f'<div class="sx-btns center">{self.sx_btn(cur, k["button"])}</div></aside></div></section>')
+        if t == "cta":
+            return (f'<section class="sx-cta"{sid}><div class="sx-wrap"><div class="sx-cta-box">{self.sx_head(s["h2"], s.get("lead"), cur=cur)}'
+                    f'<div class="sx-btns center">{self.sx_btn(cur, s["button"])}</div></div></div></section>')
+        raise SystemExit(f"Unknown section type '{t}' on page '{cur}'")
+
+    def sx_plain(self, t): return re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", t).replace("*", "")
+    def sx_page(self, P):
+        cur = P["slug"]
+        trail = [("Home", "")] + [tuple(x) for x in P.get("trail", [])] if cur else None
+        secs = [dict(s) for s in P["sections"]]
+        if self.sxo.get("subnav") and P.get("service"):
+            # sx_options.subnav: on service pages, a sticky row of links to the page's own sections (labels = the existing H2s)
+            links = []
+            for s in secs[1:]:
+                if s.get("h2") and s["type"] in ("items", "steps", "text", "bullets", "faq"):
+                    s.setdefault("id", re.sub(r"[^a-z0-9]+", "-", self.sx_plain(s["h2"]).lower()).strip("-"))
+                    links.append(f'<a href="#{s["id"]}">{esc(self.sx_plain(s["h2"]))}</a>')
+            sub = f'<nav class="sx-subnav" aria-label="On this page"><div class="sx-wrap">{"".join(links)}</div></nav>'
+            body = self.sx_section(cur, secs[0]) + sub + "".join(self.sx_section(cur, s) for s in secs[1:])
+        elif self.sxo.get("contact_split") and [s["type"] for s in secs[:2]] == ["contact", "numbered"]:
+            # sx_options.contact_split: form and "what happens next" side by side on the contact page
+            c, n = secs[0], secs[1]
+            C = {**self.c["contact"], **c.get("form", {})}
+            rows = "".join(f'<li><strong>{esc(a)}</strong><span>{self.rich(cur, b)}</span></li>' for a, b in n["items"])
+            body = (f'<section class="sx-contact-split"><div class="sx-wrap sx-cs-grid"><div class="sx-cs-main"><h1>{self.rich(cur, c["h1"])}</h1>'
+                    f'<p class="sx-lead">{self.rich(cur, c["lead"])}</p><div class="sx-btns">{self.sx_btn(cur, (c["call_label"], "tel"), "sx-btn sx-btn-ghost")}{self.sx_mail(c, "sx-btn sx-btn-ghost")}</div>'
+                    f'{self.lead_form(cur, C)}</div><aside class="sx-cs-side sx-numbered">{self.sx_head(n["h2"], center=False, cur=cur)}<ol>{rows}</ol></aside></div></section>'
+                    + "".join(self.sx_section(cur, s) for s in secs[2:]))
+        else:
+            body = "".join(self.sx_section(cur, s) for s in secs)
+        sch = []
+        faqs = [q for s in P["sections"] if s["type"] == "faq" for q in s["items"]]
+        if faqs: sch.append(self.faq_schema([(q, re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", a)) for q, a in faqs]))
+        if P.get("service"):
+            sv = {"@type": "Service", "name": P["service"], "description": P["meta"], "url": self.canon(cur), "provider": {"@id": self.D + "/#business"}, "serviceType": P["service"]}
+            if self.b.get("area_served"): sv["areaServed"] = self.b["area_served"]
+            if P.get("service_offers"): sv["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": P["service"], "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in P["service_offers"]]}
+            sch.append(sv)
+        if P.get("page_type"):
+            sch.append({"@type": P["page_type"], "@id": self.canon(cur) + "#page", "url": self.canon(cur), "name": P["title"], "about": {"@id": self.D + "/#business"}})
+        sch += P.get("schema", [])
+        self.pages[cur] = self.page(cur, P["title"], P["meta"], body, sch or None, trail, exact_title=P.get("exact_title", False))
+
+    def sx_404(self):
+        return self.page("404", "Page not found", "Page not found.", self.sx_section("404", {"type": "hero", "h1": "Page not found", "buttons": [(self.L.get("home_label", "Home"), "")]}), noindex=True)
+
     # ============================================================== launch check
     def launch_check(self):
         """Returns (blockers, warnings). Blockers = things that lose leads, break URLs or show placeholder text."""
         ig = self.c.get("integrations", {}); B, W = [], []
         mode = self.form_mode()
+        # double-encoded text (e.g. "&amp;" typed into a field the kit escapes) shows up on the page as a literal "&amp;"
+        dbl = sorted(p or "/" for p, h in self.pages.items() if re.search(r"&amp;(amp|lt|gt|quot|#\d+);", h))
+        if dbl: B.append("Double-encoded text (a literal '&amp;' etc. shows on the page) on: " + ", ".join("/" + x.strip("/") + ("/" if x.strip("/") else "") for x in dbl[:8]) + ". Type a plain '&' in that site.py field.")
         want = ig.get("form_mode")
         if mode == "demo":
             hint = {"web3forms": "Set integrations.web3forms_access_key (web3forms.com > create an access key for the owner's email).",
@@ -887,7 +1281,11 @@ class Site:
         if want == "web3forms":
             W.append("Web3Forms: send one real test submission from the live domain and confirm the email arrives (check spam the first time) with the page and UTM fields filled in.")
             if ig.get("web3forms_cc"): W.append("Web3Forms ccemail needs a paid Web3Forms plan; on the free plan, set a forwarding rule in the owner's inbox instead.")
-            if not ig.get("gtm_id"): B.append("Web3Forms mode has no CRM tracking script, so integrations.gtm_id (GA4 + lead conversions) is required to measure leads.")
+            if not ig.get("gtm_id"):
+                if ig.get("no_analytics"):   # integrations.no_analytics: client opted out of GTM/GA4; leads are counted from the Web3Forms inbox
+                    W.append("No analytics by choice (integrations.no_analytics): count leads from the Web3Forms emails / dashboard.")
+                else:
+                    B.append("Web3Forms mode has no CRM tracking script, so integrations.gtm_id (GA4 + lead conversions) is required to measure leads. (Set integrations.no_analytics: True if the client opts out.)")
         if mode == "native":
             W.append("Native form mode: send one real test submission after launch and confirm it appears in GHL > Contacts and fires the owner-notification workflow.")
         if mode == "ghl_embed":
@@ -895,7 +1293,7 @@ class Site:
         if not ig.get("gtm_id") and want != "web3forms": W.append("No Google Tag Manager ID (integrations.gtm_id): GA4 / conversion tracking not installed.")
         if not ig.get("google_reviews_url"): W.append("No google_reviews_url: the 'Read more reviews on Google' button is hidden.")
         for slug, name in self.c.get("legal_pages", []):
-            if not os.path.exists(os.path.join(ROOT, "clients", self.client, "legal", slug + ".md")):
+            if not os.path.exists(os.path.join(ROOT, "clients", self.c.get("legal_from", self.client), "legal", slug + ".md")):
                 B.append(f"{name} page is placeholder text. Create clients/{self.client}/legal/{slug}.md.")
         pdir = os.path.join(ROOT, "clients", self.client, "posts")
         if self.blog and os.path.isdir(pdir):
@@ -911,16 +1309,25 @@ class Site:
             W.append(f"No assets/{og} committed: social share image will be missing on Cloudflare builds.")
         if self.c["logo"]["type"] == "text": W.append("Logo is a text placeholder; add the real logo to assets/.")
         if any("placeholder" in (t or "").lower() for _, _, t in self.c.get("reviews", [])): B.append("Reviews contain placeholder text.")
+        if self.c.get("sx_options", {}).get("highlight_edits"): B.append("sx_options.highlight_edits is on: proposed wording is highlighted. Get it approved, then set it to False.")
         if "example.com" in self.D: B.append("business.domain is still example.com.")
         return B, W
 
     # ============================================================== write
     def build(self):
-        self.home(); self.services_hub(); self.about_page(); self.contact_page(); self.legal_pages(); self.thank_you_page()
-        for lp in self.c.get("lead_pages", []): self.contact_page(lp)
-        for s in self.c["services"]: self.service_page(s)
-        for P in self.c.get("custom_pages", []): self.custom_page(P)
+        if self.sx:
+            for P in self.c["pages"]: self.sx_page(P)
+            self.legal_pages(); self.thank_you_page()
+        else:
+            self.home(); self.services_hub(); self.about_page(); self.contact_page(); self.legal_pages(); self.thank_you_page()
+            for lp in self.c.get("lead_pages", []): self.contact_page(lp)
+            if self.c.get("gallery_page"): self.gallery_page()
+            for s in self.c["services"]: self.service_page(s)
+            for P in self.c.get("custom_pages", []): self.custom_page(P)
         if self.tiers: self.tiers_page()
+        if self.industries:
+            self.industries_hub()
+            for i in self.industries["pages"]: self.industry_page(i)
         if self.areas:
             self.areas_hub()
             for a in self.areas["pages"]: self.area_page(a)
@@ -933,8 +1340,18 @@ class Site:
             d = os.path.join(self.out, path); os.makedirs(d, exist_ok=True)
             open(os.path.join(d, "index.html"), "w").write(h)
         A = os.path.join(self.out, "assets"); os.makedirs(os.path.join(A, "fonts"))
-        for f in ("site.css", "site.js"): shutil.copy(os.path.join(ROOT, "core", f), A)
-        for f in {self.c["theme"]["fonts"]["display"], self.c["theme"]["fonts"]["body"]}: shutil.copy(os.path.join(ROOT, "core", "fonts", f + ".woff2"), os.path.join(A, "fonts"))
+        for f in (self.sx_css if self.sx else "site.css", "site.js"): shutil.copy(os.path.join(ROOT, "core", f), A)
+        # site.js carries GHL-only code between //@@GHL markers: keep it (markers removed) for GHL sites, drop it for GHL-free (web3forms) sites
+        js = open(os.path.join(A, "site.js"), encoding="utf-8").read()
+        if self.c["integrations"].get("form_mode") == "web3forms":
+            js = re.sub(r"  //@@GHL-START\n.*?  //@@GHL-END\n", "", js, flags=re.S)
+            js = js.replace("  //@@GHL-LINE demo form (no GHL connection yet): never pretends to send", "  // demo form (no form connection yet): never pretends to send")
+        else:
+            js = js.replace("  //@@GHL-START\n", "").replace("  //@@GHL-END\n", "").replace("  //@@GHL-LINE demo form", "  // demo form")
+        open(os.path.join(A, "site.js"), "w", encoding="utf-8").write(js)
+        for f in {self.c["theme"]["fonts"]["display"], self.c["theme"]["fonts"]["body"]}:
+            shutil.copy(os.path.join(ROOT, "core", "fonts", f + ".woff2"), os.path.join(A, "fonts"))
+            if font_has_italic(f): shutil.copy(os.path.join(ROOT, "core", "fonts", f + "-italic.woff2"), os.path.join(A, "fonts"))
         open(os.path.join(A, "theme.css"), "w").write(self.theme_css())
         if self.c["logo"]["type"] == "svg":
             open(os.path.join(A, "logo.svg"), "w").write(self.c["logo"]["svg"].replace("<svg ", f'<svg xmlns="http://www.w3.org/2000/svg" style="background:{self.c["theme"]["colors"]["primary"]}" ', 1))
@@ -950,7 +1367,14 @@ class Site:
                 open(os.path.join(self.out, self.blog["index_slug"], "rss.xml"), "w").write(self.rss())
             open(os.path.join(self.out, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
             open(os.path.join(self.out, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {self.D}/sitemap.xml\n")
-            open(os.path.join(self.out, "_redirects"), "w").write("".join(f"{a}  {b}  301\n" for a, b in self.c.get("redirects", [])))
+            # Cloudflare matches the exact path, so "/old" and "/old/" are different URLs: emit both (unless the rule is a wildcard or already ends in "/")
+            lines = []; given = {r[0] for r in self.c.get("redirects", [])}
+            for r in self.c.get("redirects", []):
+                code = r[2] if len(r) > 2 else 301
+                lines.append(f"{r[0]}  {r[1]}  {code}\n")
+                if not r[0].endswith(("/", "*")) and "." not in r[0].rsplit("/", 1)[-1] and r[0] + "/" not in given:
+                    lines.append(f"{r[0]}/  {r[1]}  {code}\n")
+            open(os.path.join(self.out, "_redirects"), "w").write("".join(lines))
         print(f"[{self.client}] built {len(self.pages)} pages -> {os.path.relpath(self.out, ROOT)}/")
 
     def make_og(self, path):
@@ -971,12 +1395,14 @@ class Site:
         d.text((80, 160), self.b["name"], font=load(72), fill=(255, 255, 255))
         import textwrap
         y = 270
-        for line in textwrap.wrap(re.sub("<[^>]+>", "", self.c["home"]["title"]), 40)[:3]:
+        for line in textwrap.wrap(re.sub("<[^>]+>", "", (self.c.get("home") or self.c["pages"][0])["title"]), 40)[:3]:
             d.text((80, y), line, font=load(40, False), fill=hx(col["secondary_wash"])); y += 56
-        d.text((80, 500), f'{self.b["phone"]}  ·  {self.b["domain"].split("//")[-1]}', font=load(34), fill=hx(col["accent"]))
+        d.text((80, 500), f'{self.rt}  ·  {self.b["domain"].split("//")[-1]}', font=load(34), fill=hx(col["accent"]))
         im.save(path, quality=88)
 
     def pages_404(self):
+        if self.sx:
+            open(os.path.join(self.out, "404.html"), "w").write(self.sx_404()); return
         h = self.page("404", "Page not found", "Page not found.", self.page_hero("404", self.trail(("Not found", "404")), "That page isn't here", "It may have moved. Try the menu above or give us a call."), noindex=True)
         open(os.path.join(self.out, "404.html"), "w").write(h)
 

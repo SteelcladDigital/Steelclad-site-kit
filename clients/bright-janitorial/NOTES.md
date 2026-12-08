@@ -1,6 +1,6 @@
-# Bright Janitorial Services: rebuild notes (Nov 19, 2026)
+# Bright Janitorial Services: rebuild notes (Nov 19, 2026; approved Dec 8, 2026)
 
-Static Site Kit rebuild of brightjs.net (GHL). Not live. `"launched"` is off.
+Static Site Kit rebuild of brightjs.net (GHL). **Approved by Vasyl Dec 8, 2026; `"launched": True`.** Merged to `main`. Goes live when brightjs.net is attached in Cloudflare Pages.
 Build: `python3 build.py bright-janitorial` → `dist/bright-janitorial`. Config: `site.py` (+ `services.py`, `areas.py`).
 Forms: Web3Forms key `dab4b782-…431b` (vasylb@brightjs.net). Tracking: GTM `GTM-TP8G6H5L` (client's own account; GA4 `G-JQ13XPG8GG` lives inside GTM only). No GHL.
 
@@ -63,3 +63,10 @@ Where local competitors are weak (the gap): franchise pages with generic copy, s
 2. Cloudflare Pages project `bright-janitorial`: build `python3 build.py bright-janitorial`, output `dist/bright-janitorial`. Test a lead on `*.pages.dev` (Web3Forms domain restriction off until launch).
 3. Domain: registrar is GoDaddy (email is also GoDaddy). **Keep the GoDaddy MX/email DNS records** when moving DNS to Cloudflare, or only point the web records. Add `www` → apex redirect.
 4. Set `"launched": True`, push. Live test lead + GTM Preview. Search Console: verify, submit sitemap, request indexing. Update the GBP website link.
+
+## Dec 8, 2026: approval and launch prep
+- Vasyl approved the site. His one change: the thin top bar now uses the exact hero blue `#0a0aaa` (`theme.topbar_bg`).
+- The review button now uses the kit standard `google_review_write_url`: gold ★★★★★ "Leave us a Google review". Add `google_reviews_url` (Maps listing) to also show "Read more reviews on Google".
+- The footer now uses the kit standard compact list: the 8 Midlands towns + "All service areas" (`footer_count: 8`).
+- The branch was merged into `main` (which had moved on with other client work). Every other client's pages were compared against `main` and are unchanged.
+- Cloudflare Pages project `bright-janitorial`: switch the production branch to `main`, then add the custom domains (see Launch steps).

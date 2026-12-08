@@ -27,7 +27,7 @@
     });
   }
 
-  // demo form (no GHL connection yet): never pretends to send
+  //@@GHL-LINE demo form (no GHL connection yet): never pretends to send
   document.querySelectorAll('form[data-demo]').forEach(function(f){
     f.addEventListener('submit',function(e){
       e.preventDefault();
@@ -35,6 +35,7 @@
     });
   });
 
+  //@@GHL-START
   // native form captured by the GoHighLevel External Tracking script.
   // The tracking script listens for the submit event; we wait a moment so it can send, then confirm.
   // Spam bots that fill the hidden "website" field are dropped. If the tracking script never loaded
@@ -56,6 +57,7 @@
     });
   });
 
+  //@@GHL-END
   // first-touch attribution: remember how the visitor first arrived (UTMs, click IDs, referrer, landing page)
   // so a lead that converts three pages later still carries its source. Storage can be blocked: never fatal.
   var KEY='sk_attr',attr={};
@@ -88,12 +90,13 @@
         .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return r.ok&&j.success!==false})})
         .then(function(sent){
           if(!sent)throw new Error('not sent');
+          // generate_lead fires only after Web3Forms confirms the send. Before leaving for the thank-you page,
+          // wait for GTM to finish its tags (eventCallback), with a 1.5s cap so a blocked GTM never strands the visitor.
+          var to=f.getAttribute('data-thanks'),gone=false,go=function(){if(!gone){gone=true;location.href=to}};
           window.dataLayer=window.dataLayer||[];
-          var to=f.getAttribute('data-thanks'),gone=false;
-          var go=function(){if(to&&!gone){gone=true;location.href=to}};
-          // eventCallback runs once GTM has fired the lead tags, so the redirect never cuts them off; the timeout covers blocked GTM.
-          window.dataLayer.push({event:'generate_lead',form_name:data.form||'',lead_source:data.utm_source||data.referrer||'',eventCallback:go,eventTimeout:2000});
-          if(to){setTimeout(go,2200);return;}
+          window.dataLayer.push({event:'generate_lead',form_name:data.form||'',lead_source:data.utm_source||data.referrer||'',
+            eventCallback:to?go:undefined,eventTimeout:1500});
+          if(to){setTimeout(go,1500);return;}
           if(ok)ok.classList.add('show'); f.reset();
           if(btn){btn.textContent=btn.dataset.label;}
         })
@@ -104,9 +107,40 @@
     });
   });
 
+  // reviews carousel: rotate one card at a time, loop, pause on hover/focus/touch, honour reduced motion
+  document.querySelectorAll('.review-carousel').forEach(function(rc){
+    var tr=rc.querySelector('.rc-track'), cards=tr.children, dots=rc.querySelector('.rc-dots'), i=0, timer=null, paused=false;
+    var iv=parseInt(rc.dataset.interval,10)||6000, reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function perView(){return Math.max(1,Math.round(tr.clientWidth/(cards[0].getBoundingClientRect().width||1)));}
+    function maxI(){return Math.max(0,cards.length-perView());}
+    function go(n){i=n>maxI()?0:(n<0?maxI():n);tr.scrollTo({left:cards[i].offsetLeft-cards[0].offsetLeft,behavior:reduce?'auto':'smooth'});mark();}
+    function build(){dots.innerHTML='';for(var k=0;k<=maxI();k++){var b=document.createElement('button');b.type='button';b.tabIndex=-1;(function(k){b.onclick=function(){go(k);restart();};})(k);dots.appendChild(b);}mark();}
+    function mark(){[].forEach.call(dots.children,function(b,k){b.setAttribute('aria-current',k===i?'true':'false');});}
+    function restart(){clearInterval(timer);if(!reduce&&!paused)timer=setInterval(function(){go(i+1);},iv);}
+    rc.querySelector('.rc-prev').onclick=function(){go(i-1);restart();};
+    rc.querySelector('.rc-next').onclick=function(){go(i+1);restart();};
+    tr.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(i+1);restart();}if(e.key==='ArrowLeft'){e.preventDefault();go(i-1);restart();}});
+    var st;tr.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){var x=tr.scrollLeft,b=0,d=1e9;for(var k=0;k<cards.length;k++){var dd=Math.abs(cards[k].offsetLeft-cards[0].offsetLeft-x);if(dd<d){d=dd;b=k;}}i=Math.min(b,maxI());mark();},120);});
+    ['mouseenter','focusin','touchstart'].forEach(function(ev){rc.addEventListener(ev,function(){paused=true;clearInterval(timer);},{passive:true});});
+    ['mouseleave','focusout'].forEach(function(ev){rc.addEventListener(ev,function(){paused=false;restart();});});
+    window.addEventListener('resize',function(){build();});
+    build();restart();
+  });
+
   // preselect plan from #plan-<slug> (links from plan cards)
   var h=(location.hash||'').replace('#plan-','');
   if(h){document.querySelectorAll('select[name=plan]').forEach(function(sel){
     for(var i=0;i<sel.options.length;i++){if(sel.options[i].value===h){sel.selectedIndex=i}}
   });}
 })();
+// sections layout sub-nav: highlight the link for the section in view
+(function(){
+  var nav=document.querySelector('.sx-subnav');if(!nav||!('IntersectionObserver' in window))return;
+  var links=[].slice.call(nav.querySelectorAll('a'));
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
+    links.forEach(function(a){var on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);
+      if(on&&a.scrollIntoView&&nav.scrollWidth>nav.clientWidth){nav.querySelector('.sx-wrap').scrollLeft=a.offsetLeft-20}})})},{rootMargin:'-45% 0px -50% 0px'});
+  links.forEach(function(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(t)io.observe(t)});
+})();
+// keep footer years current without a rebuild
+(function(){var y=String(new Date().getFullYear());document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=y})})();
