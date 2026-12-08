@@ -147,6 +147,7 @@ CONFIG = {
                "ink": "#151b45", "muted": "#4a5270", "texture": "#4d9db5", "highlight": "#ffd420"},
     "fonts": {"display": "outfit", "body": "inter"},
     "radius": "soft", "heading_case": "none", "divider": "angle", "texture": "none", "hero_layout": "centered",
+    "topbar_bg": "#0a0aaa",   # Vasyl (Dec 8): top bar = the exact hero blue
     "header_bg": "#4d9db5", "header_ink": "#06065e", "logo_plate": "footer", "logo_plate_bg": "#4d9db5",
   },
   "logo": {"type": "image", "file": "logo.webp", "schema_file": "logo-light-bg.png", "width": 221, "height": 160, "display_height": 76},

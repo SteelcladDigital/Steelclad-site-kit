@@ -28,7 +28,7 @@ p{margin:0 0 1em}
 .btn-row{display:flex;flex-wrap:wrap;gap:12px}
 
 /* topbar + header */
-.topbar{background:var(--c-primary-deep);color:rgba(255,255,255,.8);font-size:.88rem}
+.topbar{background:var(--c-topbar,var(--c-primary-deep));color:rgba(255,255,255,.8);font-size:.88rem}
 .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:8px;padding-bottom:8px}
 .topbar a{color:#fff;text-decoration:none;font-weight:600}
 .topbar .promise{display:flex;align-items:center;gap:8px}

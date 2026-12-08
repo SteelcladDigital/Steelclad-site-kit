@@ -174,7 +174,7 @@ class Site:
         return faces + f''':root{{
 --c-primary:{col["primary"]};--c-primary-deep:{col["primary_deep"]};--c-secondary:{col["secondary"]};--c-secondary-deep:{col["secondary_deep"]};
 --c-secondary-wash:{col["secondary_wash"]};--c-accent:{col["accent"]};--c-highlight:{col.get("highlight", col["accent"])};--c-accent-text:{col.get("accent_text","#121c35")};
---logo-h:{self.c["logo"].get("display_height", 58)}px;--c-header:{t.get("header_bg", col["primary"])};--c-logo-plate:{t.get("logo_plate_bg", "#fff")};--c-header-ink:{t.get("header_ink", "#fff")};
+--logo-h:{self.c["logo"].get("display_height", 58)}px;--c-header:{t.get("header_bg", col["primary"])};--c-topbar:{t.get("topbar_bg", col["primary_deep"])};--c-logo-plate:{t.get("logo_plate_bg", "#fff")};--c-header-ink:{t.get("header_ink", "#fff")};
 --c-surface:{col["surface"]};--c-ink:{col.get("ink","#16213a")};--c-muted:{col.get("muted","#4a5674")};--c-line:#dfe3ea;--c-white:#fff;
 --radius:{radius[0]};--btn-radius:{radius[1]};--shadow:0 10px 30px rgba(18,28,53,.12);
 --display:"{FONT_FAMILY[disp]}",system-ui,sans-serif;--body:"{FONT_FAMILY[body]}",system-ui,-apple-system,"Segoe UI",sans-serif;
