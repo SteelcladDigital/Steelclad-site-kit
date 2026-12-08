@@ -430,6 +430,7 @@ CONFIG = {
     "next_steps": ["Cinnamon reviews your request", "She confirms availability, price and details", "Pickup in Lexington or delivery where available"],
     "faqs": [GENERAL_FAQS[2], GENERAL_FAQS[3], GENERAL_FAQS[4]]},
   "reviews": REVIEWS,
+  "reviews_display": "carousel", "reviews_interval": 6000,   # rotating carousel (3 across desktop, 1 on phones), pauses on hover/touch
   "faqs": GENERAL_FAQS,
   "legal_pages": [("privacy-page", "Privacy Policy"), ("termsofservice", "Terms of Service"), ("accessibility", "Accessibility Statement")],
   "redirects": [("/privacy-policy", "/privacy-page/"), ("/order-now", "/place-custom-order/"), ("/menu", "/menu-pricing-page/"), ("/home", "/")],
