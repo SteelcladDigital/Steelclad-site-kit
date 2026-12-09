@@ -2,7 +2,7 @@
 title: "Choosing the Right Google Business Profile Category: A Guide for Professional Services Firms in Lexington, SC"
 seo_title: Google Business Profile Categories for Professional Services
 slug: google-business-profile-category-professional-services-lexington-sc
-date: 2026-12-09
+date: 2026-12-16
 description: Your primary Google category decides which searches you show up for. How Lexington, SC agents, inspectors, attorneys and accountants should pick theirs.
 category: Local SEO
 services: google-business-profile, local-seo
