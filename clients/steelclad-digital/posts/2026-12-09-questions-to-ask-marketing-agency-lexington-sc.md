@@ -8,7 +8,7 @@ category: Lead Generation
 services: local-seo, google-business-profile, website-design
 areas: digital-marketing-lexington-sc, digital-marketing-columbia-sc, digital-marketing-west-columbia-sc, digital-marketing-irmo-sc
 industries: home-services-marketing, professional-services-marketing, restaurant-retail-marketing, commercial-services-marketing
-draft: false
+draft: true
 ---
 
 If you're about to hire a marketing agency in Lexington, SC, ask ten questions before you sign anything: what it costs, how long you're locked in, who owns your website and Google profile, who does the work, what's included, whether they "guarantee" results, how they report, what they'd fix first, whether they know businesses like yours, and what they need from you. The answers tell you more than any sales deck will.
