@@ -1374,6 +1374,13 @@ class Site:
                 lines.append(f"{r[0]}  {r[1]}  {code}\n")
                 if not r[0].endswith(("/", "*")) and "." not in r[0].rsplit("/", 1)[-1] and r[0] + "/" not in given:
                     lines.append(f"{r[0]}/  {r[1]}  {code}\n")
+            # Kit defaults, after the client's own rules (first match wins, so a client rule for the same path still applies).
+            # Crawlers ask for these by habit; without them they 404 in Cloudflare AI Crawl Control.
+            defaults = [("/favicon.ico", "/assets/favicon.svg")]
+            defaults += [(p, "/sitemap.xml") for p in ("/sitemap_index.xml", "/sitemaps.xml", "/sitemap.txt", "/sitemap-index.xml")]
+            if self.blog and self.posts:
+                defaults += [(p, f'/{self.blog["index_slug"]}/rss.xml') for p in ("/atom.xml", "/rss.xml", "/feed.xml", "/feed", "/feed/", "/rss", "/rss/")]
+            lines += [f"{src}  {dst}  301\n" for src, dst in defaults if src not in given and not os.path.exists(os.path.join(self.out, src.lstrip("/")))]
             open(os.path.join(self.out, "_redirects"), "w").write("".join(lines))
         print(f"[{self.client}] built {len(self.pages)} pages -> {os.path.relpath(self.out, ROOT)}/")
 
