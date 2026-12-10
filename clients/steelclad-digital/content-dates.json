@@ -1,7 +1,7 @@
 {
  "/": {
-  "hash": "a6038a528df80f94",
-  "date": "2026-12-02"
+  "hash": "daeb85960bb0a6c5",
+  "date": "2026-12-10"
  },
  "404": {
   "hash": "9354cbf106bfd3d3",
@@ -16,16 +16,16 @@
   "date": "2026-12-02"
  },
  "blog": {
-  "hash": "f95d4cfe8892f78e",
-  "date": "2026-12-02"
+  "hash": "74de2d8ca0a9f784",
+  "date": "2026-12-10"
  },
  "blog/c/lead-generation": {
   "hash": "f19f6faf1c26ca1d",
   "date": "2026-12-02"
  },
  "blog/c/local-seo": {
-  "hash": "086357195dcda37c",
-  "date": "2026-12-02"
+  "hash": "a1c5ed74978d1615",
+  "date": "2026-12-10"
  },
  "blog/c/reviews": {
   "hash": "7a166e05f4b36ed4",
@@ -48,16 +48,16 @@
   "date": "2026-12-02"
  },
  "digital-marketing-columbia-sc": {
-  "hash": "5f740fea3c7624e5",
-  "date": "2026-12-02"
+  "hash": "d02f8233644f04c9",
+  "date": "2026-12-10"
  },
  "digital-marketing-irmo-sc": {
-  "hash": "ec784143db3066d2",
-  "date": "2026-12-02"
+  "hash": "37de54b93e5e8443",
+  "date": "2026-12-10"
  },
  "digital-marketing-lexington-sc": {
-  "hash": "77281af036bfea85",
-  "date": "2026-12-02"
+  "hash": "fb76dc77acff89a5",
+  "date": "2026-12-10"
  },
  "digital-marketing-west-columbia-sc": {
   "hash": "16b5528276f40410",
@@ -84,8 +84,8 @@
   "date": "2026-12-02"
  },
  "professional-services-marketing": {
-  "hash": "33b47bab9dc77f05",
-  "date": "2026-12-02"
+  "hash": "55e9bfd8cb54f62b",
+  "date": "2026-12-10"
  },
  "restaurant-retail-marketing": {
   "hash": "ec641cd3d3fe540b",
@@ -96,12 +96,12 @@
   "date": "2026-12-02"
  },
  "services/google-business-profile": {
-  "hash": "ae0f2ab9b04badf9",
-  "date": "2026-12-02"
+  "hash": "5d16c9815bf31308",
+  "date": "2026-12-10"
  },
  "services/local-seo": {
-  "hash": "2b9c6e687d634edd",
-  "date": "2026-12-02"
+  "hash": "53bea1487d47afc7",
+  "date": "2026-12-10"
  },
  "services/paid-advertising": {
   "hash": "036e210c2244a57d",

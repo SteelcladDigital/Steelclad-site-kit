@@ -236,6 +236,7 @@ class Site:
         return faces + f''':root{{
 --c-primary:{col["primary"]};--c-primary-deep:{col["primary_deep"]};--c-secondary:{col["secondary"]};--c-secondary-deep:{col["secondary_deep"]};
 --c-secondary-wash:{col["secondary_wash"]};--c-accent:{col["accent"]};--c-highlight:{col.get("highlight", col["accent"])};--c-accent-text:{col.get("accent_text","#121c35")};
+{("--logo-h:" + str(self.c["logo"]["display_height"]) + "px;--logo-h-m:" + str(min(self.c["logo"]["display_height"], 56)) + "px;") if self.c.get("logo", {}).get("display_height") else ""}--c-header:{t.get("header_bg", col["primary"])};--c-topbar:{t.get("topbar_bg", col["primary_deep"])};--c-logo-plate:{t.get("logo_plate_bg", "#fff")};--c-header-ink:{t.get("header_ink", "#fff")};
 --c-surface:{col["surface"]};--c-ink:{col.get("ink","#16213a")};--c-muted:{col.get("muted","#4a5674")};--c-line:#dfe3ea;--c-white:#fff;
 --radius:{radius[0]};--btn-radius:{radius[1]};--shadow:0 10px 30px rgba(18,28,53,.12);
 --display:"{FONT_FAMILY[disp]}",system-ui,sans-serif;--body:"{FONT_FAMILY[body]}",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -305,6 +306,18 @@ class Site:
         return s
 
     # ---------- chrome
+    def body_class(self):
+        """theme.header "light" = white header; theme.header_ink = custom nav text color on a theme.header_bg header;
+        theme.logo_plate = rounded plate behind the logo (True: header + footer, "footer": footer only);
+        theme.logo_plate_bg = the plate's color (default white; e.g. the header color, so a transparent logo looks the same in the footer)."""
+        t = self.c["theme"]; cls = []
+        if self.sx and t.get("header") != "light": cls.append("sx")
+        if t.get("header") == "light": cls.append("hdr-light")
+        elif t.get("header_ink"): cls.append("hdr-ink")
+        if t.get("logo_plate") == "footer": cls.append("logo-plate-footer")   # plate only behind the footer logo
+        elif t.get("logo_plate"): cls.append("logo-plate")
+        return f' class="{" ".join(cls)}"' if cls else ""
+
     def header(self, cur):
         if self.sx: return self.sx_header(cur)
         b, L = self.b, self.L
@@ -319,6 +332,8 @@ class Site:
             N = self.industries
             ind = "".join(f'<li><a href="{self.href(cur,i["slug"])}">{esc(i["name"])}</a></li>' for i in N["pages"])
             items.append(f'<li><a class="nl" href="{self.href(cur,N["hub_slug"])}"{ca(N["hub_slug"])}>{esc(N["nav_label"])} ▾</a><ul class="dropdown"><li class="dd-all"><a href="{self.href(cur,N["hub_slug"])}">{esc(N["nav_label"])} overview →</a></li>{ind}</ul></li>')
+        for P in self.c.get("custom_pages", []):   # custom_pages[].nav_label: top-level nav link after Services
+            if P.get("nav_label"): items.append(f'<li><a class="nl" href="{self.href(cur,P["slug"])}"{ca(P["slug"])}>{esc(P["nav_label"])}</a></li>')
         if self.areas:
             dd = ""
             for g in self.areas["groups"]:
@@ -367,7 +382,7 @@ class Site:
             addr = b["address"]; street = f'{esc(addr["street"])}<br>' if addr.get("street") else ""
             col3 = f'<div><h4>Visit</h4><p>{street}{esc(addr["locality"])}, {addr["region"]} {addr.get("zip","")}</p><p>{esc(b["hours_text"])}</p></div>'
         social = "".join(f'<a href="{u}" aria-label="{k.title()}">{icon("fb" if k=="facebook" else "ig")}</a>' for k, u in b.get("social", {}).items() if u and k in ("facebook", "instagram"))
-        company = [("about", "About Us"), (self.cta, L["cta"])]
+        company = [("about", "About Us")] + [(P["slug"], P["nav_label"]) for P in self.c.get("custom_pages", []) if P.get("nav_label")] + [(self.cta, L["cta"])]
         if self.resource: company.insert(1, (self.resource["slug"], self.resource["nav_label"]))
         if self.c.get("gallery_page"): company.insert(1, (self.c["gallery_page"]["slug"], self.c["gallery_page"]["nav_label"]))
         if self.blog: company.insert(1, (self.blog["index_slug"], self.blog["nav_label"]))
@@ -422,7 +437,7 @@ class Site:
 <meta name="theme-color" content="{self.c["theme"]["colors"]["primary"]}"><link rel="icon" href="{self.asset(cur,"favicon.svg")}" type="image/svg+xml">{f'<link rel="apple-touch-icon" href="{self.asset(cur,"apple-touch-icon.png")}">' if os.path.exists(os.path.join(self.client_assets, "apple-touch-icon.png")) else ""}
 {pre}<link rel="stylesheet" href="{self.asset(cur,"theme.css")}"><link rel="stylesheet" href="{self.asset(cur,self.sx_css if self.sx else "site.css")}">
 <script type="application/ld+json">{ld}</script>{gtm}{rss}
-</head><body{' class="hdr-light"' if self.c["theme"].get("header") == "light" else (' class="sx"' if self.sx else "")}>
+</head><body{self.body_class()}>
 {self.header(cur)}
 <main id="main">
 {body}
@@ -506,6 +521,14 @@ class Site:
         return '<div class="grid-3">' + "".join(
             f'<a class="card" href="{self.href(cur,self.svc_path(s))}"><span class="ic">{icon(s["icon"])}</span><h3>{esc(s["name"])}</h3><p>{esc(s["short"])}</p><span class="more">Learn more →</span></a>'
             for s in svcs) + "</div>"
+
+    def related_cards(self, cur, s):
+        """services[].related = [(slug, one-liner)]: hand-picked related services; otherwise every other service."""
+        if not s.get("related"): return self.service_cards(cur, exclude=s["slug"])
+        by = {x["slug"]: x for x in self.c["services"]}
+        return f'<div class="{"grid-4" if len(s["related"]) == 4 else "grid-3"}">' + "".join(
+            f'<a class="card" href="{self.href(cur,self.svc_path(by[sl]))}"><span class="ic">{icon(by[sl]["icon"])}</span><h3>{esc(by[sl]["name"])}</h3><p>{esc(txt)}</p><span class="more">Learn more →</span></a>'
+            for sl, txt in s["related"] if sl in by) + "</div>"
 
     def industry_cards(self, cur, exclude=None):
         pages = [i for i in self.industries["pages"] if i["slug"] != exclude]
@@ -600,7 +623,7 @@ class Site:
                                + (f'<p class="lead">{esc(N["home_lead"])}</p>' if N.get("home_lead") else "") + f'</div>{self.industry_cards(cur)}</div></section>')
         g = h.get("gallery")
         S["gallery"] = (f'<section><div class="wrap"><div class="section-head"><span class="eyebrow">{esc(g.get("eyebrow","Our work"))}</span><h2>{esc(g["title"])}</h2>'
-                        + (f'<p>{esc(g["lead"])}</p>' if g.get("lead") else "") + '</div>' + self.photo_grid(cur, g["photos"]) + '</div></section>') if g else ""
+                        + (f'<p>{esc(g["lead"])}</p>' if g.get("lead") else "") + '</div>' + self.photo_grid(cur, g["photos"], g.get("pairs")) + '</div></section>') if g else ""
         S["reviews"] = f'<section class="bg-sand"><div class="wrap"><div class="section-head center"><span class="eyebrow">Reviews</span><h2>{esc(L["reviews_title"])}</h2></div>{self.reviews_block()}</div></section>' if self.c["reviews"] else ""
         if self.areas:
             S["areas"] = f'<section class="bg-sand"><div class="wrap"><div class="section-head center"><span class="eyebrow">{esc(self.areas["nav_label"])}</span><h2>{esc(self.areas["home_title"])}</h2></div>{self.area_block(cur)}</div></section>'
@@ -656,35 +679,72 @@ class Site:
     def services_hub(self):
         sh = self.c["services_hub"]; cur = sh["slug"]; trail = self.trail((sh["nav_label"], cur))
         extra = f'<section class="bg-sand"><div class="wrap"><div class="section-head center"><span class="eyebrow">{esc(self.tiers["nav_label"])}</span><h2>{esc(self.tiers["home_title"])}</h2></div>{self.tier_cards(cur)}</div></section>' if self.tiers else ""
-        body = self.page_hero(cur, trail, sh["h1"], esc(sh["lead"])) + f'<section><div class="wrap"><div class="section-head"><h2>{esc(sh["home_title"])}</h2></div>{self.service_cards(cur)}</div></section>{extra}{self.cta_band(cur)}'
-        self.pages[cur] = self.page(cur, sh["title"], sh["meta"], body, None, trail)
+        # optional: services_hub.body_html (prose after the cards), services_hub.faqs, services_hub.schema_service (Service markup for the hub)
+        prose = f'<section class="bg-sand"><div class="wrap"><div class="prose" style="max-width:860px">{self.rel_links(cur, sh["body_html"])}</div></div></section>' if sh.get("body_html") else ""
+        faqs = f'<section><div class="wrap"><div class="section-head center"><span class="eyebrow">FAQ</span><h2>{esc(sh.get("faq_title","Common questions"))}</h2></div>{self.faq_block(sh["faqs"])}</div></section>' if sh.get("faqs") else ""
+        body = self.page_hero(cur, trail, sh["h1"], esc(sh["lead"])) + f'<section><div class="wrap"><div class="section-head"><h2>{esc(sh["home_title"])}</h2></div>{self.service_cards(cur)}</div></section>{extra}{prose}{faqs}{self.cta_band(cur)}'
+        sch = ([self.service_schema(sh["schema_service"], sh["meta"], cur)] if sh.get("schema_service") else []) + ([self.faq_schema(sh["faqs"])] if sh.get("faqs") else [])
+        self.pages[cur] = self.page(cur, sh["title"], sh["meta"], body, sch or None, trail)
 
-    def photo_grid(self, cur, photos):
-        """Real job photos: [{"file": "photos/x.webp", "alt": "...", "caption": "...", "w": 1200, "h": 900}] from clients/<client>/assets/."""
+    def custom_page(self, P):
+        """custom_pages[]: a free-form page (e.g. 'Facilities We Serve') built from sections.
+        Section keys: eyebrow, title, lead, bg ('sand'|'navy'), cards [(icon, title, text, [(label, slug), ...])], list [str], html."""
+        cur = P["slug"]; trail = self.trail((P.get("crumb") or P.get("nav_label") or P["h1"], cur)); out = ""
+        for S in P.get("sections", []):
+            cls = {"sand": ' class="bg-sand"', "navy": ' class="bg-navy on-dark"'}.get(S.get("bg"), "")
+            head = (f'<div class="section-head{" center" if S.get("center") else ""}">' + (f'<span class="eyebrow">{esc(S["eyebrow"])}</span>' if S.get("eyebrow") else "")
+                    + f'<h2>{esc(S["title"])}</h2>' + (f'<p class="lead">{esc(S["lead"])}</p>' if S.get("lead") else "") + '</div>')
+            inner = ""
+            if S.get("cards"):
+                cards = ""
+                for ic, t, d, links in S["cards"]:
+                    ls = " · ".join(f'<a href="{self.href(cur, sl)}">{esc(lb)} →</a>' for lb, sl in links)
+                    cards += f'<div class="card"><span class="ic">{icon(ic)}</span><h3>{esc(t)}</h3><p>{esc(d)}</p>{f"<p class=card-links>{ls}</p>" if ls else ""}</div>'
+                inner += f'<div class="grid-3">{cards}</div>'
+            if S.get("list"): inner += '<ul class="checklist">' + "".join(f"<li>{x}</li>" for x in S["list"]) + "</ul>"
+            if S.get("html"): inner += f'<div class="prose" style="max-width:860px">{self.rel_links(cur, S["html"])}</div>'
+            out += f'<section{cls}><div class="wrap">{head}{inner}</div></section>'
+        sch = []
+        if P.get("faqs"):
+            out += f'<section><div class="wrap"><div class="section-head center"><span class="eyebrow">FAQ</span><h2>{esc(P.get("faq_title","Frequently asked questions"))}</h2></div>{self.faq_block(P["faqs"])}</div></section>'
+            sch.append(self.faq_schema(P["faqs"]))
+        if P.get("schema_service"): sch.append(self.service_schema(P["schema_service"], P["meta"], cur))
+        body = self.page_hero(cur, trail, P["h1"], esc(P["lead"])) + out + self.cta_band(cur, P.get("cta_title"), P.get("cta_text"))
+        self.pages[cur] = self.page(cur, P["title"], P["meta"], body, sch or None, trail)
+
+    def photo_grid(self, cur, photos, pairs=False):
+        """Real job photos: [{"file": "photos/x.webp", "alt": "...", "caption": "...", "w": 1200, "h": 900, "contain": False}] from clients/<client>/assets/.
+        pairs=True: before/after layout (4 square tiles per row on desktop, 2 on phones) so each before sits next to its after."""
         figs = "".join(f'<figure{" class=contain" if ph.get("contain") else ""}><img src="{self.asset(cur, ph["file"])}" alt="{esc(ph["alt"])}" width="{ph.get("w",1200)}" height="{ph.get("h",900)}" loading="lazy" decoding="async">'
                        f'{"<figcaption>" + esc(ph["caption"]) + "</figcaption>" if ph.get("caption") else ""}</figure>' for ph in photos)
-        return f'<div class="photo-grid">{figs}</div>'
+        return f'<div class="photo-grid{" pairs" if pairs else ""}">{figs}</div>'
     def service_page(self, s):
         sh = self.c["services_hub"]; cur = self.svc_path(s); trail = self.trail((sh["nav_label"], sh["slug"]), (s["name"], cur))
         inc = "".join(f'<div class="inc"><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for t, d in s["included"])
-        signs = "".join(f"<li>{esc(x)}</li>" for x in s.get("signs", []))
-        faq_html = f'<h2>Questions about {esc(s["name"].lower())}</h2>{self.faq_block(s["faqs"])}' if s.get("faqs") else ""
+        # signs: plain strings, or (bold lead-in, rest) tuples
+        signs = "".join(f"<li><strong>{esc(x[0])}</strong> {esc(x[1])}</li>" if isinstance(x, tuple) else f"<li>{esc(x)}</li>" for x in s.get("signs", []))
+        faq_html = f'<h2>{esc(s.get("faq_title") or "Questions about " + (s.get("offer_name") or s["name"].lower()))}</h2>{self.faq_block(s["faqs"])}' if s.get("faqs") else ""
+        # optional richer service pages: intro_html (prose above "included"), sections [(h2, html)], why_title + why [(h3, text)],
+        # related_title + related [(slug, text)] (hand-picked "other services" with your own one-liners), cta_title / cta_text
+        intro = f'<div class="svc-intro">{self.rel_links(cur, s["intro_html"])}</div>' if s.get("intro_html") else ""
+        secs = "".join((f'<h2>{esc(t)}</h2>' if t else "") + self.rel_links(cur, h) for t, h in s.get("sections", []))
+        why = (f'<h2>{esc(s.get("why_title", "Why choose us"))}</h2><div class="included">' + "".join(f'<div class="inc"><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for t, d in s["why"]) + "</div>") if s.get("why") else ""
         where = ""
         if self.areas:
             near = " · ".join(f'<a href="{self.href(cur,a["slug"])}">{esc(a["city"])}</a>' for a in self.areas["pages"])
-            where = f'<h2>Where we offer {esc(s["name"].lower())}</h2><p>{esc(self.areas["service_where_text"])} {near}.</p>'
+            where = f'<h2>Where we offer {esc(s.get("offer_name") or s["name"].lower())}</h2><p>{esc(self.areas["service_where_text"])} {near}.</p>'
         if self.industries:   # industries cross-link back to every service page
             N = self.industries
             who = " · ".join(f'<a href="{self.href(cur,i["slug"])}">{esc(i["name"])}</a>' for i in N["pages"])
             where = f'<h2>{esc(N.get("service_who_title","Who we do this for"))}</h2><p>{esc(N.get("service_who_text","We do this for"))} {who}.</p>' + where
         alt = f'<a class="btn btn-ghost" href="{self.href(cur,self.tiers["slug"])}">Compare {esc(self.tiers["nav_label"].lower())}</a>' if self.tiers else ""
         body = self.page_hero(cur, trail, esc(s["h1"]), esc(s["lead"])) + f'''
-<section><div class="wrap layout-side"><div class="prose"><h2>{esc(s["included_title"])}</h2><div class="included">{inc}</div>
-{f'<h2 id="photos">{esc(s.get("photos_title","Recent work"))}</h2>' + self.photo_grid(cur, s["photos"]) if s.get("photos") else ""}
-{f'<h2>{esc(s["signs_title"])}</h2><ul class="checklist">{signs}</ul>' if signs else ""}{faq_html}{where}</div>
+<section><div class="wrap layout-side"><div class="prose">{intro}<h2>{esc(s["included_title"])}</h2><div class="included">{inc}</div>
+{f'<h2 id="photos">{esc(s.get("photos_title","Recent work"))}</h2>' + self.photo_grid(cur, s["photos"], s.get("photos_pairs")) if s.get("photos") else ""}
+{f'<h2>{esc(s["signs_title"])}</h2><ul class="checklist">{signs}</ul>' if signs else ""}{secs}{why}{faq_html}{where}</div>
 <aside class="aside"><h3>{esc(self.L["aside_title"])}</h3><p>{esc(self.L["aside_text"])}</p><a class="phone{"" if self.has_phone else " is-email"}" href="{self.rh}">{esc(self.rt)}</a>
 <a class="btn btn-gold" href="{self.href(cur,self.cta)}">{esc(self.L["cta"])}</a>{alt}<p style="margin:12px 0 0;font-size:.85rem">{esc(self.L["aside_badges"])}</p></aside></div></section>
-{self.related_posts_block(cur, "services", s["slug"]) if self.blog else ""}<section class="bg-sand"><div class="wrap"><div class="section-head"><span class="eyebrow">More</span><h2>Other ways we can help</h2></div>{self.service_cards(cur, exclude=s["slug"])}</div></section>{self.cta_band(cur)}'''
+{self.related_posts_block(cur, "services", s["slug"]) if self.blog else ""}<section class="bg-sand"><div class="wrap"><div class="section-head"><span class="eyebrow">More</span><h2>{esc(s.get("related_title", "Other ways we can help"))}</h2></div>{self.related_cards(cur, s)}</div></section>{self.cta_band(cur, s.get("cta_title"), s.get("cta_text"))}'''
         sch = [self.service_schema(s["name"], s["meta"], cur)] + ([self.faq_schema(s["faqs"])] if s.get("faqs") else [])
         self.pages[cur] = self.page(cur, s["title"], s["meta"], body, sch, trail)
 
@@ -885,7 +945,7 @@ class Site:
         photo_html = (f'<figure class="about-photo"><img src="{self.asset(cur, ph["file"])}" alt="{esc(ph["alt"])}" width="{ph.get("w",600)}" height="{ph.get("h",800)}" loading="lazy">'
                       + (f'<figcaption>{esc(ph["caption"])}</figcaption>' if ph.get("caption") else "") + '</figure>') if ph else ""
         gallery = (f'<section class="bg-sand"><div class="wrap"><div class="section-head"><h2>{esc(A.get("photos_title", "Our work"))}</h2></div>'
-                   + self.photo_grid(cur, A["photos"]) + '</div></section>') if A.get("photos") else ""
+                   + self.photo_grid(cur, A["photos"], A.get("photos_pairs")) + '</div></section>') if A.get("photos") else ""
         tm = A.get("team")   # about.team: [{name, role, bio, photo?, alt?}] -> "Meet the team" cards (initials when no photo)
         if tm:
             def person(p):
@@ -991,6 +1051,9 @@ class Site:
         form = self.lead_form(cur, C)
         nxt = "".join(f"<li>{esc(x)}</li>" for x in C["next_steps"])
         email = f'<p><a href="mailto:{b["email"]}" style="color:#fff">{esc(b["email"])}</a></p>' if b.get("email") and C.get("show_email", True) else ""
+        a = b["address"]
+        if a.get("street") and C.get("show_address"):   # contact.show_address: True -> print the office street address on the contact page (opt-in; never for home-based businesses)
+            email += f'<p>{esc(a["street"])}<br>{esc(a["locality"])}, {a["region"]} {a.get("zip","")}</p>'
         aside = (f'<aside class="aside"><h2 class="h3">{esc(self.L["phone_prefix"])}</h2><a class="phone{"" if self.has_phone else " is-email"}" href="{self.rh}">{esc(self.rt)}</a><p>{esc(b["hours_text"])}</p>{email if self.has_phone else ""}'
                  f'<h2 class="h3" style="margin-top:20px">{esc(C.get("next_title", "What happens next"))}</h2><ul class="checklist" style="color:rgba(255,255,255,.86)">{nxt}</ul></aside>')
         extra, sch = "", []
@@ -1315,6 +1378,7 @@ class Site:
             for lp in self.c.get("lead_pages", []): self.contact_page(lp)
             if self.c.get("gallery_page"): self.gallery_page()
             for s in self.c["services"]: self.service_page(s)
+            for P in self.c.get("custom_pages", []): self.custom_page(P)
         if self.tiers: self.tiers_page()
         if self.industries:
             self.industries_hub()
@@ -1365,6 +1429,13 @@ class Site:
                 lines.append(f"{r[0]}  {r[1]}  {code}\n")
                 if not r[0].endswith(("/", "*")) and "." not in r[0].rsplit("/", 1)[-1] and r[0] + "/" not in given:
                     lines.append(f"{r[0]}/  {r[1]}  {code}\n")
+            # Kit defaults, after the client's own rules (first match wins, so a client rule for the same path still applies).
+            # Crawlers ask for these by habit; without them they 404 in Cloudflare AI Crawl Control.
+            defaults = [("/favicon.ico", "/assets/favicon.svg")]
+            defaults += [(p, "/sitemap.xml") for p in ("/sitemap_index.xml", "/sitemaps.xml", "/sitemap.txt", "/sitemap-index.xml")]
+            if self.blog and self.posts:
+                defaults += [(p, f'/{self.blog["index_slug"]}/rss.xml') for p in ("/atom.xml", "/rss.xml", "/feed.xml", "/feed", "/feed/", "/rss", "/rss/")]
+            lines += [f"{src}  {dst}  301\n" for src, dst in defaults if src not in given and not os.path.exists(os.path.join(self.out, src.lstrip("/")))]
             open(os.path.join(self.out, "_redirects"), "w").write("".join(lines))
         print(f"[{self.client}] built {len(self.pages)} pages -> {os.path.relpath(self.out, ROOT)}/")
 

@@ -171,6 +171,17 @@ Google's AI Overviews and AI Mode run on the same index and ranking systems as r
 - `areas.pages[]` overrides for regional or out-of-state pages: `region` (e.g. `"NC"`), `title`, `meta`, `h1`, `crumb`, `place_type` / `place_name` (schema areaServed). `zips` is optional. `theme.colors.texture`: hero texture line color.
 - Pages built with `noindex` (thank-you, 404) are left out of `sitemap.xml`.
 
+## More layout options (added for Bright Janitorial, Nov 2026)
+
+- `theme.header_bg` + `theme.header_ink`: a colored header (e.g. the client's brand teal) with any nav text color, for when white text fails contrast. `theme.topbar_bg` sets the thin top bar's color (default `primary_deep`). `theme.logo_plate` puts a plate behind the logo (`True`: header + footer, `"footer"`: footer only), colored by `theme.logo_plate_bg` (default white). `logo.display_height` sets the header logo height in px. `integrations.google_reviews_label` renames the Google reviews button (leading ★s render in the accent color).
+- `custom_pages`: free-form pages built from sections (`cards` with icons and links, `list`, `html`), with FAQs, Service markup and an optional top-nav link (`nav_label`). Example: Bright's `/facilities-we-serve/`.
+- Service pages: optional `offer_name` (lowercase phrase for "Where we offer …" / "Questions about …" when the name doesn't read well, e.g. "medical & healthcare cleaning"), `intro_html`, `sections` [(h2, html)], `why_title` + `why`, `faq_title`, `related_title` + `related` [(slug, one-liner)], `cta_title` / `cta_text`, `photos_pairs`. `signs` items can be (bold lead-in, text) tuples.
+- `services_hub`: optional `body_html`, `faqs`, `schema_service`.
+- Galleries: `home.gallery.pairs` / `about.photos_pairs` lay before/after photos side by side.
+- `areas.footer: "short"` lists plain city names in the footer instead of repeated "Service + City, ST" anchors; `areas.footer_limit` shows the first N plus an "All N service areas" link; `areas.footer_title` renames the column.
+- `areas.pages[].zips` is optional. Lead pages show `business.address.street` when set.
+- Web3Forms `generate_lead` now waits for GTM (`eventCallback`, 2 s timeout) before redirecting to the thank-you page.
+
 ## GoHighLevel integration
 
 GHL stays the lead inbox, automation engine, chat, reviews and Social Planner. The website just feeds it. Everything lives in `integrations` in the client's `site.py`.
