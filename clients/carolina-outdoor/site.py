@@ -521,7 +521,8 @@ CONFIG = {
         ("SCM Inspection & Maintenance Certification", "NC State University, Biological & Agricultural Engineering", NCSU_SCM),
     ],
     "member_of": [("Sustain SC", SUSTAIN_SC)],
-    "social": {"facebook": "https://www.facebook.com/profile.php?id=61561802767388", "instagram": "https://www.instagram.com/carolinaoutdoorservices/"},
+    "social": {"facebook": "https://www.facebook.com/profile.php?id=61561802767388", "instagram": "https://www.instagram.com/carolinaoutdoorservices/",
+               "google": "https://maps.google.com/?cid=12341557194562310408"},   # Google Business Profile (sameAs)
   },
   "theme": {
     # Kept from the current site: slate header (#333946), green buttons, navy headings, sky blue from the logo.

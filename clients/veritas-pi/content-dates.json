@@ -1,0 +1,66 @@
+{
+ "/": {
+  "hash": "6872e7185725e62f",
+  "date": "2026-12-02"
+ },
+ "404": {
+  "hash": "edd0b3374d4b7bcc",
+  "date": "2026-12-02"
+ },
+ "about": {
+  "hash": "3fd390b9a4983521",
+  "date": "2026-12-02"
+ },
+ "about/founder": {
+  "hash": "c1a42a7516d07c0e",
+  "date": "2026-12-02"
+ },
+ "contact": {
+  "hash": "1c6795cdd210a38f",
+  "date": "2026-12-02"
+ },
+ "privacy-policy": {
+  "hash": "bb1f6eb2253297ae",
+  "date": "2026-12-02"
+ },
+ "services": {
+  "hash": "be79f6e02727a557",
+  "date": "2026-12-02"
+ },
+ "services/attorney-litigation-support": {
+  "hash": "c64dba7d7ae6d14c",
+  "date": "2026-12-02"
+ },
+ "services/background-due-diligence": {
+  "hash": "d929635a885fe87e",
+  "date": "2026-12-02"
+ },
+ "services/corporate-business-investigations": {
+  "hash": "c65244becb258c5f",
+  "date": "2026-12-02"
+ },
+ "services/critical-investigative-response": {
+  "hash": "7cbaa67b2657066f",
+  "date": "2026-12-02"
+ },
+ "services/insurance-investigations": {
+  "hash": "7b8d027f8866cf93",
+  "date": "2026-12-02"
+ },
+ "services/international-investigative-services": {
+  "hash": "cd16b46116beb9eb",
+  "date": "2026-12-02"
+ },
+ "services/polygraph-services": {
+  "hash": "bf306ba051cf9c6c",
+  "date": "2026-12-02"
+ },
+ "services/private-investigations-surveillance": {
+  "hash": "3bd4fa7e54102516",
+  "date": "2026-12-02"
+ },
+ "services/security-consulting-risk-management": {
+  "hash": "78395158e99f26d4",
+  "date": "2026-12-02"
+ }
+}

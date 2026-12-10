@@ -575,7 +575,7 @@ CONFIG = {
     "knows_about": ["Commercial grounds maintenance", "Stormwater retention pond maintenance", "Right-of-way vegetation management", "Chemical weed control", "Lawn care", "Landscaping"],
     "founder": "Billy Lander",
     "slogan": "We do what we say. When we say we'll do it.",
-    "social": {},
+    "social": {"google": "https://maps.google.com/?cid=5810761962357240453"},   # the verified GBP (matches the g.page review link). NOT cid 14121995613916123998: that is the unverified duplicate to remove
   },
   "theme": {
     # Brand colors sampled from the logo: teal #0a7376, orange #f1592a.

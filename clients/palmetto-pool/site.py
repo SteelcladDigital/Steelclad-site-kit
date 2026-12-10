@@ -226,7 +226,12 @@ SERVICES = [
             "Faded, brittle or stained vinyl",
             "Visible tears or punctures",
         ],
-        "faqs": [],
+        "faqs": [
+          ["Do you replace vinyl pool liners yourselves?", "No. Liner replacement is specialty work, so we refer it to a liner specialist we'd trust with our own pool. We assess the liner first, tell you honestly whether a patch will do, and handle the water chemistry once the new liner is in."],
+          ["Can a torn pool liner be patched?", "Often, yes. Small tears and punctures can usually be patched, even underwater, without draining the pool. Large tears, brittle or badly faded vinyl, or a liner pulling out of its track usually mean it's time to replace it."],
+          ["How can I tell if my pool liner is leaking?", "The most common sign is water dropping faster than normal evaporation. Try a bucket test: set a bucket of pool water on a step, mark the water level inside the bucket and on the pool, and compare after 24 hours. If the pool drops more than the bucket, it's likely a leak."],
+          ["Why does a new liner need careful water care?", "New vinyl is easy to fade or stain if the water is out of balance early on. Keeping chlorine and pH steady from the first day protects it, so we handle the start-up chemistry once a specialist has installed the liner."],
+        ],
     },
     {
         "slug": "pool-surface-gunite-repair",
@@ -251,7 +256,12 @@ SERVICES = [
             "Visible cracks or hollow-sounding areas",
             "Plaster that's more than 10–15 years old",
         ],
-        "faqs": [],
+        "faqs": [
+          ["Do you resurface pools?", "No. Resurfacing is specialty work, so when a surface needs it we connect you with a resurfacing specialist we trust. Before that point, we assess the surface, find what's causing the damage and adjust the water chemistry to protect the plaster or gunite you have."],
+          ["What causes rough or etched pool plaster?", "Usually the water chemistry. Water that runs low in pH or calcium slowly dissolves plaster and leaves it rough and etched, while water that runs too high leaves scale. Keeping the water balanced is the best way to slow the damage down."],
+          ["Can pool stains be removed without resurfacing?", "Sometimes. Many metal and organic stains can be lightened or removed with the right treatment once the cause is known. Stains etched into old, worn plaster usually won't come out, and that's when resurfacing starts to make sense."],
+          ["How long does pool plaster last?", "Plaster often lasts about 10 to 15 years, depending on water chemistry and how the pool is used. If yours is in that range and getting rough, stained or cracked, have it assessed before you budget for resurfacing."],
+        ],
     },
 ]
 
@@ -440,7 +450,8 @@ CONFIG = {
     "counties": ["Lexington County, SC", "Richland County, SC"],
     "founder": "Mike Brazell",
     "knows_about": ["Pool maintenance", "Pool water chemistry", "Salt chlorine generators", "Green pool recovery", "Variable-speed pool pumps"],
-    "social": {"facebook": "https://www.facebook.com/palmettopoolsolutionsllc", "instagram": "https://www.instagram.com/palmettopoolsolutions/"},
+    "social": {"facebook": "https://www.facebook.com/palmettopoolsolutionsllc", "instagram": "https://www.instagram.com/palmettopoolsolutions/",
+               "google": "https://maps.google.com/?cid=14977435067565639972"},   # Google Business Profile (sameAs), checked Dec 5, 2026
   },
   "theme": {
     # primary = the navy sampled from Mike's own logo (#1b227d), so the header and logo read as one piece.
@@ -453,6 +464,7 @@ CONFIG = {
   "favicon_svg": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1b227d"/><path d="M16 29c.5-6 .5-11-.3-16" stroke="#fff" stroke-width="2.4" fill="none"/><path d="M15.7 13c-3-3-7-3-10-1M15.7 13c-1-4-4-6-7-6M15.7 13c2-4 5-6 9-6M15.7 13c3-2 7-2 10 1" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M24 3a4.5 4.5 0 1 0 3 8 3.6 3.6 0 1 1-3-8z" fill="#fff"/></svg>',
   "og_image": "og-image.jpg",        # real photo of Mike with the company banner, 1200x630
   "integrations": {
+    "google_reviews_url": "https://maps.google.com/?cid=14977435067565639972",   # "Read more reviews on Google" button
     "form_mode": "web3forms",
     "web3forms_access_key": "e088f1a2-f364-4726-a392-3e348ce9e112",   # created with palmettopoolsolutions@gmail.com (public by design)
     "web3forms_subject": "New pool evaluation request from palmettopoolsolutions.com",

@@ -1,6 +1,6 @@
 # Steelclad Site Kit
 
-Steelclad Digital's master template for fast, SEO-first local business websites. One repo holds every client. Each client is a single config file, and the kit generates the pages, structured data, sitemap and GoHighLevel hooks.
+Steelclad Digital's master template for fast, SEO-first local business websites. One repo holds every client. Each client is a single config file, and the kit generates the pages, structured data, sitemap, AI-crawler-aware robots.txt and form/analytics wiring.
 
 ## Quick start
 
@@ -133,6 +133,30 @@ What each submission carries: name, phone, email, every form field, which form i
 
 Launch check in this mode: the demo form and a missing `gtm_id` are blockers; the GHL tracking script is not required.
 
+## SEO and AEO standard (Dec 2026)
+
+Google's AI Overviews and AI Mode run on the same index and ranking systems as regular search, so a fast, well-structured, indexable site is still the base for AEO (answer engine optimization). On top of that, the kit and the site skills build every site to be easy for ChatGPT, Claude, Perplexity and Google's AI features to read, trust and cite.
+
+**What the kit does automatically**
+- **robots.txt:** everyone may crawl, and the AI search and user-fetch agents (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, DuckAssistBot, MistralAI-User) are named and allowed, so AI answers can cite and link the site. Training crawlers (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, Meta-ExternalAgent, CCBot) are allowed too, unless `"ai_crawlers": {"training": False}`. Blocking training never affects Google Search or AI Overviews. A Cloudflare `Content-Signal` line states the same.
+- **Robots meta:** live pages allow full snippets (`max-snippet:-1`). A page must be eligible for a snippet to be used in Google's AI features.
+- **Honest modified dates:** `clients/<client>/content-dates.json` stores a hash of each page's content and the date it last changed. `dateModified`, the sitemap's `lastmod` and the guide page's visible "Updated" line use that date. Before Dec 2026 every page claimed it changed on every build, which search engines learn to ignore. Local builds update the file; **commit it with the change** (the hooks remind you). Cloudflare only reads it.
+- **Structured data:** one `@graph` per page with the business (`@id` …/#business, sameAs, areaServed, hours, geo, credentials), WebPage (with `inLanguage`), BreadcrumbList, Service, FAQPage, Article / BlogPosting with a named Person author when set.
+- **Launch check (`--check`) AEO items** (warnings only, so they never stop a live build): no Google Business Profile link in sameAs, empty social profiles, blog author not a real person, service pages without FAQs, FAQ answers over 90 words, and a reminder to check Cloudflare's AI crawler settings.
+
+**Config for AEO**
+- `business.social["google"]`: the Google Business Profile's Maps share link or `?cid=` URL. Goes into sameAs (no footer icon), tying the site to the profile entity.
+- `business.no_gbp: True`: the business has no Google Business Profile by choice; silences that reminder.
+- `blog.default_author` / a post's `author`: the owner's real name. `resource.author`: same, for the guide page.
+- `"ai_crawlers": {"training": False}`: opt out of AI training only (search and answers stay allowed).
+
+**Deliberately not used**
+- `llms.txt`: Google says it isn't used for Search or AI Overviews, and 2026 studies found almost no AI tool requests it. Revisit if an answer engine adopts it.
+- `aggregateRating` / review schema for the business's own reviews: Google ignores self-serving LocalBusiness review markup, and fabricated or copied ratings are a policy risk.
+- FAQ rich results ended in Google in May 2026. FAQPage markup stays because it's harmless and other engines read it, but FAQs earn their place by answering real questions, not for a SERP feature.
+
+**Content rules (in the skills)**: answer-first copy (a direct 1–2 sentence answer under each question-style heading), real customer questions, specific facts AI can quote (prices or ranges, service area, hours, response times, licenses), one canonical NAP that matches the Google Business Profile exactly, named people and real credentials, and unique local detail on every city page.
+
 ## More config options
 
 - `contact.slug`: the primary lead page every CTA button points to (default `contact`). Example: `"strategy-call"`.
@@ -216,7 +240,8 @@ Each client is its own Cloudflare Pages project, and every project builds from t
    - Production branch: `main`
 4. Click **Save and Deploy**, then review the `*.pages.dev` link with the client.
 5. When the client approves, go to **Custom domains → Set up a custom domain** and follow the DNS steps. SSL is automatic.
-6. Submit `https://domain/sitemap.xml` in Google Search Console.
+6. Submit `https://domain/sitemap.xml` in Google Search Console and in Bing Webmaster Tools (import from Search Console; Bing feeds ChatGPT search and Copilot).
+7. In the domain's Cloudflare dashboard: turn on **Caching → Configuration → Crawler Hints** (pings Bing and Yandex through IndexNow when pages change) and check **AI Crawl Control** so AI search crawlers aren't blocked at the edge.
 
 How it behaves:
 - Every push to `main` rebuilds all client sites, which is harmless because each one only changes if its files did.
@@ -231,8 +256,10 @@ How it behaves:
 2. Client approved the preview, including every fact: services, plans and prices, hours, areas, certifications.
 3. Cloudflare Pages project created and reviewed on `<project>.pages.dev`.
 4. Custom domain added. Set `"launched": True` and push.
-5. Live test: submit the form, confirm the GHL contact and owner notification arrive, and check the chat widget.
-6. Search Console: verify the site and submit `sitemap.xml`. Then update the GBP website link and the Social Planner RSS feed.
+5. Live test: submit the form and confirm the lead email (Web3Forms) or GHL contact arrives, and that `generate_lead` shows in GA4 Realtime.
+6. Search Console and Bing Webmaster Tools: verify the site and submit `sitemap.xml`. Request indexing for the home page and money pages.
+7. Cloudflare: Crawler Hints on; AI Crawl Control allows AI search crawlers; "Block AI bots" off unless the client asked for it.
+8. Update the Google Business Profile website link (and every directory listing) so the site, the profile and the listings show the same name, address and phone.
 
 ## Claude Code hooks (`.claude/`)
 
@@ -246,7 +273,7 @@ When Claude Code works in this repo, `.claude/settings.json` runs these checks a
 | `stop_gate.py` | When Claude tries to finish | Won't accept "done" while a touched site fails. Gives up after 3 tries and tells you what's left. |
 
 **Hard issues** (block live sites): build failure, GHL code left in a Web3Forms site, GTM missing from pages (or no `no_analytics` opt-out), placeholder text visitors can see.
-**Standards** (reported, not blocking): footer not compact, missing title / meta description / single H1, no committed `og-image.jpg`.
+**Standards** (reported, not blocking): footer not compact, missing title / meta description / single H1, no committed `og-image.jpg`, robots.txt without the sitemap or AI crawler rules, uncommitted `content-dates.json`.
 
 Approve a blocked edit (lasts 4 hours):
 

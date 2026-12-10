@@ -504,7 +504,8 @@ CONFIG = {
     "price_range": "$497–$797/mo",
     "knows_about": ["Local SEO", "Google Business Profile optimization", "Small business website design", "Local business marketing",
                     "Citation building", "Online review management", "Social media management", "Facebook advertising"],
-    "social": {"facebook": "https://www.facebook.com/steelcladdigital/", "instagram": "https://www.instagram.com/steelcladdigital/"},
+    "social": {"facebook": "https://www.facebook.com/steelcladdigital/", "instagram": "https://www.instagram.com/steelcladdigital/",
+               "google": "https://maps.google.com/?cid=8872807716402937547"},   # Google Business Profile "Steelclad Digital Marketing" (sameAs), checked Dec 5, 2026
   },
   "theme": {
     # Steel & cobalt (Nov 27, 2026): pulled from the logo (navy #09192d, shield blue ~#0060a0, brushed steel).
