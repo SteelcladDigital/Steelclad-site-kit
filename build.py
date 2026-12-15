@@ -149,6 +149,11 @@ class Site:
         self.rh = f'tel:{self.b["tel"]}' if self.has_phone else f'mailto:{self.b.get("email", "")}'
         self.rt = self.b["phone"] if self.has_phone else self.b.get("email", "")
         self.reach_verb = self.L.get("reach_verb", "Call or text" if self.has_phone else "Email")
+        # business.reach = {"href", "text"}: for a business with no public phone or email (e.g. reached by Facebook message),
+        # used wherever the phone/email link would go. Ignored when a phone or email is set.
+        if not self.has_phone and not self.b.get("email") and self.b.get("reach"):
+            self.rh, self.rt = self.b["reach"]["href"], self.b["reach"]["text"]
+            self.reach_verb = self.L.get("reach_verb", "Message")
         self.sx = self.c.get("layout") == "sections"   # layout "sections": pages built from CONFIG["pages"] (see sx_page)
         # sections layout variants: theme.sections_css picks the stylesheet in core/; sx_options turns on markup extras
         self.sx_css = self.c["theme"].get("sections_css", "sections.css")
@@ -312,8 +317,10 @@ class Site:
         if self.blog: items.append(f'<li><a class="nl" href="{self.href(cur,self.blog["index_slug"])}"{ca(self.blog["index_slug"])}>{esc(self.blog["nav_label"])}</a></li>')
         items.append(f'<li><a class="nl" href="{self.href(cur,"about")}"{ca("about")}>About</a></li>')
         promise = f'<span class="promise"><span class="dot"></span><span>{esc(L["topbar_promise"])}</span></span>' if L.get("topbar_promise") else "<span></span>"
+        cb = self.c.get("concept_banner")   # concept_banner: prospect mockups only. A slim notice above the top bar, shown at every screen size
+        concept = f'<div class="concept-banner" role="note">{esc(cb)}</div>' if cb else ""
         return f'''<a class="skip" href="#main">Skip to content</a>
-<div class="topbar"><div class="wrap">{promise}<span><span class="hide-sm">{esc(b["hours_text"])} · </span><a href="{self.rh}">{esc(L["phone_prefix"])} {esc(self.rt)}</a></span></div></div>
+{concept}<div class="topbar"><div class="wrap">{promise}<span><span class="hide-sm">{esc(b["hours_text"])} · </span><a href="{self.rh}">{esc(L["phone_prefix"])} {esc(self.rt)}</a></span></div></div>
 <header class="site-header"><div class="wrap">
 <a class="logo" href="{self.href(cur,"")}" aria-label="{esc(b["name"])} home">{self.logo(cur)}</a>
 <nav class="nav" id="nav" aria-label="Main"><ul>{"".join(items)}</ul></nav>
@@ -480,7 +487,7 @@ class Site:
         return s["slug"] if self.c["services_hub"].get("flat_urls") else f'{self.c["services_hub"]["slug"]}/{s["slug"]}'
     def service_cards(self, cur, exclude=None, limit=None):
         svcs = [s for s in self.c["services"] if s["slug"] != exclude][:limit]
-        return '<div class="grid-3">' + "".join(
+        return f'<div class="{"grid-4" if len(svcs) == 4 else "grid-3"}">' + "".join(
             f'<a class="card" href="{self.href(cur,self.svc_path(s))}"><span class="ic">{icon(s["icon"])}</span><h3>{esc(s["name"])}</h3><p>{esc(s["short"])}</p><span class="more">Learn more →</span></a>'
             for s in svcs) + "</div>"
 

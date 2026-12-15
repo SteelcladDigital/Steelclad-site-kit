@@ -469,3 +469,6 @@ a.chip{text-decoration:none;color:var(--c-secondary-deep)}a.chip:hover{backgroun
 .prose .photo-grid.pairs{grid-template-columns:repeat(2,1fr)}
 .logo-plate-footer .site-footer .logo img{height:64px}
 @media (max-width:560px){.logo img{height:var(--logo-h-m,var(--logo-h,58px))}.hdr-ink .hero.layout-centered .eyebrow::before{display:none}}
+
+/* concept_banner (prospect mockups): always visible, never sticky */
+.concept-banner{background:#fff4d6;color:#4a3500;font-size:.82rem;line-height:1.35;text-align:center;padding:7px 14px;border-bottom:1px solid #ecd9a3}
