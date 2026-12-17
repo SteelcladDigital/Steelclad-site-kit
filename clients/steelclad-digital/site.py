@@ -43,12 +43,13 @@ PLANS = [
     },
 ]
 
-ADDONS = [
-    ("Social Media Management", "+$197/mo", "Two posts a week on Facebook and Instagram, on brand and scheduled ahead."),
-    ("Social Media Ad Management", "+$197/mo", "Facebook and Instagram campaigns built, targeted by location and managed. Ad spend is paid directly to Meta."),
-    ("Reputation Management", "+$197/mo", "Review requests after every sale, visit or job, monitoring and professional responses."),
-    ("Premium Content Package", "$147/mo", "Extra local content on top of the monthly blog post that comes with every plan."),
-    ("PPC & Local Services Ads Audit", "$197 one-time", "A straight look at your Google Ads or LSA account: what's wasting money and what to fix."),
+# Custom work (Dec 17, 2026): a la carte prices removed from the site; these are quoted per client.
+CUSTOM_WORK = [
+    ("Social Media Management", "", "Two posts a week on Facebook and Instagram, on brand and scheduled ahead. Add it to Foundation."),
+    ("Social Media Ad Management", "", "Facebook and Instagram campaigns built, targeted by location and managed. Ad spend is paid directly to Meta."),
+    ("Reputation Management", "", "Review requests after every sale, visit or job, monitoring and professional responses. Add it to Foundation."),
+    ("Extra Local Content", "", "More local content on top of the monthly blog post that comes with every plan."),
+    ("Google Ads & Local Services Ads Audit", "", "A one-time, straight look at your Google Ads or LSA account: what's wasting money and what to fix."),
 ]
 
 # ---------------------------------------------------------------- SERVICES (slugs match the live site)
@@ -80,7 +81,7 @@ SERVICES = [
             "You can't remember the last time anything on it changed",
         ],
         "faqs": [
-            ("How much does a small business website cost?", "Website build or management is included in the Foundation plan at $497/mo, with a one-time setup fee that covers building or rebuilding the site. See the pricing page for everything that's included."),
+            ("How much does a small business website cost?", "Website build or management is included in the Foundation plan, starting at $497/mo, with a one-time setup fee that covers building or rebuilding the site. See the pricing page for everything that's included."),
             ("Can you work with my current website?", "Yes. Foundation includes either a professional new website or management of your current one. If your current site can't be made fast and mobile-friendly, we'll tell you."),
             ("Who owns the website?", "You do. Your website and all its content, plus your domain if we purchased it for you, belong to your business."),
         ],
@@ -170,7 +171,7 @@ SERVICES = [
             "Chasing trends that don't bring in customers",
         ],
         "faqs": [
-            ("Is social media included in a plan?", "It's included in Growth ($797/mo), or you can add it to Foundation for +$197/mo."),
+            ("Is social media included in a plan?", "It's included in Growth (starting at $797/mo). On Foundation, we can add it for you with a custom quote."),
             ("Do I have to send you photos?", "Real photos of your work, products or space make the best posts, so send them when you have them. You don't have to film, design or write anything."),
         ],
     },
@@ -198,7 +199,7 @@ SERVICES = [
             "You keep meaning to ask customers, and it doesn't happen",
         ],
         "faqs": [
-            ("Is review management in a plan?", "It's included in Growth ($797/mo), or available as Reputation Management for +$197/mo on Foundation."),
+            ("Is review management in a plan?", "It's included in Growth (starting at $797/mo). On Foundation, we can add Reputation Management with a custom quote."),
             ("Do you write fake reviews or filter out unhappy customers?", "No. Fake reviews and review gating break Google's rules and can get a profile penalized. We ask every customer and respond to every review."),
         ],
     },
@@ -228,8 +229,8 @@ SERVICES = [
             "Fix those first and every ad dollar works harder",
         ],
         "faqs": [
-            ("Is ad spend included in the fee?", "No. You pay Meta directly for the ads themselves, and you own the ad account. Ad management is +$197/mo for setup, management and optimization."),
-            ("Do you run Google Ads or Local Services Ads?", "We offer a one-time PPC & Local Services Ads audit ($197) that shows what's wasting money in your current account and what to fix."),
+            ("Is ad spend included in the fee?", "No. You pay Meta directly for the ads themselves, and you own the ad account. Our ad management fee covers setup, management and optimization, and we quote it based on your campaigns."),
+            ("Do you run Google Ads or Local Services Ads?", "We offer a one-time Google Ads and Local Services Ads audit that shows what's wasting money in your current account and what to fix. Book a call and we'll quote it."),
         ],
     },
 ]
@@ -300,8 +301,8 @@ AREAS = [
 
 # ---------------------------------------------------------------- INDUSTRIES (Nov 27, 2026: repositioned from home services only to all local businesses)
 # Industry pages target "<industry> marketing Lexington SC". No client names or results here until each client approves a case study.
-PLAN_HTML_FOUNDATION = ("<h2>Which plan fits</h2><p>Most {who} start with <strong>Foundation</strong> ($497/mo): website, Google Business Profile, "
-                        "citations and monthly local content. If reviews only trickle in or nobody is posting for you, <strong>Growth</strong> ($797/mo) "
+PLAN_HTML_FOUNDATION = ("<h2>Which plan fits</h2><p>Most {who} start with <strong>Foundation</strong> (from $497/mo): website, Google Business Profile, "
+                        "citations and monthly local content. If reviews only trickle in or nobody is posting for you, <strong>Growth</strong> (from $797/mo) "
                         "adds review requests and two social posts a week. <a href=\"/pricing/\">See full pricing →</a></p>")
 INDUSTRIES = [
     {
@@ -385,8 +386,8 @@ INDUSTRIES = [
             ("A fast, simple website", "Menu or products, hours, directions and how to order, book or visit, readable on a phone in seconds."),
         ],
         "services": ["google-business-profile", "social-media", "review-management", "website-design"],
-        "plan_html": ("<h2>Which plan fits</h2><p>Most restaurants, shops and hospitality businesses do best on <strong>Growth</strong> ($797/mo), because "
-                      "social media and steady reviews matter as much as search for them. If you already post regularly, <strong>Foundation</strong> ($497/mo) "
+        "plan_html": ("<h2>Which plan fits</h2><p>Most restaurants, shops and hospitality businesses do best on <strong>Growth</strong> (from $797/mo), because "
+                      "social media and steady reviews matter as much as search for them. If you already post regularly, <strong>Foundation</strong> (from $497/mo) "
                       "covers your website, Google profile, listings and local content. <a href=\"/pricing/\">See full pricing →</a></p>"),
         "faqs": [
             ("Do I need a website if I have a Facebook page?", "Yes. Facebook is rented space with its own rules, and many people search Google first. A simple, fast website with your menu or products, hours and location gives Google something to rank and gives customers a trustworthy place to land."),
@@ -468,7 +469,7 @@ CHECKLIST = [
 ]
 
 GENERAL_FAQS = [
-    ("How much does digital marketing cost for a small business?", "Our plans are published: Foundation is $497/mo and Growth is $797/mo, month-to-month, plus a one-time setup fee that covers building your foundation. Add-ons like ad management start at $147/mo. Everything is on the pricing page."),
+    ("How much does digital marketing cost for a small business?", "Our starting prices are published: Foundation starts at $497/mo and Growth starts at $797/mo, month-to-month, plus a one-time setup fee that covers building your foundation. Anything beyond the plans, like ad management, is quoted to fit your business. See the pricing page for details."),
     ("Do you require a long-term contract?", "No. Every agreement is month-to-month. You can cancel any time with written notice, effective at the end of your billing cycle, with no cancellation fee."),
     ("Who will I actually work with?", "The owner. Steelclad is owner-operated, so the person you talk to on the strategy call is the person building and running your marketing. No junior account managers."),
     ("Do I own my website and accounts?", "Yes. Your website and content, your domain, your Google Business Profile, your social accounts, your lead data and any ad accounts created in your name all belong to you."),
@@ -480,7 +481,7 @@ GENERAL_FAQS = [
 PRICING_FAQS = [
     ("Why is there a setup fee?", "It covers the work before launch: building or rebuilding your website, setting up lead capture forms, lead alerts and tracking, optimizing your Google Business Profile and connecting hosting and maintenance. It's a one-time cost, not a contract or a deposit."),
     ("What if I want to leave?", "Service is month-to-month. Send written notice and service ends at the close of your billing cycle, with no cancellation fee. You keep your content, data, domain and accounts."),
-    ("Why only two plans?", "Bronze-silver-gold packages make you pay for things you don't need. Foundation is the starting point; Growth adds social and reviews; add-ons cover anything else, and you can add or remove them with 30 days' notice."),
+    ("Why only two plans?", "Bronze-silver-gold packages make you pay for things you don't need. Foundation is the starting point and Growth adds social and reviews. Anything else you need, we quote to fit your business instead of selling you a package."),
     ("Is ad spend included?", "No. If you run ads, you pay the platform (Meta) directly and own the ad account. Our fee covers setup, management and optimization only."),
     ("Do you guarantee results?", "No one can honestly guarantee a ranking, lead count or revenue number. We commit to transparent communication, consistent execution and honest reporting."),
 ]
@@ -501,7 +502,7 @@ CONFIG = {
     "hours": [(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "08:00", "18:00")],
     "hours_text": "Mon–Fri 8:00 AM – 6:00 PM",
     "counties": ["Lexington County, SC", "Richland County, SC"],
-    "price_range": "$497–$797/mo",
+    "price_range": "From $497/mo",
     "knows_about": ["Local SEO", "Google Business Profile optimization", "Small business website design", "Local business marketing",
                     "Citation building", "Online review management", "Social media management", "Facebook advertising"],
     "social": {"facebook": "https://www.facebook.com/steelcladdigital/", "instagram": "https://www.instagram.com/steelcladdigital/"},
@@ -575,30 +576,31 @@ CONFIG = {
   "tiers": {
     "enabled": True, "slug": "pricing", "nav_label": "Pricing",
     "title": "Digital Marketing Pricing, Lexington SC",
-    "meta": "Published, no-contract pricing for local business marketing in Lexington, SC: Foundation $497/mo, Growth $797/mo, plus add-ons. No long-term contracts.",
+    "meta": "Local business marketing in Lexington, SC with published starting prices: Foundation from $497/mo, Growth from $797/mo. Custom quotes. No contracts.",
     "h1": "Digital Marketing Pricing for Local Businesses in Lexington, SC",
-    "lead": "Two plans, published prices, month-to-month. Start with the foundation that gets you found, then add only what you need.",
-    "home_title": "Simple plans. Published prices.",
-    "home_lead": "Most agencies make you get on a call to find out what they cost. Here's ours: month-to-month, plus a one-time setup fee.",
-    "price_label": "", "price_note": "month-to-month · plus one-time setup fee",
+    "lead": "Two plans with published starting prices, month-to-month. Start with the foundation that gets you found. Need something specific? We quote custom projects.",
+    "home_title": "Simple plans. Published starting prices.",
+    "home_lead": "Most agencies make you get on a call to find out what they cost. Here's where ours start: month-to-month, plus a one-time setup fee.",
+    "price_label": "", "price_prefix": "Starting at", "price_note": "month-to-month · plus one-time setup fee",
     "card_cta": "Talk about {name}",
     "items": PLANS,
-    "addons": {"eyebrow": "Add-ons", "title": "Only pay for what you need", "lead": "Add any of these to either plan.", "items": ADDONS,
-               "note": "Add or remove any add-on with 30 days' notice. No contract lock-in on software or ad management."},
+    "addons": {"eyebrow": "Custom projects", "title": "Need something specific? We quote custom projects.",
+               "lead": "Not every business fits a plan. Here's some of the one-off and add-on work we do. Tell us what you need and we'll quote it to fit your business.", "items": CUSTOM_WORK,
+               "note": "Custom work is month-to-month too. No contract lock-in on software or ad management.", "cta": "Book a free call for a custom quote"},
     "compare_lead": "Both plans are month-to-month, and you own everything we build.",
     "compare": [
         ("Professional website or management of your current site", 1, 1), ("Hosting, security & maintenance", 1, 1),
         ("Google Business Profile management (52 posts/yr)", 1, 1), ("Monthly local SEO blog post (600–800 words)", 1, 1),
         ("Local citations & directory listings", 1, 1), ("Lead capture forms & instant lead alerts", 1, 1), ("Lead source tracking (which page, search or ad)", 1, 1),
         ("Monthly plain-English performance report", 1, 1),
-        ("Social media: 2 posts/week on Facebook & Instagram", "+$197/mo", 1),
-        ("Review generation & reputation monitoring", "+$197/mo", 1),
+        ("Social media: 2 posts/week on Facebook & Instagram", "Custom quote", 1),
+        ("Review generation & reputation monitoring", "Custom quote", 1),
         ("Direct access to the owner", 1, 1), ("Month-to-month, no long-term contract", 1, 1)],
     "quiz": {"eyebrow": "Plan finder", "title": "Foundation or Growth? Two quick questions.",
              "questions": [{"q": "Who's posting on your Facebook and Instagram right now?", "options": [("Nobody, or it's hit and miss", "growth"), ("We post regularly ourselves", "foundation")]},
                            {"q": "How do you get Google reviews today?", "options": [("We rarely ask, so they trickle in", "growth"), ("We already ask every customer", "foundation")]}]},
     "pricing_explainer": {"title": "How our pricing works",
-        "body_html": "<p>Most marketing agencies hide their prices behind a sales call. We publish ours, because you should know what something costs before you spend 30 minutes on the phone.</p><p><strong>Foundation</strong> is the starting point for every client. <strong>Growth</strong> adds social media and review generation. Anything else is an add-on you can turn on or off with 30 days' notice. There's a <strong>one-time setup fee</strong> for the work before launch, and after that it's one monthly price, month-to-month.</p>",
+        "body_html": "<p>Most marketing agencies hide their prices behind a sales call. We publish our starting prices, because you should know the ballpark before you spend 30 minutes on the phone.</p><p><strong>Foundation</strong> is the starting point for every client. <strong>Growth</strong> adds social media and review generation. Anything beyond the plans is quoted to fit your business. There's a <strong>one-time setup fee</strong> for the work before launch, and after that it's one monthly price, month-to-month.</p>",
         "factors_title": "What the one-time setup fee covers",
         "factors": ["Building or rebuilding your website", "Setting up lead capture forms and lead alerts", "Setting up lead and traffic tracking",
                     "Optimizing your Google Business Profile", "Connecting hosting, security and maintenance"]},
@@ -626,8 +628,8 @@ CONFIG = {
     "page_meta": "Websites, local SEO and Google Business Profile management for {city}, {region} local businesses. Plans from $497/mo, no contracts.",
     "page_h1": "Digital Marketing for Local Businesses in {city}, {region}",
     "local_title": "Getting found in {city}: what's different here", "aside_title": "Marketing for {city} businesses",
-    "tiers_blurb_html": "Most clients start with <strong>Foundation</strong> ($497/mo): website, Google Business Profile, citations and monthly local content. <strong>Growth</strong> ($797/mo) adds social media and review generation.",
-    "shared_faqs": [("How much does marketing cost for a {city} business?", "Our plans are published: Foundation is $497/mo and Growth is $797/mo, month-to-month, plus a one-time setup fee. Add-ons are listed on the pricing page.")],
+    "tiers_blurb_html": "Most clients start with <strong>Foundation</strong> (from $497/mo): website, Google Business Profile, citations and monthly local content. <strong>Growth</strong> (from $797/mo) adds social media and review generation.",
+    "shared_faqs": [("How much does marketing cost for a {city} business?", "Our plans are published: Foundation starts at $497/mo and Growth starts at $797/mo, month-to-month, plus a one-time setup fee. Custom projects are quoted. See the pricing page for details.")],
     "services_listed": 6,
     "pages": AREAS,
   },
@@ -641,7 +643,7 @@ CONFIG = {
     "home_lead": "What gets you found on Google works the same for a bakery and a roofer. What changes is the strategy, and we build that around your customers.",
     "hub_body_html": "<h2>Why we're not a one-industry agency</h2><p>Every local business gets found the same basic way: a fast website that answers the right questions, a complete and active Google Business Profile, consistent listings across the web and a steady flow of honest reviews. Working across industries means we see what's working right now in more places, and every client benefits.</p><p>What we don't do is copy and paste. A coffee shop lives on photos, hours and Instagram. An inspector lives on trust and reviews. A janitorial company lives on quote requests from facility managers. Your plan is built around how <em>your</em> customers search and decide.</p><h2>Don't see your industry?</h2><p>If customers search for what you do and where you do it, we can probably help. <a href=\"/strategy-call/\">Book a free strategy call</a> and we'll tell you honestly whether we're a fit.</p>",
     "hub_faqs": [("Do you work with businesses outside these four groups?", "Often, yes. Health and wellness, beauty, fitness, auto and pet businesses all get found the same way. Book a free call and we'll tell you honestly whether we're the right fit."),
-                 ("Is pricing different by industry?", "No. Every business gets the same published plans: Foundation at $497/mo and Growth at $797/mo, month-to-month, plus a one-time setup fee. What changes is where we focus the work.")],
+                 ("Is pricing different by industry?", "No. Every business starts from the same published plans: Foundation from $497/mo and Growth from $797/mo, month-to-month, plus a one-time setup fee. What changes is where we focus the work.")],
     "service_who_title": "Who we do this for", "service_who_text": "We do this for local businesses of every kind, including",
     "card_more": "See how we help", "aside_others": "Other industries", "post_label": "Written for",
     "pages": INDUSTRIES,

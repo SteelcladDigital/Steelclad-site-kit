@@ -260,6 +260,7 @@ class Site:
             o.update({"price": t["price_amount"], "priceCurrency": t.get("currency", "USD"),
                       "priceSpecification": {"@type": "UnitPriceSpecification", "price": t["price_amount"], "priceCurrency": t.get("currency", "USD"),
                                              "unitText": t.get("price_unit", "MONTH"), "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}})
+            if self.tiers.get("price_prefix"): o["priceSpecification"]["minPrice"] = t["price_amount"]   # "Starting at" prices: price is the floor
         return o
     def crumbs_schema(self, trail):
         return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": self.canon(p)} for i, (n, p) in enumerate(trail)]}
@@ -428,7 +429,7 @@ class Site:
             items = "".join(f'<li class="plus">{esc(i)}</li>' if i.endswith(":") else f"<li>{esc(i)}</li>" for i in p["items"])
             price = p.get("price") or T["price_label"]
             out.append(f'''<article class="plan{' featured' if p.get('featured') else ''}" id="plan-{p["slug"]}"><span class="badge">{esc(p["tag"])}</span>
-<h3>{esc(p["name"])}</h3><p class="for">{esc(p["for"])}</p><div class="price{' num' if re.match(r"^[$€£\d]", price or "") else ''}">{esc(price)}<small>{esc(p.get("price_note") or T["price_note"])}</small></div>
+<h3>{esc(p["name"])}</h3><p class="for">{esc(p["for"])}</p><div class="price{' num' if re.match(r"^[$€£\d]", price or "") else ''}">{'<span class="from">' + esc(T["price_prefix"]) + '</span>' if T.get("price_prefix") and p.get("price") else ''}{esc(price)}<small>{esc(p.get("price_note") or T["price_note"])}</small></div>
 <ul>{items}</ul><a class="btn {'btn-gold' if p.get('featured') else 'btn-outline'}" href="{self.href(cur,self.cta)}#plan-{p["slug"]}">{esc(T["card_cta"].format(name=p["name"]))}</a></article>''')
         return f'<div class="plans{" n2" if len(out) == 2 else ""}">{"".join(out)}</div>'
 
@@ -623,8 +624,9 @@ class Site:
         compare = f'<section class="bg-sand"><div class="wrap"><div class="section-head"><span class="eyebrow">Side by side</span><h2>Compare what\'s included</h2><p class="lead">{esc(T["compare_lead"])}</p></div>{self.compare_table()}</div></section>' if T.get("compare") else ""
         ad = T.get("addons")
         addons = (f'<section style="padding-top:0"><div class="wrap"><div class="section-head"><span class="eyebrow">{esc(ad.get("eyebrow","Add-ons"))}</span><h2>{esc(ad["title"])}</h2><p class="lead">{esc(ad.get("lead",""))}</p></div><div class="addons">'
-                  + "".join(f'<div class="addon"><div><h3>{esc(n)}</h3><p>{esc(d)}</p></div><b>{esc(p)}</b></div>' for n, p, d in ad["items"])
-                  + "</div>" + (f'<p class="form-note" style="margin-top:18px">{esc(ad["note"])}</p>' if ad.get("note") else "") + "</div></section>") if ad else ""
+                  + "".join(f'<div class="addon"><div><h3>{esc(n)}</h3><p>{esc(d)}</p></div>{"<b>" + esc(p) + "</b>" if p else ""}</div>' for n, p, d in ad["items"])
+                  + "</div>" + (f'<p class="form-note" style="margin-top:18px">{esc(ad["note"])}</p>' if ad.get("note") else "")
+                  + (f'<div class="btn-row" style="margin-top:22px"><a class="btn btn-navy" href="{self.href(cur,self.cta)}">{esc(ad["cta"])}</a></div>' if ad.get("cta") else "") + "</div></section>") if ad else ""
         body = self.page_hero(cur, trail, T["h1"], esc(T["lead"])) + f'<section><div class="wrap"><div class="section-head center"><h2>{esc(T["home_title"])}</h2></div>{self.tier_cards(cur)}</div></section>{addons}{compare}{quiz}{pricing}' + \
             f'<section><div class="wrap"><div class="section-head center"><span class="eyebrow">FAQ</span><h2>{esc(T["nav_label"])} questions</h2></div>{self.faq_block(T["faqs"])}</div></section>{self.cta_band(cur)}'
         self.pages[cur] = self.page(cur, T["title"], T["meta"], body, [self.faq_schema(T["faqs"]), self.service_schema(T["nav_label"], T["meta"], cur)], trail)
