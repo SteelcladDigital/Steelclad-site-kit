@@ -694,5 +694,9 @@ CONFIG = {
                 ("/blog/author/*", "/blog/"), ("/blog/tag/*", "/blog/"), ("/areas-we-serve", "/service-areas/"),
                 # old GHL short link for a blog post (was a GHL URL Redirect)
                 ("/b/what-is-sustainable-stormwater-management", "/post/what-is-sustainable-stormwater-management/"),
-                ("/b/*", "/blog/")],
+                ("/b/*", "/blog/"),
+                # old GHL blog URL shapes still crawled (Cloudflare AI Crawl Control 4xx, Dec 10): /blog/b/<slug>, /blog/c/<cat>, and post URLs nested under a category or year
+                ("/blog/b/:slug", "/post/:slug/"), ("/blog/c/:cat/b/:slug", "/post/:slug/"), ("/blog/category/:cat/b/:slug", "/post/:slug/"),
+                ("/blog/:x/b/:slug", "/post/:slug/"), ("/blog/c/:cat", "/blog/category/:cat/"), ("/blog/b", "/blog/"), ("/blog/c", "/blog/"),
+                ("/blog11111", "/blog/")],
 }
