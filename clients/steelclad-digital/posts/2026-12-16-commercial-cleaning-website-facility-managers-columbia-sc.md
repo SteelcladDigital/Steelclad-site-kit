@@ -98,6 +98,6 @@ A handful of recent reviews from offices, churches or medical practices does mor
 
 For a commercial cleaning company, your website is a salesperson that gets forwarded to people you'll never meet. It needs to answer the questions a careful buyer has, prove you're the low-risk choice and make it easy to ask for a walkthrough.
 
-That's the foundation we build for [janitorial and commercial service companies](/commercial-services-marketing/): a website with pages by facility type, a [Google Business Profile](/services/google-business-profile/) set up with the right commercial categories, and steady [review requests](/services/review-management/) at the right moments. Our Foundation plan is $497/mo, month-to-month, with every price on our [pricing page](/pricing/).
+That's the foundation we build for [janitorial and commercial service companies](/commercial-services-marketing/): a website with pages by facility type, a [Google Business Profile](/services/google-business-profile/) set up with the right commercial categories, and steady [review requests](/services/review-management/) at the right moments. Our Foundation plan starts at $497/mo, month-to-month, with starting prices on our [pricing page](/pricing/).
 
 *Steelclad Digital helps commercial cleaning and B2B service companies in Columbia, Lexington and across the Midlands get found and chosen, with published pricing and no long-term contracts.* **[Book a free 30-minute strategy call](/strategy-call/)** and we'll look at your site the way a facility manager would.
