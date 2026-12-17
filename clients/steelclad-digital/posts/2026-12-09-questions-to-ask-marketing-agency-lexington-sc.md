@@ -112,7 +112,7 @@ Print this or keep it on your phone:
 
 We'd rather you ask. Here's how we answer them:
 
-- **Price:** Our prices are on the [pricing page](/pricing/). Foundation is $497 a month and Growth is $797 a month, each with a one-time setup fee.
+- **Price:** Our starting prices are on the [pricing page](/pricing/). Foundation starts at $497 a month and Growth starts at $797 a month, each with a one-time setup fee. Anything beyond the plans is quoted to fit your business.
 - **Contract:** Month-to-month. No exit or cancellation fee of any kind.
 - **Ownership:** You own everything: your site, your domain and your accounts. Every client gets their own Analytics and Tag Manager accounts.
 - **Who you work with:** Steelclad is owner-operated. You work directly with the owner. [More about how we work](/about/).

@@ -51,7 +51,7 @@ You'll see a huge range, and the price on its own doesn't tell you much. What ma
 - **One-time builds from a freelancer or design shop.** Can be great. Ask what happens after launch: who updates it, who hosts it, who fixes it when something breaks.
 - **A monthly plan that includes the website.** One predictable price that covers the build, hosting, updates and ongoing work to get you found.
 
-At Steelclad, [website design](/services/website-design/) is part of our Foundation plan at **$497/mo**, month-to-month, plus a one-time setup fee. That includes the website (or management of your current one), hosting and security, Google Business Profile management, a monthly local blog post, citation cleanup and a plain-English monthly report. Every price is on our [pricing page](/pricing/), because you shouldn't have to sit through a sales call to find out what something costs.
+At Steelclad, [website design](/services/website-design/) is part of our Foundation plan, starting at **$497/mo**, month-to-month, plus a one-time setup fee. That includes the website (or management of your current one), hosting and security, Google Business Profile management, a monthly local blog post, citation cleanup and a plain-English monthly report. Every price is on our [pricing page](/pricing/), because you shouldn't have to sit through a sales call to find out what something costs.
 
 ## 7 Questions to Ask Any Web Designer in Lexington
 
