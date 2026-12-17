@@ -129,6 +129,7 @@ section{padding:84px 0}
 .plan h3{font-size:1.8rem;margin-bottom:.25em}
 .plan .for{color:var(--c-muted);font-size:.96rem;min-height:4.8em}
 .plan .price{font-family:var(--display);font-size:1.15rem;color:var(--c-primary);padding:12px 0;border-top:1px dashed var(--c-line);border-bottom:1px dashed var(--c-line);margin:6px 0 16px}
+.plan .price .from{display:block;font-family:var(--body);font-size:.8rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--c-muted);margin-bottom:2px}
 .plan .price small{display:block;font-family:var(--body);font-size:.8rem;color:var(--c-muted)}
 .plan ul{list-style:none;padding:0;margin:0 0 24px;flex:1}
 .plan li{padding:7px 0 7px 28px;position:relative;font-size:.96rem}

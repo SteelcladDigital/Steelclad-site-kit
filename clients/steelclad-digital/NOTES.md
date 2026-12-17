@@ -77,3 +77,9 @@ Next posts should target questions the service and city pages can't (e.g. "how m
 4. Custom domain: add `steelcladdigital.com` in the Pages project. **Copy the existing MX/TXT records first** so team@ email keeps working when DNS moves off GHL.
 5. Set `"launched": True`, push, and resubmit `https://steelcladdigital.com/sitemap.xml` in Search Console.
 6. Point your social scheduler's RSS feature (if it has one) at `/blog/rss.xml`.
+
+## Dec 17, 2026: starting-at prices, a la carte prices removed (branch `pricing-starting-at-custom-quotes`)
+- Plans now show "Starting at $497/mo" and "Starting at $797/mo" (new kit option `tiers.price_prefix`; schema adds `minPrice`).
+- The priced add-on list is now a "Need something specific? We quote custom projects" section with the same kinds of work, no prices, and a book-a-call button (kit: add-on items may have an empty price; `addons.cta` adds a button).
+- Every +$197/mo, $147/mo and $197 one-time price removed from FAQs, the compare table and service pages. Copy now says custom work is quoted.
+- Reason: owner plans to cap at about 30 clients and wants room to price custom work per client.
