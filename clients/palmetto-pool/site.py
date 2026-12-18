@@ -626,7 +626,6 @@ CONFIG = {
   "legal_pages": [("privacypolicy", "Privacy Policy"), ("termsandconditions", "Terms of Service"), ("accessibility", "Accessibility Statement")],
   "redirects": [("/contact-page", "/contact/"), ("/pool-service-columbia-sc2", "/pool-service-columbia-sc/"), ("/home", "/"), ("/pool-maintenance-plans", "/services/weekly-pool-maintenance/", 302),   # plans page off for now; 302 so it can come back
                 ("/posts", "/blog/"), ("/terms", "/termsandconditions/"), ("/sitemap", "/sitemap.xml"),
-                ("/posts/author/*", "/about/"), ("/posts/tag/*", "/blog/"),
                 # links inside the old blog posts pointed at these (they 404 on the old site too)
                 ("/weekly-pool-maintenance", "/services/weekly-pool-maintenance/"), ("/pump-filter-services", "/services/pool-pump-filter-repair/"),
                 ("/green-to-clean", "/services/green-to-clean-pool-recovery/"),
@@ -660,8 +659,11 @@ CONFIG = {
                 ("/blog042026/category/pool-maintenance-tips", "/posts/category/pool-maintenance-tips/"),
                 ("/blog042026/category/Lexington-SC-pool-care", "/posts/category/lexington-sc-pool-care/"),
                 ("/blog042026/category/lexington-sc-pool-care", "/posts/category/lexington-sc-pool-care/"),
-                ("/blog042026/author/*", "/about/"),
-                ("/blog042026/*", "/blog/"),   # catch-all for anything else in the old 2026 blog folder (keep after the specific rules)
                 ("/blog042026", "/blog/"),
-                ("/servicesoldpage", "/services/"), ("/services-404059", "/services/")],
+                ("/servicesoldpage", "/services/"), ("/services-404059", "/services/"),
+                # Wildcard rules LAST. Cloudflare Pages counts every line after the first wildcard as a
+                # dynamic redirect and drops anything past 100 dynamic lines (rules 115+ 404'd until Dec 18, 2026).
+                ("/posts/author/*", "/about/"), ("/posts/tag/*", "/blog/"),
+                ("/blog042026/author/*", "/about/"),
+                ("/blog042026/*", "/blog/")],   # catch-all for anything else in the old 2026 blog folder (keep after the specific rules)
 }
