@@ -10,9 +10,9 @@ Mockup settings: `concept_banner` on every page, demo form (never sends), no GTM
 - **Hours (GBP):** Mon–Fri 7 AM–7 PM, Sat 11 AM–5 PM, Sun 12:30–4:30 PM. Other directories show slightly different hours.
 - **GBP category:** Gutter service. No website on the profile ("Add website" prompt showing).
 - **Reviews:** Google 5.0 (15). Angi 5.0 (4, all July 2026, "Approved" badge). HomeAdvisor listed (not opened). Reviewers name **Jerryd** (one says "Jerry").
-- **Facebook:** 89 followers, 22 following. Posts are behind a login wall.
+- **Facebook:** 100 followers, 25 following (Dec 18). Posts read while signed in on Dec 18: regular job posts (new construction, custom homes, neighboring homes done together), plus tips on cleaning and shingle grit. They mention 6" K-style and half-round gutters, black and white seamless gutters, gutter guards, free estimates and "Serving Lexington, Columbia, and surrounding areas." One post is tagged in Sandy Run. The intro links Instagram and TikTok (@shealyelitegutters).
 - **Services (GBP description):** seamless installation and replacement, gutter guards, downspouts, fascia metal, drainage, for residential and new construction. Reviews add cleaning and clog removal. Angi adds galvanized install and repair.
-- **Logo:** navy and green mountain/roof mark with a "SHEALY ELITE GUTTERS" serif wordmark. Site colors are matched to it; the site uses a text wordmark until we get the file.
+- **Logo:** navy and green mountain/roof mark with a "SHEALY ELITE GUTTERS" serif wordmark. Taken from the Facebook profile picture (1024px) on Dec 18 and laid out side by side for the header (`logo.png`, white `logo-footer.png`, `logo-light-bg.png` for schema). Swap in the original file when we get it.
 
 ## Citation clean-up (pitch point)
 1. Hours differ between Google and other directories. Make them all match the GBP.
@@ -30,6 +30,7 @@ Mockup settings: `concept_banner` on every page, demo form (never sends), no GTM
 - Payment methods (Angi lists credit cards).
 - Permission to quote reviews by first name and last initial (all quoted word for word from Google and Angi).
 - Logo file and photos at full size (see the shot list).
+- Permission to use the Facebook job photos on the site (19 in `assets/photos/`, captured Dec 18 at up to 1200px). Captions only describe what's visible.
 - Domain: `shealyelitegutters.com` is a placeholder; availability not checked.
 
 ## Competitors (Google, "seamless gutters lexington sc", Dec 4)
@@ -44,7 +45,7 @@ Mockup settings: `concept_banner` on every page, demo form (never sends), no GTM
 - The hero card lists what reviewers actually say, instead of stock promises.
 - One page per service, written around the symptoms homeowners see ("water pours over the edge", "beds wash out").
 - Local-conditions cards (pine straw, downpours, fascia rot, leaky seams) link to the service pages.
-- Navy and green from their logo, Archivo headings, a clean contractor look. No stock photos.
+- Navy and green from their logo, Archivo headings, a clean contractor look. No stock photos. Dec 18: white header with their logo, photo hero (white farmhouse), home "Our work" gallery, an Our Work page (18 photos), and photos on every service page and the About page.
 - Benchmark was a quick pass, not the full 5–8 national site review.
 
 ## Photo shot list (to request)

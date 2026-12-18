@@ -1,9 +1,36 @@
 """Shealy Elite Gutters — PROSPECT CONCEPT for Steelclad Site Kit (not a client yet).
 Service-area business, no current website. Build: python3 build.py shealy-elite-gutters --preview
 
-Facts come from their Google Business Profile, Angi and Facebook (Dec 4, 2026). Anything not confirmed
+Facts come from their Google Business Profile, Angi and Facebook (Dec 4, 2026). Photos, logo,
+social links and gutter styles added from their Facebook page on Dec 18, 2026. Anything not confirmed
 there is listed in NOTES.md as "confirm with the owner" and is not stated as fact on the pages.
 Mockup rules: concept banner on, demo form (never sends), no GTM/analytics, never set "launched"."""
+
+# ---------------------------------------------------------------- PHOTOS
+# Real job photos from the Shealy Elite Gutters Facebook page (pulled Dec 18, 2026). Captions only say
+# what the photo shows or what the matching Facebook post says. Get the owner's OK before launch (NOTES.md).
+def P(f, alt, caption="", w=1200, h=900): return {"file": "photos/" + f + ".webp", "alt": alt, "caption": caption, "w": w, "h": h}
+PH = {
+    "white_front": P("white-gutters-farmhouse-front", "White seamless gutters and downspouts on a new white farmhouse with a metal roof", "White seamless gutters on a new custom home"),
+    "white_back":  P("white-gutters-farmhouse-back", "Back of a white board-and-batten farmhouse with white gutters and downspouts", "Same home, back side and screened porch", 1200, 974),
+    "white_side":  P("white-gutters-farmhouse-side", "Side of a white farmhouse with white downspouts at each corner", "White downspouts placed at the corners"),
+    "black_front": P("black-gutters-farmhouse-front", "Black seamless gutters and downspouts on a new white farmhouse with a wraparound porch", "Black seamless gutters on new construction", 1200, 730),
+    "black_back":  P("black-gutters-back-porch", "Black gutters and downspouts on the back porch of a new farmhouse", "Black downspouts framing the back porch"),
+    "black_side":  P("black-gutters-garage-side", "Black gutters along the roofline of a new two-story home with a two-car garage", "New construction, garage side"),
+    "blue_back":   P("blue-home-back-porch", "White seamless gutters on the back of a blue single-story home", "White seamless gutters on a single-story home", 960, 720),
+    "blue_front":  P("blue-home-front", "White gutters and downspout on a blue home in a Midlands neighborhood", "White gutters on a Midlands home", 960, 720),
+    "tan_garage":  P("tan-home-garage", "White seamless gutters and downspouts on a tan two-story home", "New seamless gutters on a two-story home", 960, 720),
+    "tan_corner":  P("tan-home-corner", "White downspout on the corner of a tan two-story home", "Clean lines on a two-story corner", 960, 720),
+    "wooded":      P("wooded-home-brown-gutters", "Brown gutters and downspouts on a wooded two-story home with a garage", "Brown gutters to match a wooded home"),
+    "wooded_dn":   P("wooded-home-downspout", "Brown downspout running down a tall two-story wall on a sloped lot", "A tall downspout on a sloped lot", 741, 990),
+    "garage3":     P("three-car-garage-gutters", "Dark gutters on a green three-car garage with a metal roof", "Gutters on a detached three-car garage"),
+    "green_dn":    P("green-home-downspout", "Dark gutter and downspout along the side of a green home", "Gutter and downspout down a narrow side yard"),
+    "newbuild":    P("new-construction-black-gutters", "Black gutters going up on a new home with a black metal roof while construction wraps up", "Black gutters on a build still in progress", 960, 720),
+    "guards":      P("gutter-cleaning-under-guards", "Gutter guards lifted off a gutter packed with shingle grit and debris, with an orange debris bucket on the roof", "Guards up, grit out: debris goes in the bucket", 741, 990),
+    "metal_top":   P("metal-roof-seamless-gutter", "A seamless gutter running along the edge of a metal roof, seen from above", "Seamless gutter on a metal roof", 741, 990),
+    "metal_bldg":  P("metal-building-gutters", "Dark gutters and downspouts on a tan metal building with a covered porch", "Gutters on a metal building", 741, 990),
+    "metal_porch": P("metal-building-porch-gutters", "Dark gutters along the porch roof of a tan metal building", "Porch gutters on a metal building", 741, 990),
+}
 
 # ---------------------------------------------------------------- SERVICES
 # From the GBP description ("seamless gutter installation, gutter replacement, gutter guards,
@@ -23,6 +50,7 @@ SERVICES = [
         "included": [
             ("A free estimate first", "We walk the roofline, look at where the water goes now and tell you what the house actually needs. No pressure to add extras."),
             ("Seamless runs", "Gutters are made in continuous lengths for your house, so there are far fewer joints to leak."),
+            ("6\" K-style or half-round", "Six-inch K-style gutters for most homes, or half-round for a classic look. White and black are both popular. Ask about other colors."),
             ("Downspouts placed with a plan", "Downspouts go where they move water away from beds, walkways and the foundation, not just where they're easiest to hang."),
             ("Replacement and tear-off", "Old, sagging or leaking gutters come down and the new system goes up. We clean up before we leave."),
             ("New construction", "We work with builders and homeowners on new homes and shops, so the gutters are right from day one."),
@@ -38,7 +66,9 @@ SERVICES = [
             ("Do you give free estimates?", "Yes. Call or text (803) 606-2997 and we'll set up a time to look at your house and give you a price."),
             ("What's the difference between seamless and sectional gutters?", "Sectional gutters come in short pieces joined together, and every joint is a spot that can leak. Seamless gutters run in one piece along each side of the house, so there's much less to fail."),
             ("Do you install gutters on new construction?", "Yes. We install on new homes and new buildings as well as existing houses."),
+            ("What gutter styles do you install?", "6-inch K-style seamless gutters, half-round gutters, gutter guards and downspouts. Black and white are both popular; ask about the color that suits your house."),
         ],
+        "photos_title": "Recent installs", "photos": [PH["black_front"], PH["white_front"], PH["tan_garage"], PH["blue_back"], PH["metal_bldg"], PH["newbuild"]],
     },
     {
         "slug": "gutter-guards",
@@ -67,6 +97,7 @@ SERVICES = [
             ("Do gutter guards mean I never clean my gutters again?", "No guard is zero-maintenance, but a good one cuts cleanings way down. We'll tell you what to expect for your trees and roof."),
             ("Can you put guards on my existing gutters?", "Usually, yes, as long as the gutters are in good shape. We check that first."),
         ],
+        "photos_title": "Guards up close", "photos": [PH["guards"], PH["metal_top"]],
     },
     {
         "slug": "gutter-cleaning-repair",
@@ -95,7 +126,9 @@ SERVICES = [
         "faqs": [
             ("How often should gutters be cleaned in the Midlands?", "Most homes under trees need it at least twice a year, typically late spring after pollen and pine straw, and late fall after the leaves drop. Houses under heavy pines may need it more."),
             ("Can you clear a clogged downspout?", "Yes. Clogged downspouts and elbows are some of the most common calls we get, and we clear them as part of the cleaning."),
+            ("Why does shingle grit matter?", "Built-up debris and shingle grit clog drainage, hold moisture against the gutter and shorten its life. Regular cleaning and a look at the system while we're up there help avoid costly repairs or replacement."),
         ],
+        "photos_title": "What comes out of a gutter", "photos": [PH["guards"]],
     },
     {
         "slug": "downspouts-drainage",
@@ -123,6 +156,7 @@ SERVICES = [
         "faqs": [
             ("Can gutters stop my flower beds from washing out?", "Often, yes. Getting the roof water into gutters and out through well-placed downspouts is usually the fix. We'll look at where the water is going now and show you the plan."),
         ],
+        "photos_title": "Downspouts that move water", "photos": [PH["white_side"], PH["green_dn"], PH["wooded_dn"]],
     },
     {
         "slug": "fascia-metal",
@@ -148,6 +182,7 @@ SERVICES = [
         "faqs": [
             ("Do I need fascia metal with new gutters?", "Not always. If the boards are sound, we'll say so. If they're starting to go, wrapping them while the gutters are off is the easiest time to do it."),
         ],
+        "photos_title": "Clean rooflines", "photos": [PH["black_side"], PH["wooded"]],
     },
 ]
 
@@ -218,17 +253,21 @@ CONFIG = {
     "hours_text": "Mon–Fri 7 AM–7 PM · Sat 11–5 · Sun 12:30–4:30",
     "counties": ["Lexington County, SC", "Richland County, SC"],
     "knows_about": ["Seamless gutters", "Gutter guards", "Gutter cleaning", "Downspouts", "Fascia metal", "Residential drainage"],
-    "social": {"facebook": "https://www.facebook.com/p/Shealy-Elite-Gutters-61592803334729/"},
+    "social": {"facebook": "https://www.facebook.com/p/Shealy-Elite-Gutters-61592803334729/",
+               "instagram": "https://www.instagram.com/shealyelitegutters",
+               "tiktok": "https://www.tiktok.com/@shealyelitegutters"},   # all three linked from their Facebook intro
   },
   "theme": {
     # Navy + green taken from the colors of the Shealy Elite Gutters logo (Facebook/GBP).
     "colors": {"primary": "#14305a", "primary_deep": "#0c1f3d", "secondary": "#2f8a46", "secondary_deep": "#1f6633",
                "secondary_wash": "#e8f3eb", "accent": "#f0b43c", "accent_text": "#0c1f3d", "surface": "#f4f6f3"},
     "fonts": {"display": "archivo", "body": "inter"},
-    "radius": "soft", "heading_case": "none", "divider": "angle", "texture": "lines", "hero_layout": "card",
+    "radius": "soft", "heading_case": "none", "divider": "angle", "texture": "lines", "hero_layout": "image",
+    "header": "light",   # white header so their full-color logo reads
   },
-  # Text wordmark until the owner sends the logo file (navy/green mountain-roof mark on FB and GBP).
-  "logo": {"type": "text", "lines": ["Shealy Elite", "Gutters"]},
+  # Their logo from the Facebook profile picture, rearranged side by side for the header (mark + wordmark).
+  # Ask the owner for the original file before launch.
+  "logo": {"type": "image", "file": "logo.png", "footer_file": "logo-footer.png", "schema_file": "logo-light-bg.png", "width": 236, "height": 52},
   "favicon_svg": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#14305a"/><path d="M5 19 16 8l11 11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linejoin="round"/><path d="M6 23c6-4 14-4 20 0" stroke="#2f8a46" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>',
   # No form connection and no analytics on purpose: this is a pitch mockup (demo form never sends).
   "integrations": {
@@ -254,6 +293,11 @@ CONFIG = {
     "lead": "Seamless gutter installation, gutter guards, cleaning, repairs, downspouts and fascia metal for homes and new construction across Lexington, Columbia and the Midlands. You only get quoted for the work your house needs.",
     "secondary_cta": ("See our services", "services"),
     "proof": ["5.0 stars on Google", "Free estimates", "Open evenings & weekends"],
+    "hero_image": "photos/hero-farmhouse-front.webp",
+    "hero_image_alt": "White seamless gutters and downspouts on a new farmhouse installed by Shealy Elite Gutters",
+    "gallery": {"eyebrow": "Our work", "title": "Recent gutter jobs around the Midlands",
+                "lead": "Real photos from real jobs: new construction, custom homes and neighborhood houses.",
+                "photos": [PH["black_front"], PH["white_front"], PH["tan_garage"], PH["guards"], PH["blue_back"], PH["garage3"]]},
     # Built from what reviewers describe (Jessie H., DDnSC, D'Ann T., Debra C. on Google).
     "hero_card": {"label": "What reviewers mention", "title": "What you get on a Shealy Elite Gutters visit", "sub": "Straight from our Google reviews",
                   "checks": ["Shows up on time", "Debris collected in a bucket you can see", "Clogged downspouts and elbows cleared", "Small fixes pointed out", "Only needed work quoted", "Fair, reasonable pricing"]},
@@ -277,7 +321,7 @@ CONFIG = {
                         ("Free estimate", "We look at the roofline, the gutters and where the water goes, then give you a price."),
                         ("The work", "Installed, cleaned or repaired, with the mess cleaned up before we leave."),
                         ("Water where it belongs", "Off the roof, away from the house, and out of your flower beds.")]},
-    "order": ["trust", "services", "why", "reviews", "cards", "steps", "areas", "faq", "cta"],
+    "order": ["trust", "services", "gallery", "why", "reviews", "cards", "steps", "areas", "faq", "cta"],
   },
   "services_hub": {"slug": "services", "nav_label": "Services", "title": "Gutter Services in Lexington & Columbia, SC",
     "meta": "Seamless gutter installation, gutter guards, cleaning and repairs, downspouts, drainage and fascia metal in Lexington, Columbia and the Midlands.",
@@ -309,6 +353,7 @@ CONFIG = {
     "story_title": "Dependable service, honest pricing",
     # From the GBP description and Angi "About us" (the owner's own words), lightly trimmed. Owner bio to come (NOTES.md).
     "story_html": "<p>We specialize in seamless gutter installation, gutter replacement, gutter guards, downspouts, fascia metal and drainage solutions for residential and new construction homes.</p><p>We take pride in dependable service, honest pricing and craftsmanship that protects your home for years to come. Our goal is excellent workmanship and complete customer satisfaction from the start of a project to the finish, and we work and communicate with every customer in a professional manner.</p><p>Our reputation is built on service, safety and quality, regardless of how large or small the job.</p>",
+    "photos_title": "Some of our recent work", "photos": [PH["white_back"], PH["black_back"], PH["wooded"]],
     "list_title": "What you can count on",
     "list": ["Free estimates", "Only the work your house needs gets quoted", "Debris collected, not left in your yard", "Open weekday evenings and weekends", "Call or text (803) 606-2997", "5.0 stars on Google and Angi"]},
   "contact": {"title": "Free Gutter Estimate in Lexington, SC",
@@ -321,6 +366,14 @@ CONFIG = {
     "success": "Thanks! We got your request and will call or text you shortly.",
     "next_steps": ["We call or text to pick a time", "We look at your gutters and roofline", "You get an honest price"]},
   "thank_you": {"title": "Thank you", "h1": "Thanks, we got your request.", "lead": "We'll call or text you shortly to set up your free estimate.", "text": "Need us sooner?"},
+  "gallery_page": {"slug": "our-work", "nav_label": "Our Work", "in_nav": True,
+    "title": "Our Work: Seamless Gutter Photos | Shealy Elite Gutters",
+    "meta": "Photos of seamless gutters, downspouts and gutter guards installed by Shealy Elite Gutters in Lexington, Columbia and the Midlands.",
+    "h1": "Our Work", "lead": "New construction, custom homes, metal buildings and everyday Midlands houses. Every photo is a Shealy Elite Gutters job.",
+    "photos": [PH[k] for k in ["black_front", "black_back", "black_side", "white_front", "white_back", "white_side", "newbuild",
+                               "tan_garage", "tan_corner", "blue_back", "blue_front", "wooded", "wooded_dn", "garage3", "green_dn",
+                               "metal_bldg", "metal_top", "guards"]],
+    "cta_title": "Want your house to look this good when it rains?", "cta_text": "Call or text (803) 606-2997 for a free estimate."},
   "reviews": REVIEWS,
   "reviews_display": "carousel",
   "faqs": GENERAL_FAQS,
