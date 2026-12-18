@@ -204,6 +204,68 @@ SERVICES = [
         ],
     },
     {
+        # Added Dec 18, 2026: Mike confirmed he does commercial pool cleaning. See the "Needs client approval" list in the PR before launch.
+        "slug": "commercial-pool-cleaning",
+        "name": "Commercial Pool Cleaning",
+        "offer_name": "commercial pool service",
+        "short": "Cleaning, water chemistry and equipment care for HOA, apartment and community pools.",
+        "icon": "users",
+        "title": "Commercial Pool Cleaning & Service in Lexington, SC",
+        "meta": "Commercial pool cleaning for HOA, apartment and community pools in Lexington & Columbia, SC. CPO certified, licensed and insured. Free evaluation.",
+        "h1": "Commercial Pool Cleaning & Maintenance in Lexington & Columbia",
+        "lead": "HOA, neighborhood and apartment pools see more swimmers, bigger chemistry swings and more rules than a backyard pool. We keep them clean, balanced and running, and we answer the phone when your board or residents need us.",
+        "intro_html": "<p>Palmetto Pool Solutions is a family-owned, CPO-certified pool company based in Lexington, SC. The same team that handles <a href=\"/services/weekly-pool-maintenance/\">weekly pool maintenance</a> for homeowners across Lexington and Richland counties also cleans and maintains commercial pools: HOA and neighborhood pools, apartment and condo community pools, and other shared pools.</p><p>When something breaks, you don't need a second company. We handle <a href=\"/services/pool-pump-filter-repair/\">pump and filter repair</a>, <a href=\"/services/green-to-clean-pool-recovery/\">green pool recovery</a> and <a href=\"/services/specialized-pool-cleaning/\">salt cell and cartridge filter cleaning</a> too.</p>",
+        "included_title": "What our commercial pool service covers",
+        "included": [
+            ("Water testing & balancing", "Chlorine, pH, alkalinity and stabilizer tested on site and adjusted. Heavy swimmer loads and Midlands heat burn through chlorine fast, so we stay ahead of it."),
+            ("Skimming, brushing & vacuuming", "Leaves, pollen and debris off the surface, walls and tile line brushed, floor vacuumed, and skimmer and pump baskets emptied."),
+            ("Equipment checks", "Pumps, filters, heaters and salt systems looked over on every visit, so small problems get caught before they close the pool."),
+            ("A visit report every time", "A door-hanger visit report after every service, so your manager or board knows the pool was serviced."),
+            ("Repairs from the same team", "Pump and filter repairs, plumbing at the pad and equipment upgrades, explained in plain English and quoted before we start."),
+            ("Opening & closing", "Pool opening before your swim season starts, and closing or winter care after it ends, timed for the Midlands' long season."),
+        ],
+        "signs_title": "Commercial pool service is a good fit if…",
+        "signs": [
+            "Your board or management company is tired of chasing a pool vendor who doesn't call back",
+            "Residents are complaining about cloudy or green water",
+            "Summer crowds and July heat keep knocking your chemistry out of range",
+            "Your pump and filter are getting old and nobody is keeping an eye on them",
+        ],
+        "sections": [
+            ("South Carolina rules for HOA and apartment pools",
+             "<p>In South Carolina, any pool that isn't built for a single-family home or duplex counts as a public pool under SCDES Regulation 61-51. That includes pools at apartments, condominiums, hotels, country clubs and subdivisions. A few of the rules that shape how these pools are run:</p>"
+             "<ul><li>The pool has to be run under an operator who holds a valid South Carolina pool operator certification, and the operator of record must inspect it at least three times a week while it's open.</li>"
+             "<li>Chlorine (or bromine) and pH are tested poolside and recorded every day the pool is open. Stabilizer is checked weekly if the pool uses it.</li>"
+             "<li>Readings go in a bound log book with numbered pages, initialed, kept for 18 months and available to inspectors.</li>"
+             "<li>Free chlorine has to stay between 1 and 8 ppm, and pH between 7.0 and 7.8.</li></ul>"
+             "<p>We'll go over what your pool needs during your free evaluation. You can read the full rules on the <a href=\"https://www.des.sc.gov/programs/bureau-water/recreational-waters/water-regulations-standards-public-swimming-pools\" rel=\"noopener\">SCDES public swimming pool page</a>.</p>"),
+        ],
+        "why_title": "Why community pools choose a local, family-owned company",
+        "why": [
+            ("We answer our phone", "Call or text and we pick up. If we miss you, expect a callback within the hour during business hours."),
+            ("CPO certified, licensed & insured", "Owner Mike Brazell is a Certified Pool Operator, and Palmetto Pool Solutions is licensed and fully insured."),
+            ("No call center", "No 1-800 number. You talk to a Lexington County family business that knows Midlands pools season by season."),
+            ("Straight answers", "If something needs repair or replacement, we tell you why and quote it first. Resurfacing goes to specialists we trust, and we tell you that up front."),
+        ],
+        "faq_title": "Commercial pool service questions",
+        "faqs": [
+            ("Do you service HOA and neighborhood pools?", "Yes. We clean and maintain HOA, neighborhood, apartment and condo pools across Lexington County and nearby Richland County, including Lexington, Irmo, Chapin, West Columbia and Columbia."),
+            ("Is an HOA pool a public pool in South Carolina?", "Yes. Under SCDES Regulation 61-51, any pool not built for a single-family home or duplex is a public pool, and subdivision pools are named in the rules. Public pools need a certified operator, daily chlorine and pH readings and a bound log book."),
+            ("How much does commercial pool service cost?", "It depends on the pool's size, how many swimmers it sees, its equipment and how often it needs service. We start with a free evaluation, then quote it. No teaser pricing."),
+            ("Can you clear a green community pool before opening day?", "Usually, yes. Our Green to Clean recovery clears algae without draining in most cases. Most pools recover in 1 to 7 days, depending on how green they are."),
+            ("Do you resurface commercial pools?", "No. We don't do resurfacing ourselves. We'll assess the surface and refer you to a resurfacing specialist we trust."),
+        ],
+        "related_title": "More ways we help community pools",
+        "related": [
+            ("pool-pump-filter-repair", "Pumps, filters and plumbing at the pad, diagnosed and quoted before we start."),
+            ("green-to-clean-pool-recovery", "Algae recovery without draining, for pools that got away from you."),
+            ("specialized-pool-cleaning", "Scheduled salt cell and cartridge filter cleaning that extends equipment life."),
+            ("pool-equipment-upgrades", "Variable-speed pumps and energy-saving equipment for pools that run all day."),
+        ],
+        "cta_title": "Get a free commercial pool evaluation",
+        "cta_text": "Call or text Mike's team. We'll look at your pool and equipment, talk through what your pool needs to stay in line with state rules, and give you a straight quote.",
+    },
+    {
         "slug": "pool-liner-repair",
         "name": "Liner Repair & Replacement",
         "short": "Honest assessment, then the right specialist for the job.",
@@ -439,7 +501,7 @@ CONFIG = {
     "hours_text": "Mon–Fri 8:00 AM – 5:00 PM",
     "counties": ["Lexington County, SC", "Richland County, SC"],
     "founder": "Mike Brazell",
-    "knows_about": ["Pool maintenance", "Pool water chemistry", "Salt chlorine generators", "Green pool recovery", "Variable-speed pool pumps"],
+    "knows_about": ["Pool maintenance", "Pool water chemistry", "Salt chlorine generators", "Green pool recovery", "Variable-speed pool pumps", "Commercial pool maintenance"],
     "social": {"facebook": "https://www.facebook.com/palmettopoolsolutionsllc", "instagram": "https://www.instagram.com/palmettopoolsolutions/"},
   },
   "theme": {
@@ -545,10 +607,10 @@ CONFIG = {
     "faqs": PLANS_FAQS,
   },
   "services_hub": {"slug": "services", "nav_label": "Services", "title": "Pool Services in Lexington & Columbia, SC",
-    "meta": "Pool cleaning, weekly maintenance, green pool recovery, pump & filter repair and equipment upgrades in Lexington & Richland County, SC.",
+    "meta": "Pool cleaning, weekly maintenance, commercial pool service, green pool recovery, pump & filter repair and equipment upgrades in Lexington & Richland County, SC.",
     "h1": "Pool Services in Lexington &amp; Richland County",
-    "lead": "Weekly maintenance, green pool recovery, pump and filter repair, salt cell care and equipment upgrades, all from one CPO-certified local team.",
-    "home_count": 6, "home_title": "Full-service residential pool care", "home_lead": "From routine weekly maintenance to emergency green pool recovery, we've got your pool covered all year."},
+    "lead": "Weekly maintenance, commercial pool cleaning, green pool recovery, pump and filter repair, salt cell care and equipment upgrades, all from one CPO-certified local team.",
+    "home_count": 6, "home_title": "Pool care for homes and community pools", "home_lead": "From weekly maintenance at your house to commercial pool cleaning for HOA and apartment pools, we've got your pool covered all year."},
   "services": SERVICES,
   "areas": {
     "enabled": True, "hub_slug": "service-areas", "nav_label": "Service Areas", "link_prefix": "Pool Service",
@@ -611,7 +673,7 @@ CONFIG = {
   "contact": {"title": "Free Pool Evaluation in Lexington, SC",
     "meta": "Schedule a free pool evaluation with family-owned Palmetto Pool Solutions in Lexington or Richland County, SC. Call or text (803) 394-0765.",
     "h1": "Schedule Your Free Pool Evaluation", "lead": "Tell us a little about your pool and we'll reach out to set up a time. Prefer to talk? Call or text, because we answer our phone.",
-    "selects": [("Pool type", ["In-ground, chlorine", "In-ground, saltwater", "Above-ground", "Not sure"])],
+    "selects": [("Pool type", ["In-ground, chlorine", "In-ground, saltwater", "Above-ground", "Commercial / HOA / apartment pool", "Not sure"])],
     "select_names": {"Pool type": "pool_type"},
     "message_label": "Anything we should know? (green water, equipment issues, gate code notes)",
     "consent_text": "Yes, Palmetto Pool Solutions may text me about this request and my service. Message & data rates may apply. Reply STOP to opt out. Consent is not a condition of service.",

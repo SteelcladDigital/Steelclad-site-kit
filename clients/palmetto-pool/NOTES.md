@@ -134,3 +134,11 @@ Status (Nov 27, 2026): **LIVE, without the maintenance plans.** `launched: True`
 | URLs | — | All existing URLs kept (pages, `/post/`, `/posts/category/`, legal). `/contact-page`, `/posts`, `/terms`, `/home`, `/sitemap`, author and tag pages, the broken `-sc2` URL and the old in-post link targets all 301 |
 | Speed | GHL builder JS + chat widget | Static HTML, self-hosted fonts, no render-blocking third parties (GTM loads async) |
 | Mobile | Standard | Sticky Call / Text / Free Evaluation bar |
+
+## Commercial Pool Cleaning page (Dec 18, 2026)
+
+- Mike confirmed by email (to Cinnamon) that he does commercial pool cleaning and wants a page for it. New service page at `/services/commercial-pool-cleaning/` (slug matches the GBP service name "Commercial pool cleaning").
+- Targets "commercial pool cleaning / service" + Lexington, Columbia, HOA, apartment. Title 51 chars, meta 146, one H1, Service + FAQPage + BreadcrumbList JSON-LD, links to weekly, pump/filter, green-to-clean and salt cell pages, and the 10 city pages via "Where we offer".
+- The SC rules section is drawn from SCDES Regulation 61-51 (sections A.45, J.14, J.17, J.18): certified SC pool operator, operator of record inspects 3x/week, daily chlorine/pH log in a bound book kept 18 months, free chlorine 1–8 ppm, pH 7.0–7.8.
+- Placed 6th in `SERVICES` so it shows in the homepage service grid (home_count 6); Liner Repair moved off the homepage grid but stays on /services/. Services hub copy, `knows_about` and the contact form's "Pool type" list now include commercial pools.
+- Open questions for Mike are in the PR's "Needs client approval" list (property types, visit frequency, operator-of-record role, SC operator certification, opening/closing for community pools).
