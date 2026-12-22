@@ -133,8 +133,10 @@ CONFIG = {
             {"type": "split_cta", "h2": "Do You Need a Private *Investigator?*",
              "lead": "Tell us about your situation. We'll help you understand your options and determine how Veritas can best assist. Based in Lexington, serving Columbia and all of South Carolina.",
              "card": {"icon": "lock", "title": "Confidential Consultation",
-                      "p": "Do You Need a Private Investigator? Tell us about your situation. We'll help you understand your options and determine how Veritas can best assist. Based in Lexington, serving Columbia and all of South Carolina.",
-                      "button": CTA}},
+                      "p": "Your first conversation is about understanding your situation. Here's what to expect:",
+                      "bullets": ["Talk through what's happening and ask questions", "Clarify what you need to find out", "Learn whether and how Veritas can assist"],
+                      "button": ("Call (803) 904-1755", "tel"),
+                      "note": "Prefer to write? [Send a confidential request](/contact/)"}},
          ]},
 
         # 2. Services

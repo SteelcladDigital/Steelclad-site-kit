@@ -1215,10 +1215,12 @@ class Site:
             rows = "".join(f'<li><strong>{esc(a)}</strong><span>{self.rich(cur, b)}</span></li>' for a, b in s["items"])
             return f'<section class="sx-numbered"{sid}><div class="sx-wrap sx-narrow">{self.sx_head(s["h2"], cur=cur)}<ol>{rows}</ol></div></section>'
         if t == "split_cta":
-            k = s["card"]
+            k = s["card"]  # optional: bullets (list under the text), note (small line under the button)
+            bul = f'<ul class="sx-bul">{"".join(f"<li>{self.rich(cur, b)}</li>" for b in k["bullets"])}</ul>' if k.get("bullets") else ""
+            note = f'<p class="sx-panel-note">{self.rich(cur, k["note"])}</p>' if k.get("note") else ""
             return (f'<section class="sx-split"{sid}><div class="sx-wrap sx-split-grid"><div>{self.sx_head(s["h2"], s.get("lead"), center=False, cur=cur)}</div>'
-                    f'<aside class="sx-panel"><span class="sx-ibox">{self.sx_icon(k["icon"])}</span><p class="sx-panel-title">{esc(k["title"])}</p><p>{self.rich(cur, k["p"])}</p>'
-                    f'<div class="sx-btns center">{self.sx_btn(cur, k["button"])}</div></aside></div></section>')
+                    f'<aside class="sx-panel"><span class="sx-ibox">{self.sx_icon(k["icon"])}</span><p class="sx-panel-title">{esc(k["title"])}</p><p>{self.rich(cur, k["p"])}</p>{bul}'
+                    f'<div class="sx-btns center">{self.sx_btn(cur, k["button"])}</div>{note}</aside></div></section>')
         if t == "cta":
             return (f'<section class="sx-cta"{sid}><div class="sx-wrap"><div class="sx-cta-box">{self.sx_head(s["h2"], s.get("lead"), cur=cur)}'
                     f'<div class="sx-btns center">{self.sx_btn(cur, s["button"])}</div></div></div></section>')
