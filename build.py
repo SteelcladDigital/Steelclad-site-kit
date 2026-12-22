@@ -398,7 +398,7 @@ class Site:
 <meta property="og:url" content="{self.canon(cur)}"><meta property="og:image" content="{self.D}/assets/{og}"><meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="US-{self.b["address"]["region"]}"><meta name="geo.placename" content="{esc(self.b["address"]["locality"])}">
 <meta name="theme-color" content="{self.c["theme"]["colors"]["primary"]}"><link rel="icon" href="{self.asset(cur,"favicon.svg")}" type="image/svg+xml">{f'<link rel="apple-touch-icon" href="{self.asset(cur,"apple-touch-icon.png")}">' if os.path.exists(os.path.join(self.client_assets, "apple-touch-icon.png")) else ""}
-{pre}<link rel="stylesheet" href="{self.asset(cur,"theme.css")}"><link rel="stylesheet" href="{self.asset(cur,self.sx_css if self.sx else "site.css")}">
+{pre}<link rel="stylesheet" href="{self.asset(cur,"theme.css")}"><link rel="stylesheet" href="{self.asset(cur,self.sx_css if self.sx else "site.css")}">{self.page_css_link(cur)}
 <script type="application/ld+json">{ld}</script>{gtm}{rss}
 </head><body{self.body_class()}>
 {self.header(cur)}
@@ -1222,11 +1222,17 @@ class Site:
         if t == "cta":
             return (f'<section class="sx-cta"{sid}><div class="sx-wrap"><div class="sx-cta-box">{self.sx_head(s["h2"], s.get("lead"), cur=cur)}'
                     f'<div class="sx-btns center">{self.sx_btn(cur, s["button"])}</div></div></div></section>')
+        if t == "html":   # custom markup for one page, styled by the page's own "css" file; "/..." links and assets work in preview and live builds
+            h = re.sub(r'href="/([^"#]*)(#[^"]*)?"', lambda m: f'href="{self.href(cur, m[1].strip("/"))}{m[2] or ""}"', s["html"])
+            return re.sub(r'src="/assets/([^"]*)"', lambda m: f'src="{self.asset(cur, m[1])}"', h)
         raise SystemExit(f"Unknown section type '{t}' on page '{cur}'")
 
+    def page_css_link(self, cur):
+        f = getattr(self, "page_css", None)
+        return f'<link rel="stylesheet" href="{self.asset(cur, f)}">' if f else ""
     def sx_plain(self, t): return re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", t).replace("*", "")
     def sx_page(self, P):
-        cur = P["slug"]
+        cur = P["slug"]; self.page_css = P.get("css")   # css: an extra stylesheet from the client's assets/, loaded on this page only
         trail = [("Home", "")] + [tuple(x) for x in P.get("trail", [])] if cur else None
         secs = [dict(s) for s in P["sections"]]
         if self.sxo.get("subnav") and P.get("service"):
@@ -1261,6 +1267,7 @@ class Site:
             sch.append({"@type": P["page_type"], "@id": self.canon(cur) + "#page", "url": self.canon(cur), "name": P["title"], "about": {"@id": self.D + "/#business"}})
         sch += P.get("schema", [])
         self.pages[cur] = self.page(cur, P["title"], P["meta"], body, sch or None, trail, exact_title=P.get("exact_title", False))
+        self.page_css = None
 
     def sx_404(self):
         return self.page("404", "Page not found", "Page not found.", self.sx_section("404", {"type": "hero", "h1": "Page not found", "buttons": [(self.L.get("home_label", "Home"), "")]}), noindex=True)

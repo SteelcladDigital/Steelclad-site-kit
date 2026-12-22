@@ -29,6 +29,9 @@ def svc_trail(k): return [SERVICES_TRAIL, (SVC[k][1], S(k))]
 
 COLUMBIA = "private-investigator-columbia-sc"   # Columbia service area page (Dec 22, 2026)
 
+COLUMBIA_TOP = open(os.path.join(_here, "pages", "columbia-top.html"), encoding="utf-8").read()
+COLUMBIA_END = open(os.path.join(_here, "pages", "columbia-end.html"), encoding="utf-8").read()
+
 CREDS = [
     ("shield", "South Carolina Licensed Private Investigator", "SLED LICENSE NO. 4362"),
     ("briefcase", "South Carolina Licensed, Bonded & Insured", ""),
@@ -546,65 +549,10 @@ CONFIG = {
                      "areaServed": {"@type": "City", "name": "Columbia, SC"},
                      "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Investigative services in Columbia, SC", "itemListElement": [
                          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": SVC[k][1], "url": "https://veritaspigroup.com" + L(k)}} for k in ORDER]}}],
+         "css": "columbia.css",
          "sections": [
-            {"type": "hero", "h1": "Private Investigator in *Columbia, SC*",
-             "lead": "Veritas Investigative Group is a SLED-licensed private investigation firm based in Lexington and serving Columbia. Individuals, attorneys, insurers and businesses come to Veritas for facts they can act on, gathered discreetly and documented clearly.",
-             "buttons": [CTA, (f"Call {PHONE}", "tel")]},
-            {"type": "text", "h2": "Federal Experience, Close to *Home*",
-             "paras": ["Veritas was founded on over two decades of investigative experience, from uniformed patrol to federal criminal investigations. That background includes surveillance, evidence handling and testimony in both state and federal court. You can read more on the [Founder](/about/founder/) page.",
-                       "For a Columbia client, that means an investigator who plans the work before starting it, stays within the law, and writes reports that can stand up to hard questions."],
-             "creds": CREDS},
-            {"type": "svc_grid", "h2": "Investigative Services in *Columbia*", "lead": "Veritas offers nine services to Columbia clients. Start with the one closest to your situation, or call and we'll help you sort it out.",
-             "items": [
-                {"h3": "Private Investigations & Surveillance", "link": ("Learn More", S("pi")),
-                 "p": "Surveillance when you suspect infidelity, documentation for a custody matter, or help finding a relative who has lost contact. These are personal cases, and they are handled that way.",
-                 "bullets": ["Infidelity and domestic matters", "Child custody", "Missing persons and locates"]},
-                {"h3": "Attorney & Litigation Support", "link": ("Learn More", S("atty")),
-                 "p": "Veritas helps Columbia attorneys find witnesses, check claims made in filings and depositions, locate assets and develop evidence. Civil work covers plaintiff and defense. Criminal defense work is taken case by case.",
-                 "bullets": ["Witness and subject location", "Evidence development", "Civil and criminal defense support"]},
-                {"h3": "Insurance Investigations", "link": ("Learn More", S("ins")),
-                 "p": "When a claim in the Columbia area doesn't add up, Veritas can check the facts and document the claimant's activity. Carriers, adjusters and SIU teams receive timestamped video and a written report.",
-                 "bullets": ["Claims verification", "Suspected fraud", "Activity checks and surveillance"]},
-                {"h3": "Corporate & Business Investigations", "link": ("Learn More", S("corp")),
-                 "p": "A workplace complaint or suspected theft is hard to investigate from the inside. Veritas gives Columbia employers an independent look at what happened and works with HR or legal counsel where appropriate.",
-                 "bullets": ["Workplace complaints", "Employee theft and misconduct", "Corporate due diligence"]},
-                {"h3": "Polygraph Services", "link": ("Learn More", S("poly")),
-                 "p": "Examinations for agencies, attorneys, insurers, private clients and employers permitted to use them under federal law. Veritas examiners each bring 25+ years of federal-level experience.",
-                 "bullets": ["Single-issue examinations", "Screening examinations"]},
-                {"h3": "Critical Investigative Response", "link": ("Learn More", S("cir")),
-                 "p": "For situations that can't wait, such as a missing family member, an active incident at a business, or a filing deadline that is days away. Urgent matters are prioritized over standard intake.",
-                 "bullets": ["Time-sensitive cases", "Regular updates as things develop"]},
-                {"h3": "Background & Due Diligence", "link": ("Learn More", S("bg")),
-                 "p": "Know who you are hiring, partnering with or letting into your life. Veritas goes beyond a database search to verify what matters most, where verification is possible.",
-                 "bullets": ["Pre-employment screening", "Personal and professional checks", "Executive and company due diligence"]},
-                {"h3": "Security Consulting & Risk Management", "link": ("Learn More", S("sec")),
-                 "p": "Practical security reviews for Columbia offices, hotels and other workplaces, with recommendations in order of priority instead of a generic checklist.",
-                 "bullets": ["Security and risk assessments", "Workplace violence response planning", "Policy and procedure reviews"]},
-                {"h3": "International Investigative Services", "link": ("Learn More", S("intl")),
-                 "p": "Some Columbia matters lead outside the country, whether it's a relative, an asset or a business deal. Veritas has particular depth in the Caribbean, Central America and South America.",
-                 "bullets": ["Cross-border support", "Coordination with vetted partners abroad"]},
-             ]},
-            {"type": "items", "h2": "If Your Columbia Case May Go to *Court*", "items": [
-                ("Richland County Family Court", "Divorce, custody and child support cases are heard here, at 1701 Main Street in downtown Columbia. If your situation may end up in Family Court, say so on the first call. It affects what is worth documenting and how."),
-                ("Richland County Civil and Criminal Cases", "The Clerk of Court is also at the Richland County Judicial Center on Main Street. If you already have an attorney, Veritas can coordinate with them from the start so the investigation answers the questions your case turns on."),
-                ("Federal Court in Columbia", "The U.S. District Court sits at the Matthew J. Perry, Jr. Courthouse, 901 Richland Street. Federal casework is where much of the experience behind Veritas was built."),
-                ("Across the River in Lexington County", "The Columbia area covers parts of both Richland and Lexington counties. A person may live in one, work in the other and have a case in either. Veritas works in both."),
-            ]},
-            {"type": "steps", "h2": "What to *Expect*", "items": [
-                ("Step 1: A Confidential Conversation.", "Call or send a request. Explain what is going on and what you need to know. If Veritas isn't the right fit, we'll tell you."),
-                ("Step 2: A Plan and a Cost Estimate.", "You'll see the proposed work and the estimated cost before anything begins."),
-                ("Step 3: A Written Agreement.", "South Carolina law calls for a signed contract before a private investigator starts work, unless the client signs a waiver. It protects you, so read it and ask questions."),
-                ("Step 4: Investigation and Report.", "Veritas does the work, keeps you informed at appropriate points, and gives you a clear written report of the findings."),
-            ]},
-            {"type": "bullets", "h2": "What to Have *Ready* When You Call", "lead": "You don't need all of this. Whatever you have helps us give you a better plan.", "items": [
-                "The question you most need answered",
-                "Full names, known addresses and a recent photo of anyone involved",
-                "Vehicle descriptions and regular schedules, if surveillance may help",
-                "Court dates, filing deadlines and your attorney's name, if you have one",
-                "What you have already tried or found"]},
-            {"type": "text", "h2": "Areas Served Around *Columbia*",
-             "paras": ["Veritas serves downtown Columbia, the area around the University of South Carolina, Forest Acres, Northeast Columbia, Blythewood, Irmo, Cayce, West Columbia and the communities near Fort Jackson. Veritas also works in Lexington and across South Carolina, so a case doesn't have to stop at the city limits."]},
-            {"type": "faq", "h2": "Columbia Private Investigator *Questions*", "items": [
+            {"type": "html", "html": COLUMBIA_TOP},
+            {"type": "faq", "id": "columbia-questions", "h2": "Columbia Private Investigator *Questions*", "items": [
                 ("How much does a private investigator cost in Columbia, SC?", f"It depends on the type of case, the hours involved and how quickly you need answers. Veritas gives you a clear plan and a cost estimate before any work begins. Call {PHONE} to talk through your situation."),
                 ("Does Veritas have an office in Columbia?", "Veritas is based in Lexington and serves Columbia as part of its regular service area. You can get started with a phone call or the [contact form](/contact/)."),
                 ("Do private investigators need a license in South Carolina?", "Yes. Private investigators are licensed by the South Carolina Law Enforcement Division (SLED). Before you hire anyone, ask for their license number. Veritas holds SLED License No. 4362 and is bonded and insured."),
@@ -613,7 +561,7 @@ CONFIG = {
                 ("How soon can an investigation start?", "Many matters can begin within days of the first consultation, depending on scope and availability. If it can't wait, see [Critical Investigative Response](" + L("cir") + ") and call directly."),
                 ("Will anyone find out I hired an investigator?", "Veritas keeps client matters confidential and shares findings only with you or the people you choose, except where disclosure is required by law."),
             ]},
-            {"type": "cta", "h2": "Talk to a Columbia Private *Investigator*", "lead": "Tell us about your situation. We'll help you understand your options.", "button": CTA},
+            {"type": "html", "html": COLUMBIA_END},
          ]},
     ],
 }

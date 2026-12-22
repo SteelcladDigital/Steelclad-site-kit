@@ -130,3 +130,4 @@ No redirects, because nothing was live or indexed.
 - The word "Columbia" in existing copy now links to it (home, Services hub, 7 service pages). No approved wording was changed.
 - One city page on purpose: no near-duplicate town pages. Decide on others from Search Console data in January.
 - Sources: court addresses from richlandcountysc.gov and scd.uscourts.gov; contract rule from S.C. Code Ann. § 40-18-70(F).
+- Redesigned the same day at Steelclad's request (the first version looked like the Services page). Layout: `pages/columbia-top.html`, `pages/columbia-end.html` and `assets/columbia.css`; the FAQs and SEO fields stay in `site.py`. The map is drawn from real coordinates and simplified.
