@@ -124,3 +124,9 @@ No redirects, because nothing was live or indexed.
 - GTM Version 2 published Dec 2, 2026 10:59 AM ("Add Google tag, GA4 event tags, triggers"): GA4 – Google Analytics (Initialization – All Pages), GA4 Event – generate_lead, GA4 Event – phone_click. Next: mark both as key events in GA4 after 24–48h; set data retention to 14 months.
 - Dec 2: Professional Affiliations (Founder page + Person schema) cut to Mark's two: SCALI and DEAFNA (Drug Enforcement Association of Federal Narcotics Agents). NALI, ACFE, NCISS and WAPI removed until he joins.
 - Dec 2: Mark does NOT want links from the site to SCALI or DEAFNA. Keep the affiliation names as plain text, with no links in the page or schema. He also declined association directory listings for now; revisit later.
+
+## Dec 22, 2026: Columbia service area page (branch `veritas-columbia-page`, awaiting Mark's approval)
+- New page `/private-investigator-columbia-sc/`, target "private investigator Columbia SC". New copy, not from GHL. **Merge to `main` only after Mark approves.**
+- The word "Columbia" in existing copy now links to it (home, Services hub, 7 service pages). No approved wording was changed.
+- One city page on purpose: no near-duplicate town pages. Decide on others from Search Console data in January.
+- Sources: court addresses from richlandcountysc.gov and scd.uscourts.gov; contract rule from S.C. Code Ann. § 40-18-70(F).
