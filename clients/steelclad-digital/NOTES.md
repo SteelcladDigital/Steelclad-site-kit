@@ -6,7 +6,7 @@ The agency's own site, and the first site off GoHighLevel. Built Nov 15, 2026 fr
 
 - Build: `python3 build.py steelclad-digital` → `dist/steelclad-digital/`
 - Forms: **Web3Forms** (`form_mode: "web3forms"`), no GHL anywhere on the site.
-- Positioning (since Nov 27, 2026): **a trustworthy agency for every kind of local business**, not home services only. Edge vs. Lexington/Columbia agencies (Local & Qualified, Stoney Digital, Hibu, etc., all generalists that hide prices or start at $1,000+): **published prices under $1k/mo, month-to-month, owner-operated, client owns everything.** Slogan: "Get found. Get chosen."
+- Positioning (since Nov 27, 2026): **a trustworthy agency for every kind of local business**, not home services only. Edge vs. Lexington/Columbia agencies (Local & Qualified, Stoney Digital, Hibu, etc., all generalists that hide prices or start at $1,000+): **published starting prices under $1k/mo (Foundation from $497/mo, Growth from $797/mo), custom work quoted per client, month-to-month, owner-operated, client owns everything.** Capacity: about 30 clients max (Dec 2026). Slogan: "Get found. Get chosen."
 
 ## Nov 27, 2026: repositioned to all local businesses (branch `generalist-repositioning`)
 - **Copy:** every home-services-only line rewritten (home, services, pricing, about, FAQs, checklist, blog categories, form). "Booked jobs" → calls, bookings, visits, customers. New FAQ: "Why don't you specialize in one industry?"
@@ -35,7 +35,7 @@ The agency's own site, and the first site off GoHighLevel. Built Nov 15, 2026 fr
 11. **Privacy Policy**: migrated as-is, plus one sentence naming Web3Forms as the form processor, and a new Last Updated date (Nov 15, 2026). Review it.
 12. **Logo** was redrawn as SVG from the live header. Drop the original file in `assets/` and switch `logo.type` to `image` if you prefer.
 
-**Reviews (you can't solicit Google reviews under your current contract):** the site has no reviews section and no review markup, and nothing invented. It earns trust with published prices, month-to-month terms, ownership of everything, direct owner access, a free checklist and a transparent process instead. Options that don't involve asking for Google reviews (check your contract first): written client testimonials or short case studies on-site with permission; a portfolio of sites you've built (only with each client's OK).
+**Reviews (you can't solicit Google reviews under your current contract):** the site has no reviews section and no review markup, and nothing invented. It earns trust with published starting prices, month-to-month terms, ownership of everything, direct owner access, a free checklist and a transparent process instead. Options that don't involve asking for Google reviews (check your contract first): written client testimonials or short case studies on-site with permission; a portfolio of sites you've built (only with each client's OK).
 
 ## Old vs new
 
@@ -49,7 +49,7 @@ The agency's own site, and the first site off GoHighLevel. Built Nov 15, 2026 fr
 | Schema | Blog type on /blog (others not verified) | LocalBusiness + ProfessionalService with **priced monthly offers**, Service per service page, FAQPage, BreadcrumbList, BlogPosting, CollectionPage, ContactPage |
 | H1s | Paid Advertising page had its H1 three times | Exactly one H1 per page, no skipped heading levels |
 | Titles | Several over 60 chars | All ≤ 60, metas ≤ 155 |
-| Pricing | Plans published, but not in structured data | Plans + add-ons + comparison table + plan finder quiz; prices in schema |
+| Pricing | Plans published, but not in structured data | Plans with "Starting at" prices + custom-projects section (no a la carte prices since Dec 17, 2026) + comparison table + plan finder quiz; prices in schema as minimums |
 | CTAs | Mixed targets (/strategy-call vs /contact), 20 vs 30 min | Every CTA → /strategy-call/; lead form on the home page; sticky Call/Text/Book bar on mobile |
 | Lead capture | GHL form | Web3Forms email + first-touch attribution (landing page, referrer, UTMs, gclid, fbclid), `generate_lead` event, /thank-you/ page |
 | Internal linking | Footer/nav only, posts linked to /contact | Posts ↔ services ↔ city pages cross-linked; category archives; related posts |
@@ -77,3 +77,12 @@ Next posts should target questions the service and city pages can't (e.g. "how m
 4. Custom domain: add `steelcladdigital.com` in the Pages project. **Copy the existing MX/TXT records first** so team@ email keeps working when DNS moves off GHL.
 5. Set `"launched": True`, push, and resubmit `https://steelcladdigital.com/sitemap.xml` in Search Console.
 6. Point your social scheduler's RSS feature (if it has one) at `/blog/rss.xml`.
+
+## Dec 17, 2026: starting-at prices, a la carte prices removed (PR #9, LIVE Dec 17)
+- Plans now show "Starting at $497/mo" and "Starting at $797/mo" (new kit option `tiers.price_prefix`; schema adds `minPrice`).
+- The priced add-on list is now a "Need something specific? We quote custom projects" section with the same kinds of work, no prices, and a book-a-call button (kit: add-on items may have an empty price; `addons.cta` adds a button).
+- Every +$197/mo, $147/mo and $197 one-time price removed from FAQs, the compare table and service pages. Copy now says custom work is quoted.
+- Reason: owner plans to cap at about 30 clients and wants room to price custom work per client. Starting prices stay visible so owners see the ballpark before they call.
+- Merged and deployed Dec 17, 2026; owner checked the live /pricing/ page.
+- **Rule from now on:** never publish an add-on or one-off price anywhere (site copy, FAQs, compare table, blog posts, GBP or social posts). Plan prices are always "starting at" / "from". Custom work says "quoted" or "custom quote" and points to /strategy-call/.
+- Custom work offered (no prices): social media management, Facebook & Instagram ad management, reputation management, extra local content, Google Ads & Local Services Ads audit. Ad spend is always paid by the client directly to the platform.

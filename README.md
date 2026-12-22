@@ -139,13 +139,24 @@ Launch check in this mode: the demo form and a missing `gtm_id` are blockers; th
 - `lead_pages`: extra pages built like the contact page (same form, own copy), so an old `/contact` or `/quote` URL can stay a real page. Each entry overrides any `contact` key: `slug`, `title`, `meta`, `h1`, `lead`, `form_name`, `next_steps`, `faqs`, `steps`, `body_html`, `page_type` (e.g. `ContactPage`).
 - Form fields (on `contact`, a lead page, or `home.form.form`): `extra_inputs` (name, label, autocomplete, required, full width), `selects` (use `""` as the first option for a "Choose one" placeholder, set by `select_placeholder`), `select_names`, `required_selects`, `consent_text` (SMS consent checkbox), `email_required`, `city_select`, `plan_select`, `success`.
 - `home.form` + `"form"` in `home.order`: the lead form right on the home page.
-- `tiers.items[].price` + `price_amount` (e.g. `"497"`): shows the price and adds it to the structured data as a monthly offer. `tiers.addons`: a priced add-ons list on the plans page.
+- `tiers.items[].price` + `price_amount` (e.g. `"497"`): shows the price and adds it to the structured data as a monthly offer. `tiers.price_prefix` (e.g. `"Starting at"`): a small label above every plan price, and `minPrice` in the Offer schema. `tiers.addons`: an add-ons list on the plans page (`eyebrow`, `title`, `lead`, `items` as (name, price, description), `note`); leave an item's price `""` to show no price (custom quotes), and set `addons.cta` to add a book-a-call button. Reference: `clients/steelclad-digital/`.
 - `blog.category_prefix` (e.g. `blog/c`, GHL style) + `blog.categories`: category archive pages, so old category URLs keep working. Map each category name to a slug, or to `{slug, h1, title, lead, meta}`.
 - `business.legal_entity`, `founder`, `slogan`: extra organization structured data.
 - `business.credentials` ([(name, issuer, url)]) and `business.member_of` ([(org, url)]): certifications and memberships in the structured data (`hasCredential`, `memberOf`). `home.credentials` + `"credentials"` in `home.order`: linked credential cards on the home page.
 - `reviews_display: "carousel"` (+ optional `reviews_interval` ms, default 6000): reviews as a rotating carousel, 3 across on desktop, 2 on tablet, 1 on phones, with arrows, dots, swipe and keyboard; pauses on hover/focus/touch and stays still with reduced motion. Default is the static grid.
 - `areas.pages[]` overrides for regional or out-of-state pages: `region` (e.g. `"NC"`), `title`, `meta`, `h1`, `crumb`, `place_type` / `place_name` (schema areaServed). `zips` is optional. `theme.colors.texture`: hero texture line color.
 - Pages built with `noindex` (thank-you, 404) are left out of `sitemap.xml`.
+
+## More layout options (added for Bright Janitorial, Nov 2026)
+
+- `theme.header_bg` + `theme.header_ink`: a colored header (e.g. the client's brand teal) with any nav text color, for when white text fails contrast. `theme.topbar_bg` sets the thin top bar's color (default `primary_deep`). `theme.logo_plate` puts a plate behind the logo (`True`: header + footer, `"footer"`: footer only), colored by `theme.logo_plate_bg` (default white). `logo.display_height` sets the header logo height in px. `integrations.google_reviews_label` renames the Google reviews button (leading ★s render in the accent color).
+- `custom_pages`: free-form pages built from sections (`cards` with icons and links, `list`, `html`), with FAQs, Service markup and an optional top-nav link (`nav_label`). Example: Bright's `/facilities-we-serve/`.
+- Service pages: optional `offer_name` (lowercase phrase for "Where we offer …" / "Questions about …" when the name doesn't read well, e.g. "medical & healthcare cleaning"), `intro_html`, `sections` [(h2, html)], `why_title` + `why`, `faq_title`, `related_title` + `related` [(slug, one-liner)], `cta_title` / `cta_text`, `photos_pairs`. `signs` items can be (bold lead-in, text) tuples.
+- `services_hub`: optional `body_html`, `faqs`, `schema_service`.
+- Galleries: `home.gallery.pairs` / `about.photos_pairs` lay before/after photos side by side.
+- `areas.footer: "short"` lists plain city names in the footer instead of repeated "Service + City, ST" anchors; `areas.footer_limit` shows the first N plus an "All N service areas" link; `areas.footer_title` renames the column.
+- `areas.pages[].zips` is optional. Lead pages show `business.address.street` when set.
+- Web3Forms `generate_lead` now waits for GTM (`eventCallback`, 2 s timeout) before redirecting to the thank-you page.
 
 ## GoHighLevel integration
 
