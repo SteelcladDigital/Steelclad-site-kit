@@ -83,7 +83,7 @@ CONFIG = {
         "name": "Veritas Investigative Group",
         "kicker": "SLED LICENSE NO. 4362",
         "text": "Licensed, Bonded & Insured. Operating under strict regulatory oversight of the South Carolina Law Enforcement Division (SLED) pursuant to S.C. Code Ann. § 40-18.",
-        "contact_label": "Institutional inquiries, legal counsel retaining, and formal casework:",
+        "contact_label": "Attorneys, insurers, and institutional inquiries:",
         "show_email": True,   # email added Nov 24 for client review
         "disclaimer": "Veritas Investigative Group is licensed by the South Carolina Law Enforcement Division (SLED), License No. 4362. Services are provided in accordance with applicable law and the facts of each matter, and Veritas does not guarantee any particular result. Client information is held in confidence, subject to legal process. Whether reports or evidence are admissible in any proceeding is determined by the court. Veritas is not a law firm and does not provide legal advice.",
         "copyright": "© {year} Veritas Investigative Group. All rights reserved. SLED License #4362. Licensed, Bonded & Insured.",
