@@ -171,7 +171,7 @@ CONFIG = {
                  "bullets": ["International Investigations", "Cross-Border Investigative Support", "International Investigative Coordination"]},
                 {"h3": "Background & Due Diligence", "link": ("Learn More", S("bg")),
                  "p": "From pre-employment screening to corporate due diligence, Veritas provides the background research individuals and organizations in Lexington, Columbia and across South Carolina need to make informed decisions with confidence.",
-                 "bullets": ["Pre-Employment Screening & Background Checks", "Personal & Professional Background Checks"]},
+                 "bullets": ["Pre-Employment Screening & Background Checks", "Personal & Professional Background Checks", "Individual & Executive Due Diligence", "Corporate Due Diligence"]},
                 {"h3": "Security Consulting & Risk Management", "link": ("Learn More", S("sec")),
                  "p": "Veritas provides practical, experience-based security consulting to help organizations in Columbia, Lexington and across South Carolina identify vulnerabilities and prepare for critical incidents before they happen.",
                  "bullets": ["Security & Risk Assessments", "Workplace Violence Response Planning", "Security Policies & Procedures"]},
