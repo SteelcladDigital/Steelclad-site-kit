@@ -2,7 +2,7 @@
 title: "Just Opened a Business in Lexington, SC? What to Set Up First So Customers Can Find You"
 seo_title: New Business Marketing in Lexington, SC: Start Here
 slug: new-business-marketing-lexington-sc
-date: 2026-12-30
+date: 2026-12-22
 description: Opening a business in Lexington, SC or the Midlands? Here's what to set up first, in order, so local customers can find you, and what can wait.
 category: Local SEO
 services: google-business-profile, website-design, local-seo
