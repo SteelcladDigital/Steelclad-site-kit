@@ -16,8 +16,8 @@ SVC = {   # slug: (name, nav label)
     "ins":  ("services/insurance-investigations", "Insurance Investigations", "Insurance Investigations"),
     "corp": ("services/corporate-business-investigations", "Corporate & Business Investigations", "Corporate & Business"),
     "poly": ("services/polygraph-services", "Polygraph Services", "Polygraph Services"),
-    "cir":  ("services/critical-investigative-response", "Critical Investigative Response", "Critical Invest Response"),
-    "intl": ("services/international-investigative-services", "International Investigative Services", "International Investigative"),
+    "cir":  ("services/critical-investigative-response", "Critical Investigative Response", "Critical Investigative Response"),
+    "intl": ("services/international-investigative-services", "International Investigative Services", "International Investigations"),
     "bg":   ("services/background-due-diligence", "Background & Due Diligence", "Background & Due Diligence"),
     "sec":  ("services/security-consulting-risk-management", "Security Consulting & Risk Management", "Security Consulting"),
 }
@@ -255,7 +255,7 @@ CONFIG = {
             ]},
             {"type": "steps", "h2": "How Veritas *Works*", "items": [
                 ("Step 1: Initial Consultation.", "Understand the situation, your concerns, and what outcome you're hoping to reach."),
-                ("Step 2: Investigative Path.", "A clear plan and cost estimate before any work begins, so there are no surprises."),
+                ("Step 2: Investigative Plan.", "A clear plan and cost estimate before any work begins, so there are no surprises."),
                 ("Step 3: Field Work & Surveillance.", "Discreet surveillance and investigation conducted with professionalism and respect for everyone involved."),
                 ("Step 4: Reporting.", "A clear, documented report of findings, delivered directly and confidentially."),
             ]},
@@ -290,7 +290,7 @@ CONFIG = {
             ]},
             {"type": "steps", "h2": "How Veritas *Works*", "items": [
                 ("Step 1: Case Intake.", "Understanding the legal theory, the timeline, and what specific facts or individuals need to be developed or verified."),
-                ("Step 2: Investigative Path.", "A scoped plan built around your objectives and budget, agreed to before work begins."),
+                ("Step 2: Investigative Plan.", "A scoped plan built around your objectives and budget, agreed to before work begins."),
                 ("Step 3: Field Work & Documentation.", "Surveillance, interviews, records research, or location work conducted with an eye toward how the results will hold up if challenged."),
                 ("Step 4: Reporting.", "Clear, organized reporting delivered on your timeline, written to be usable - not just informative."),
             ]},
@@ -354,7 +354,7 @@ CONFIG = {
              "lead": "Businesses face risk from within the organization and outside it. Veritas conducts workplace investigations, misconduct inquiries, and due diligence to help business leaders in Lexington, [Columbia](/private-investigator-columbia-sc/) and across South Carolina make informed decisions and protect their organizations.",
              "buttons": [CTA]},
             {"type": "items", "h2": "What This *Covers*", "items": [
-                ("Internal & Workplace Investigations", "Independent, objective investigation of workplace complaints or incidents, conducted objectively and documented carefully in case the findings are later challenged."),
+                ("Internal & Workplace Investigations", "Independent, objective investigation of workplace complaints or incidents, documented carefully in case the findings are later challenged."),
                 ("Employee Misconduct Investigations", "Investigation of suspected theft, policy violations, or other misconduct, using the same investigative discipline applied to federal criminal cases."),
                 ("Corporate Due Diligence", "See the [Background & Due Diligence](" + L("bg") + ") page for full detail on how Veritas evaluates companies, principals, and business relationships before a partnership, hire, or transaction."),
             ]},
