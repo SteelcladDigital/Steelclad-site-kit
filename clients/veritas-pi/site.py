@@ -16,8 +16,8 @@ SVC = {   # slug: (name, nav label)
     "ins":  ("services/insurance-investigations", "Insurance Investigations", "Insurance Investigations"),
     "corp": ("services/corporate-business-investigations", "Corporate & Business Investigations", "Corporate & Business"),
     "poly": ("services/polygraph-services", "Polygraph Services", "Polygraph Services"),
-    "cir":  ("services/critical-investigative-response", "Critical Investigative Response", "Critical Invest Response"),
-    "intl": ("services/international-investigative-services", "International Investigative Services", "International Investigative"),
+    "cir":  ("services/critical-investigative-response", "Critical Investigative Response", "Critical Investigative Response"),
+    "intl": ("services/international-investigative-services", "International Investigative Services", "International Investigations"),
     "bg":   ("services/background-due-diligence", "Background & Due Diligence", "Background & Due Diligence"),
     "sec":  ("services/security-consulting-risk-management", "Security Consulting & Risk Management", "Security Consulting"),
 }
