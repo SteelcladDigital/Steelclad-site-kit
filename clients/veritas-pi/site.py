@@ -250,7 +250,7 @@ CONFIG = {
             ]},
             {"type": "steps", "h2": "How Veritas *Works*", "items": [
                 ("Step 1: Initial Consultation.", "Understand the situation, your concerns, and what outcome you're hoping to reach."),
-                ("Step 2: Investigative Path.", "A clear plan and cost estimate before any work begins, so there are no surprises."),
+                ("Step 2: Investigative Plan.", "A clear plan and cost estimate before any work begins, so there are no surprises."),
                 ("Step 3: Field Work & Surveillance.", "Discreet surveillance and investigation conducted with professionalism and respect for everyone involved."),
                 ("Step 4: Reporting.", "A clear, documented report of findings, delivered directly and confidentially."),
             ]},
@@ -285,7 +285,7 @@ CONFIG = {
             ]},
             {"type": "steps", "h2": "How Veritas *Works*", "items": [
                 ("Step 1: Case Intake.", "Understanding the legal theory, the timeline, and what specific facts or individuals need to be developed or verified."),
-                ("Step 2: Investigative Path.", "A scoped plan built around your objectives and budget, agreed to before work begins."),
+                ("Step 2: Investigative Plan.", "A scoped plan built around your objectives and budget, agreed to before work begins."),
                 ("Step 3: Field Work & Documentation.", "Surveillance, interviews, records research, or location work conducted with an eye toward how the results will hold up if challenged."),
                 ("Step 4: Reporting.", "Clear, organized reporting delivered on your timeline, written to be usable - not just informative."),
             ]},
