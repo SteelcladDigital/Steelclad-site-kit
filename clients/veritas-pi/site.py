@@ -349,7 +349,7 @@ CONFIG = {
              "lead": "Businesses face risk from within the organization and outside it. Veritas conducts workplace investigations, misconduct inquiries, and due diligence to help business leaders in Lexington, Columbia and across South Carolina make informed decisions and protect their organizations.",
              "buttons": [CTA]},
             {"type": "items", "h2": "What This *Covers*", "items": [
-                ("Internal & Workplace Investigations", "Independent, objective investigation of workplace complaints or incidents, conducted objectively and documented carefully in case the findings are later challenged."),
+                ("Internal & Workplace Investigations", "Independent, objective investigation of workplace complaints or incidents, documented carefully in case the findings are later challenged."),
                 ("Employee Misconduct Investigations", "Investigation of suspected theft, policy violations, or other misconduct, using the same investigative discipline applied to federal criminal cases."),
                 ("Corporate Due Diligence", "See the [Background & Due Diligence](" + L("bg") + ") page for full detail on how Veritas evaluates companies, principals, and business relationships before a partnership, hire, or transaction."),
             ]},
