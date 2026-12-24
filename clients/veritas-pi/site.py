@@ -88,10 +88,10 @@ CONFIG = {
         "name": "Veritas Investigative Group",
         "kicker": "SLED LICENSE NO. 4362",
         "text": "Licensed, Bonded & Insured. Operating under strict regulatory oversight of the South Carolina Law Enforcement Division (SLED) pursuant to S.C. Code Ann. § 40-18.",
-        "contact_label": "Institutional inquiries, legal counsel retaining, and formal casework:",
+        "contact_label": "Attorneys, insurers, and institutional inquiries:",
         "show_email": True,   # email added Nov 24 for client review
         "disclaimer": "Veritas Investigative Group is licensed by the South Carolina Law Enforcement Division (SLED), License No. 4362. Services are provided in accordance with applicable law and the facts of each matter, and Veritas does not guarantee any particular result. Client information is held in confidence, subject to legal process. Whether reports or evidence are admissible in any proceeding is determined by the court. Veritas is not a law firm and does not provide legal advice.",
-        "copyright": "© {year} Veritas Investigative Group. All rights reserved. SLED License #4362. Licensed, Bonded & Insured.",
+        "copyright": "© {year} Veritas Investigative Group. All rights reserved. SLED License No. 4362. Licensed, Bonded & Insured.",
     },
     "contact": {
         "slug": "contact", "form_name": "contact",
@@ -122,7 +122,7 @@ CONFIG = {
              "lead": "Veritas Investigative Group provides specialized investigative services to individuals, attorneys, businesses, insurers, and government clients - based in Lexington, serving Columbia and all of South Carolina, with investigative experience that extends into international matters.",
              "buttons": [CTA, ("Explore Services", "services")]},
             {"type": "text", "h2": "Experience & *Credibility*",
-             "paras": ["Veritas was founded on over two decades of investigative experience. That experience began as uniformed patrol service and progressed into a career as a Special Agent and Supervisory Special Agent in federal law enforcement, conducting and supervising complex criminal investigations throughout the United States and around the world."],
+             "paras": ["Veritas was founded on over 20 years of investigative experience. That experience began as uniformed patrol service and progressed into a career as a Special Agent and Supervisory Special Agent in federal law enforcement, conducting and supervising complex criminal investigations throughout the United States and around the world."],
              "creds": CREDS},
             {"type": "text", "h2": "Methodology Built on Federal *Experience*",
              "paras": ["Every investigation begins with understanding your situation and clearly defining your objectives. From there, Veritas applies the same discipline and methodology built with our extensive investigative experience - see [Our Philosophy](/about/#our-philosophy) on the About page."]},
@@ -138,8 +138,10 @@ CONFIG = {
             {"type": "split_cta", "h2": "Do You Need a Private *Investigator?*",
              "lead": "Tell us about your situation. We'll help you understand your options and determine how Veritas can best assist. Based in Lexington, serving Columbia and all of South Carolina.",
              "card": {"icon": "lock", "title": "Confidential Consultation",
-                      "p": "Do You Need a Private Investigator? Tell us about your situation. We'll help you understand your options and determine how Veritas can best assist. Based in Lexington, serving Columbia and all of South Carolina.",
-                      "button": CTA}},
+                      "p": "Your first conversation is about understanding your situation. Here's what to expect:",
+                      "bullets": ["Talk through what's happening and ask questions", "Clarify what you need to find out", "Learn whether and how Veritas can assist"],
+                      "button": ("Call (803) 904-1755", "tel"),
+                      "note": "Prefer to write? [Send a confidential request](/contact/)"}},
          ]},
 
         # 2. Services
@@ -176,7 +178,7 @@ CONFIG = {
                  "bullets": ["International Investigations", "Cross-Border Investigative Support", "International Investigative Coordination"]},
                 {"h3": "Background & Due Diligence", "link": ("Learn More", S("bg")),
                  "p": "From pre-employment screening to corporate due diligence, Veritas provides the background research individuals and organizations in Lexington, Columbia and across South Carolina need to make informed decisions with confidence.",
-                 "bullets": ["Pre-Employment Screening & Background Checks", "Personal & Professional Background Checks"]},
+                 "bullets": ["Pre-Employment Screening & Background Checks", "Personal & Professional Background Checks", "Individual & Executive Due Diligence", "Corporate Due Diligence"]},
                 {"h3": "Security Consulting & Risk Management", "link": ("Learn More", S("sec")),
                  "p": "Veritas provides practical, experience-based security consulting to help organizations in Columbia, Lexington and across South Carolina identify vulnerabilities and prepare for critical incidents before they happen.",
                  "bullets": ["Security & Risk Assessments", "Workplace Violence Response Planning", "Security Policies & Procedures"]},
@@ -191,7 +193,7 @@ CONFIG = {
          "sections": [
             {"type": "hero", "plain": True, "h1": "About *Veritas Investigative Group*",
              "paras": ["Veritas Investigative Group was founded to bring the same discipline, judgment, and standards used in federal criminal investigations to private investigative work in Lexington, Columbia and throughout South Carolina - with the experience to support matters that reach beyond state and national borders.",
-                       "That standard didn't come from a training manual - it came from over two decades of working real cases, from patrol work through complex federal investigations. Veritas exists because individuals, attorneys, and businesses deserve investigators held to that same bar."]},
+                       "That standard didn't come from a training manual - it came from over 20 years of working real cases, from patrol work through complex federal investigations. Veritas exists because individuals, attorneys, and businesses deserve investigators held to that same bar."]},
             {"type": "text", "id": "our-philosophy", "h2": "Our *Philosophy*", "motto_index": 0,
              "paras": ["Listen. Understand. Plan. Investigate. Report.",
                        "Every investigation begins with understanding the situation, clearly defining the client's objectives, and determining how Veritas can best assist. Our approach is grounded in experience, discretion, and a commitment to clear and credible results."]},
@@ -258,7 +260,7 @@ CONFIG = {
                 ("Step 4: Reporting.", "A clear, documented report of findings, delivered directly and confidentially."),
             ]},
             {"type": "text", "h2": "Why Experience *Matters*",
-             "paras": ["Personal investigations touch some of the most sensitive moments in a person's life. Over two decades of investigative experience - including complex, high-stakes federal casework - means every matter is handled with the discretion, judgment, and professionalism it deserves."]},
+             "paras": ["Personal investigations touch some of the most sensitive moments in a person's life. Over 20 years of investigative experience - including complex, high-stakes federal casework - means every matter is handled with the discretion, judgment, and professionalism it deserves."]},
             {"type": "bullets", "h2": "Who This Is *For*", "items": [
                 "Individuals who suspect infidelity or dishonesty in a relationship",
                 "Parents navigating a custody matter who need documented, credible evidence",
@@ -293,7 +295,7 @@ CONFIG = {
                 ("Step 4: Reporting.", "Clear, organized reporting delivered on your timeline, written to be usable - not just informative."),
             ]},
             {"type": "text", "h2": "Why Courtroom Matters *Here*",
-             "paras": ["A lot of investigative work never gets tested. This does. Two decades of federal investigative experience includes direct, ongoing work with prosecutors and defense attorneys, and firsthand experience testifying in both state and federal court - not just gathering information, but standing behind it under cross-examination. That's a different discipline than investigative work that's never had to survive a courtroom, and it shapes how every report is built from the first day of an engagement."]},
+             "paras": ["A lot of investigative work never gets tested. This does. Over 20 years of investigative experience, from patrol through federal casework, includes direct, ongoing work with prosecutors and defense attorneys, and firsthand experience testifying in both state and federal court - not just gathering information, but standing behind it under cross-examination. That's a different discipline than investigative work that's never had to survive a courtroom, and it shapes how every report is built from the first day of an engagement."]},
             {"type": "bullets", "h2": "Who This Is *For*", "items": [
                 "Plaintiff and defense attorneys who need an independent investigator for civil litigation",
                 "Criminal defense attorneys who need independent investigation and fact development",
@@ -328,7 +330,7 @@ CONFIG = {
                 ("Step 4: Reporting.", "Clear, thoroughly documented reporting prepared with litigation in mind, delivered on the carrier's timeline."),
             ]},
             {"type": "text", "h2": "Why This Experience *Matters*",
-             "paras": ["Insurance investigations require the same rigor as a criminal case file - documentation that holds up to scrutiny, whether that's an internal claims review or a courtroom. Over two decades of investigative and courtroom experience shapes every report Veritas produces."]},
+             "paras": ["Insurance investigations require the same rigor as a criminal case file - documentation that holds up to scrutiny, whether that's an internal claims review or a courtroom. Over 20 years of investigative and courtroom experience shapes every report Veritas produces."]},
             {"type": "bullets", "h2": "Who This Is *For*", "items": [
                 "Claims adjusters who need independent verification of a claim",
                 "SIU (Special Investigations Unit) teams evaluating suspected fraud",
@@ -525,7 +527,7 @@ CONFIG = {
                 ("Step 4: Implementation Support.", "Support developing or refining policies, procedures, or training as needed."),
             ]},
             {"type": "text", "h2": "Why Real-World Experience *Matters*",
-             "paras": ["Security consulting is only as good as the experience behind it. Veritas draws on two decades of federal law enforcement and crisis response experience to provide security guidance that reflects how real incidents actually unfold - not just industry checklists."]},
+             "paras": ["Security consulting is only as good as the experience behind it. Veritas draws on over 20 years of law enforcement experience, including federal investigations and crisis response, to provide security guidance that reflects how real incidents actually unfold - not just industry checklists."]},
             {"type": "bullets", "h2": "Who This Is *For*", "items": [
                 "Hospitality and corporate operators wanting to assess physical security and vulnerabilities",
                 "Organizations without an internal security function",
