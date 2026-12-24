@@ -146,7 +146,7 @@ CONFIG = {
 
         # 2. Services
         {"slug": "services", "trail": [SERVICES_TRAIL], "page_type": "CollectionPage",
-         "title": "Private Investigators in Lexington & Columbia, SC", "exact_title": True,
+         "title": "Private Investigation Services in South Carolina | Veritas", "exact_title": True,
          "meta": "Nine investigative services from Lexington, SC: surveillance, litigation support, insurance, corporate, polygraph, background checks and more.",
          "schema": [{"@type": "ItemList", "name": "Investigative services", "itemListElement": [
              {"@type": "ListItem", "position": i + 1, "name": SVC[k][1], "url": "https://veritaspigroup.com" + L(k)} for i, k in enumerate(ORDER)]}],
